@@ -1,0 +1,22 @@
+{
+  "name": "sudokrok",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sudoku Ascent: sudoku from 4x4 to 25x25",
+  "scripts": {
+    "build": "python3 build.py",
+    "sync": "python3 build.py && npx cap sync",
+    "android": "python3 build.py && npx cap sync android && npx cap open android",
+    "ios": "python3 build.py && npx cap sync ios && npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}

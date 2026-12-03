@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sudoku Ascent</string>
+    <string name="title_activity_main">Sudoku Ascent</string>
+    <string name="package_name">pl.sudokrok.app</string>
+    <string name="custom_url_scheme">pl.sudokrok.app</string>
+</resources>

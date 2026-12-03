@@ -1,0 +1,12 @@
+{
+  "name": "Sudoku Ascent",
+  "short_name": "Sudoku Ascent",
+  "description": "Sudoku from 4×4 to 25×25. A journey through growing boards.",
+  "lang": "en",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f8b8d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
