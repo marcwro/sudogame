@@ -149,10 +149,11 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .scgoal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--w) 12%,transparent);font-weight:700;font-size:14px}
 @keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sctext p{margin:0}
-.dl{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px!important;font-size:15px;line-height:1.4;animation:scIn .5s ease both;animation-delay:calc(var(--d) * .3s)}
+.dl{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px!important;font-size:15px;line-height:1.4;animation:scIn .5s ease both;animation-delay:calc(min(var(--d), 6) * .25s)}
 .dl .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--c) 20%,var(--bg));border:2px solid var(--c)}
 .dl b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
-.dl.nar{display:block;font-style:italic;color:var(--muted)}
+.dl.nar{display:block;font-size:16px;line-height:1.55;color:var(--ink);margin:4px 0 12px!important}
+.dl:not(.nar){padding-left:4px}
 @media (prefers-reduced-motion:reduce){.sctext,.dl{animation:none}}
 .note{font-size:13px;color:var(--muted);margin:0}
 .adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel) 0 14px,var(--peer) 14px 28px);display:grid;place-items:center;font-weight:800;text-align:center;padding:12px}
@@ -558,14 +559,15 @@ function needPremium(n) {
   return true;
 }
 
-// A scene is plain text or a dialogue: [[speaker, line], ...]; speakers come from SAGA_CAST.
+// A scene is plain text or a dialogue: [[speaker, line], ...]; speakers come from SAGA_CAST
+// ([name, emoji, colour, optional English name used by every language except Polish]).
 function sceneHTML(st, sc) {
   if (!Array.isArray(sc)) return `<p>${esc(sc)}</p>`;
   const cast = SAGA_CAST[st] || {};
   return sc.map(([who, txt], i) => {
     const c = cast[who];
     if (!c) return `<p class="dl nar" style="--d:${i}">${esc(txt)}</p>`;
-    return `<p class="dl" style="--d:${i};--c:${c[2]}"><span class="av" aria-hidden="true">${c[1]}</span><span><b>${esc(c[0])}</b>${esc(txt)}</span></p>`;
+    return `<p class="dl" style="--d:${i};--c:${c[2]}"><span class="av" aria-hidden="true">${c[1]}</span><span><b>${esc(LANG !== 'pl' && c[3] ? c[3] : c[0])}</b>${esc(txt)}</span></p>`;
   }).join('');
 }
 // Journey levels open with their story scene first (all lands, all map styles).

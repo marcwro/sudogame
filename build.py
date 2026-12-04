@@ -7,7 +7,7 @@ engine = (root / 'src/engine.js').read_text(encoding='utf-8')
 engine = engine.split("if (typeof module")[0]
 i18n = (root / 'src/i18n.js').read_text(encoding='utf-8')
 story = (root / 'src/story.js').read_text(encoding='utf-8')
-mapjs = '\n'.join((root / f).read_text(encoding='utf-8') for f in ['src/map.js', 'src/detail.js', 'src/art-fantasy.js', 'src/art-kids.js', 'src/art-cyber.js', 'src/saga-cyber.js', 'src/saga.js'] if (root / f).exists())
+mapjs = '\n'.join((root / f).read_text(encoding='utf-8') for f in ['src/map.js', 'src/detail.js', 'src/art-fantasy.js', 'src/art-kids.js', 'src/art-cyber.js', 'src/saga-cyber.js', 'src/saga-fantasy.js', 'src/saga-kids.js', 'src/saga.js'] if (root / f).exists())
 body = app.replace('/*ENGINE*/', engine).replace('/*I18N*/', i18n).replace('/*STORY*/', story).replace('/*MAP*/', mapjs)
 (root / 'dist').mkdir(exist_ok=True)
 (root / 'dist/sudokrok.html').write_text(body, encoding='utf-8')
