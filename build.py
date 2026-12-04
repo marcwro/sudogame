@@ -8,8 +8,14 @@ Everything is inlined into one file, so the game runs from a single HTML page.
   python3 build.py            test build (Admin button visible)
   python3 build.py --release  store build (DEV = false, Admin button hidden)
 """
-import pathlib, sys
+import pathlib, shutil, subprocess, sys
 root = pathlib.Path(__file__).parent
+# Syntax check of every JS source (a quote in a story text can break the whole game).
+if shutil.which('node'):
+    for f in sorted((root / 'src').glob('*.js')):
+        r = subprocess.run(['node', '--check', str(f)], capture_output=True, text=True)
+        if r.returncode:
+            sys.exit(f'Syntax error in {f.name}:\n' + (r.stderr.strip().splitlines() or [''])[-1] + '\n' + r.stderr)
 release = '--release' in sys.argv
 app = (root / 'src/app.html').read_text(encoding='utf-8')
 css = (root / 'src/style.css').read_text(encoding='utf-8')

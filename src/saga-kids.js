@@ -19,7 +19,7 @@ const SAGA_KIDS = {
     again: [
       'Fin wraca do zadania „{q}”. Trybik pyta: "Po co robić coś drugi raz?". Fin odpowiada: "Bo za drugim razem widzę więcej".',
       'Przy zadaniu „{q}” Fin spotyka małego jeża, który zgubił rękawiczkę. Oddaje mu swoją. "A teraz sadzimy dalej".',
-      'Podczas zadania „{q}” Trybik liczy na głos. Myli si%C4%99, śmieje i zaczyna od nowa. "Pomyłka to tylko krok w bok", mówi.',
+      'Podczas zadania „{q}” Trybik liczy na głos. Myli się, śmieje i zaczyna od nowa. "Pomyłka to tylko krok w bok", mówi.',
       'Przy zadaniu „{q}” Babcia przysyła list: "Wnuczku, ćwiczenie to też prezent. Dajesz go sobie samemu".',
       'Biedronka siada Finowi na uchu przy zadaniu „{q}”. "Znowu tutaj? To dobrze. Każda próba robi łapki mądrzejsze".',
       'Przy zadaniu „{q}” Chwytak macha z daleka. Nikogo już nie łapie. Teraz zbiera tylko śmieci z łąki.',
