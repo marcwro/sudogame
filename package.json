@@ -6,6 +6,7 @@
   "scripts": {
     "build": "python3 build.py",
     "sync": "python3 build.py && npx cap sync",
+    "release": "python3 build.py --release && npx cap sync",
     "android": "python3 build.py && npx cap sync android && npx cap open android",
     "ios": "python3 build.py && npx cap sync ios && npx cap open ios"
   },

@@ -1,4 +1,4 @@
-// Sudokrok engine: board specs, generator, solvers. No DOM code here.
+// Sudoku Ascent engine: board specs, generator, solvers. No DOM code here.
 const WORLDS = [
   { n: 4,  br: 2, bc: 2, name: 'Ogródek', color: '#22a86a' },
   { n: 6,  br: 2, bc: 3, name: 'Łąka',    color: '#6fb42c' },

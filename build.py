@@ -1,8 +1,23 @@
 #!/usr/bin/env python3
-"""Builds dist/sudokrok.html (page body only) and www/index.html (full PWA page)."""
-import pathlib
+"""Builds dist/sudokrok.html (page body only) and www/index.html (full PWA page).
+
+Source files: src/app.html (markup), src/style.css (styles), src/app.js (UI logic),
+src/engine.js, src/i18n.js, src/story.js, src/map.js and the art/saga modules.
+Everything is inlined into one file, so the game runs from a single HTML page.
+
+  python3 build.py            test build (Admin button visible)
+  python3 build.py --release  store build (DEV = false, Admin button hidden)
+"""
+import pathlib, sys
 root = pathlib.Path(__file__).parent
+release = '--release' in sys.argv
 app = (root / 'src/app.html').read_text(encoding='utf-8')
+css = (root / 'src/style.css').read_text(encoding='utf-8')
+appjs = (root / 'src/app.js').read_text(encoding='utf-8')
+if release:
+    assert 'const DEV = true;' in appjs
+    appjs = appjs.replace('const DEV = true;', 'const DEV = false;')
+app = app.replace('/*STYLE*/', css.rstrip('\n')).replace('/*APP*/', appjs.rstrip('\n'))
 engine = (root / 'src/engine.js').read_text(encoding='utf-8')
 engine = engine.split("if (typeof module")[0]
 i18n = (root / 'src/i18n.js').read_text(encoding='utf-8')
@@ -16,4 +31,4 @@ full = ('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'
         '<link rel="manifest" href="manifest.json">\n<meta name="description" content="Sudoku Ascent: sudoku from 4×4 to 25×25.">\n<link rel="icon" href="icon.svg">\n'
         '<link rel="apple-touch-icon" href="icon.svg">\n</head>\n<body>\n' + body + '\n</body>\n</html>\n')
 (root / 'www/index.html').write_text(full, encoding='utf-8')
-print('ok')
+print('ok (release)' if release else 'ok')

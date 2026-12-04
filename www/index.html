@@ -53,7 +53,7 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .stage{position:relative;padding:clamp(12px,3.2vw,24px);border-radius:22px;overflow:hidden;isolation:isolate}
 .stagebg{position:absolute;inset:0;z-index:-1}
 .stagebg svg{position:absolute;inset:0;width:100%;height:100%}
-.board{max-width:max(280px,calc(100svh - 150px));margin-inline:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;height:auto;width:100%;min-width:calc(var(--n)*var(--minc,0px));border:var(--fw,5px) solid var(--frame);border-radius:var(--rad,14px);overflow:hidden;background:var(--cell);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.board{max-width:max(280px,calc(100svh - 150px));margin-inline:auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));aspect-ratio:1;height:auto;width:100%;border:var(--fw,5px) solid var(--frame);border-radius:var(--rad,14px);overflow:hidden;background:var(--cell);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .c{display:grid;place-items:center;overflow:hidden;min-height:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:700 calc(var(--cs,30px)*.56)/1 Nunito,system-ui,sans-serif;cursor:pointer;position:relative;background-color:var(--cell);background-image:var(--tex,none);color:var(--entry);text-shadow:var(--tsh,none)}
 .c.alt{background-color:color-mix(in srgb,var(--alt) 55%,var(--cell))}
 .c.g{color:var(--given);font-weight:800}
@@ -169,10 +169,9 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .note{font-size:13px;color:var(--muted);margin:0}
 .adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel) 0 14px,var(--peer) 14px 28px);display:grid;place-items:center;font-weight:800;text-align:center;padding:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
-@media(max-width:600px){.brand{font-size:22px}.stats{gap:10px;font-size:14px}.tool span{font-size:12px}}
 @media(pointer:coarse){.hintline{display:none}}
 button,.c{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(max-width:600px){.play{--bw:100%}.app{padding-top:12px;gap:20px}.gamehead{margin-bottom:6px}.tools{gap:6px;margin:10px 0 8px}.tool{min-height:52px;font-size:12px}.pad{gap:5px}}
+@media(max-width:600px){.brand{font-size:22px}.stats{gap:10px;font-size:14px}.tool span{font-size:12px}.play{--bw:100%}.app{padding-top:12px;gap:20px}.gamehead{margin-bottom:6px}.tools{gap:6px;margin:10px 0 8px}.tool{min-height:52px;font-size:12px}.pad{gap:5px}}
 @media(prefers-reduced-motion:reduce){.k:active{transform:none}}
 .btn.main{color:var(--wt,#fff)}
 .tool.on{color:var(--wt,#fff)}
@@ -281,7 +280,7 @@ body.noscroll{overflow:hidden}
   <section class="play">
     <div class="col">
       <div class="gamehead">
-        <div><h1 id="gTitle">Sudokrok</h1><p class="sub" id="gSub" data-t="loading"></p></div>
+        <div><h1 id="gTitle">Sudoku Ascent</h1><p class="sub" id="gSub" data-t="loading"></p></div>
         <div class="stats"><span id="timer">0:00</span><span><span data-t="mistakes"></span> <b id="mist">0</b></span></div>
       </div>
       <div class="stage"><div class="stagebg" id="banner"></div><div class="boardwrap"><div class="board" id="board"></div><div class="busy" id="busy" hidden><span data-t="generating"></span> <span id="busyPct"></span></div></div></div>
@@ -290,7 +289,6 @@ body.noscroll{overflow:hidden}
         <button class="tool" id="tErase"><svg viewBox="0 0 24 24"><path d="m7 21-4-4L14 6l6 6-9 9z"/><path d="M11 21h10"/></svg><span data-t="erase"></span></button>
         <button class="tool" id="tNotes"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span data-t="notes"></span></button>
         <button class="tool" id="tHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg><span data-t="hint"></span><small id="hintCost">15</small></button>
-        <button class="tool" id="tZoom" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg><span id="zoomLbl"></span></button>
         <button class="tool" id="tMode"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="16" r="4"/><path d="M15 4h5v5"/></svg><span id="modeLbl"></span></button>
       </div>
       <div class="pad" id="pad"></div>
@@ -395,7 +393,7 @@ body.noscroll{overflow:hidden}
 
 <script>
 {
-// Sudokrok engine: board specs, generator, solvers. No DOM code here.
+// Sudoku Ascent engine: board specs, generator, solvers. No DOM code here.
 const WORLDS = [
   { n: 4,  br: 2, bc: 2, name: 'Ogródek', color: '#22a86a' },
   { n: 6,  br: 2, bc: 3, name: 'Łąka',    color: '#6fb42c' },
@@ -653,7 +651,7 @@ en: {
   d: ['First steps among the flowers', 'Calm play on the grass', 'Autumn forest, 8×8 boards', 'Classic sudoku in a small town', 'Higher peaks, digits and letters', 'Snowy summit for experts', 'Giant boards among the stars'],
   l: ['Very easy', 'Easy', 'Medium', 'Hard', 'Expert'],
   coinsTitle: 'Your coins', shop: 'Shop', loading: 'Loading…', mistakes: 'Mistakes', generating: 'Generating board…',
-  undo: 'Undo', erase: 'Erase', notes: 'Notes', hint: 'Hint', zoomIn: 'Zoom in', zoomOut: 'Zoom out', colors: 'Colors', digits: 'Digits',
+  undo: 'Undo', erase: 'Erase', notes: 'Notes', hint: 'Hint', colors: 'Colors', digits: 'Digits',
   free: 'free', coinsN: '{n} coins',
   kbd: 'Keyboard: digits and letters fill cells, arrows move. Notes: Ctrl+N, Space or N (up to 16×16). Undo: Ctrl+Z.',
   daily: 'Daily challenge', dailyDesc: 'The same 9×9 board (Medium) for all players.', dailyDone: 'Finished in {t}. {s} Come back tomorrow for a new board.',
@@ -693,7 +691,7 @@ pl: {
   d: ['Pierwsze kroki wśród kwiatów', 'Spokojna gra na trawie', 'Jesienny las, plansze 8×8', 'Klasyczne sudoku w miasteczku', 'Wyższe góry, cyfry i litery', 'Ośnieżony szczyt dla ekspertów', 'Gigantyczne plansze wśród gwiazd'],
   l: ['Bardzo łatwy', 'Łatwy', 'Średni', 'Trudny', 'Ekspert'],
   coinsTitle: 'Twoje monety', shop: 'Sklep', loading: 'Wczytuję…', mistakes: 'Błędy', generating: 'Generuję planszę…',
-  undo: 'Cofnij', erase: 'Gumka', notes: 'Notatki', hint: 'Podpowiedź', zoomIn: 'Powiększ', zoomOut: 'Pomniejsz', colors: 'Kolory', digits: 'Cyfry',
+  undo: 'Cofnij', erase: 'Gumka', notes: 'Notatki', hint: 'Podpowiedź', colors: 'Kolory', digits: 'Cyfry',
   free: 'za darmo', coinsN: 'monety: {n}',
   kbd: 'Klawiatura: cyfry i litery wpisują, strzałki przesuwają. Notatki: Ctrl+N, Spacja lub N (do 16×16). Cofnij: Ctrl+Z.',
   daily: 'Wyzwanie dnia', dailyDesc: 'Ta sama plansza 9×9 (Średni) dla wszystkich graczy.', dailyDone: 'Ukończone w {t}. {s} Wróć jutro po nową planszę.',
@@ -733,7 +731,7 @@ es: {
   d: ['Primeros pasos entre flores', 'Juego tranquilo en la hierba', 'Bosque de otoño, tableros 8×8', 'Sudoku clásico en un pueblo', 'Montañas altas, cifras y letras', 'Cumbre nevada para expertos', 'Tableros gigantes entre estrellas'],
   l: ['Muy fácil', 'Fácil', 'Medio', 'Difícil', 'Experto'],
   coinsTitle: 'Tus monedas', shop: 'Tienda', loading: 'Cargando…', mistakes: 'Errores', generating: 'Generando tablero…',
-  undo: 'Deshacer', erase: 'Borrar', notes: 'Notas', hint: 'Pista', zoomIn: 'Ampliar', zoomOut: 'Reducir', colors: 'Colores', digits: 'Cifras',
+  undo: 'Deshacer', erase: 'Borrar', notes: 'Notas', hint: 'Pista', colors: 'Colores', digits: 'Cifras',
   free: 'gratis', coinsN: '{n} monedas',
   kbd: 'Teclado: cifras y letras rellenan, flechas mueven. Notas: Ctrl+N, Espacio o N (hasta 16×16). Deshacer: Ctrl+Z.',
   daily: 'Reto diario', dailyDesc: 'El mismo tablero 9×9 (Medio) para todos.', dailyDone: 'Terminado en {t}. {s} Vuelve mañana por un tablero nuevo.',
@@ -773,7 +771,7 @@ pt: {
   d: ['Primeiros passos entre flores', 'Jogo calmo na grama', 'Floresta de outono, tabuleiros 8×8', 'Sudoku clássico numa vila', 'Montanhas altas, dígitos e letras', 'Cume nevado para especialistas', 'Tabuleiros gigantes entre estrelas'],
   l: ['Muito fácil', 'Fácil', 'Médio', 'Difícil', 'Especialista'],
   coinsTitle: 'Suas moedas', shop: 'Loja', loading: 'Carregando…', mistakes: 'Erros', generating: 'Gerando tabuleiro…',
-  undo: 'Desfazer', erase: 'Apagar', notes: 'Notas', hint: 'Dica', zoomIn: 'Ampliar', zoomOut: 'Reduzir', colors: 'Cores', digits: 'Dígitos',
+  undo: 'Desfazer', erase: 'Apagar', notes: 'Notas', hint: 'Dica', colors: 'Cores', digits: 'Dígitos',
   free: 'grátis', coinsN: '{n} moedas',
   kbd: 'Teclado: dígitos e letras preenchem, setas movem. Notas: Ctrl+N, Espaço ou N (até 16×16). Desfazer: Ctrl+Z.',
   daily: 'Desafio diário', dailyDesc: 'O mesmo tabuleiro 9×9 (Médio) para todos.', dailyDone: 'Concluído em {t}. {s} Volte amanhã para um novo tabuleiro.',
@@ -813,7 +811,7 @@ fr: {
   d: ['Premiers pas parmi les fleurs', 'Jeu calme dans l’herbe', 'Forêt d’automne, grilles 8×8', 'Sudoku classique au village', 'Hautes montagnes, chiffres et lettres', 'Sommet enneigé pour experts', 'Grilles géantes parmi les étoiles'],
   l: ['Très facile', 'Facile', 'Moyen', 'Difficile', 'Expert'],
   coinsTitle: 'Vos pièces', shop: 'Boutique', loading: 'Chargement…', mistakes: 'Erreurs', generating: 'Création de la grille…',
-  undo: 'Annuler', erase: 'Gomme', notes: 'Notes', hint: 'Indice', zoomIn: 'Agrandir', zoomOut: 'Réduire', colors: 'Couleurs', digits: 'Chiffres',
+  undo: 'Annuler', erase: 'Gomme', notes: 'Notes', hint: 'Indice', colors: 'Couleurs', digits: 'Chiffres',
   free: 'gratuit', coinsN: '{n} pièces',
   kbd: 'Clavier : chiffres et lettres remplissent, flèches déplacent. Notes : Ctrl+N, Espace ou N (jusqu’à 16×16). Annuler : Ctrl+Z.',
   daily: 'Défi du jour', dailyDesc: 'La même grille 9×9 (Moyen) pour tous.', dailyDone: 'Terminé en {t}. {s} Revenez demain pour une nouvelle grille.',
@@ -853,7 +851,7 @@ de: {
   d: ['Erste Schritte zwischen Blumen', 'Ruhiges Spiel im Gras', 'Herbstwald, 8×8-Felder', 'Klassisches Sudoku im Städtchen', 'Höhere Berge, Ziffern und Buchstaben', 'Verschneiter Gipfel für Profis', 'Riesige Felder zwischen Sternen'],
   l: ['Sehr leicht', 'Leicht', 'Mittel', 'Schwer', 'Experte'],
   coinsTitle: 'Deine Münzen', shop: 'Shop', loading: 'Lädt…', mistakes: 'Fehler', generating: 'Rätsel wird erstellt…',
-  undo: 'Zurück', erase: 'Radierer', notes: 'Notizen', hint: 'Tipp', zoomIn: 'Vergrößern', zoomOut: 'Verkleinern', colors: 'Farben', digits: 'Ziffern',
+  undo: 'Zurück', erase: 'Radierer', notes: 'Notizen', hint: 'Tipp', colors: 'Farben', digits: 'Ziffern',
   free: 'gratis', coinsN: '{n} Münzen',
   kbd: 'Tastatur: Ziffern und Buchstaben tragen ein, Pfeile bewegen. Notizen: Strg+N, Leertaste oder N (bis 16×16). Zurück: Strg+Z.',
   daily: 'Tagesrätsel', dailyDesc: 'Dasselbe 9×9-Rätsel (Mittel) für alle.', dailyDone: 'Gelöst in {t}. {s} Morgen gibt es ein neues Rätsel.',
@@ -893,7 +891,7 @@ it: {
   d: ['Primi passi tra i fiori', 'Gioco tranquillo sull’erba', 'Bosco d’autunno, griglie 8×8', 'Sudoku classico nel borgo', 'Montagne alte, cifre e lettere', 'Vetta innevata per esperti', 'Griglie giganti tra le stelle'],
   l: ['Molto facile', 'Facile', 'Medio', 'Difficile', 'Esperto'],
   coinsTitle: 'Le tue monete', shop: 'Negozio', loading: 'Caricamento…', mistakes: 'Errori', generating: 'Creo la griglia…',
-  undo: 'Annulla', erase: 'Gomma', notes: 'Note', hint: 'Aiuto', zoomIn: 'Ingrandisci', zoomOut: 'Riduci', colors: 'Colori', digits: 'Cifre',
+  undo: 'Annulla', erase: 'Gomma', notes: 'Note', hint: 'Aiuto', colors: 'Colori', digits: 'Cifre',
   free: 'gratis', coinsN: '{n} monete',
   kbd: 'Tastiera: cifre e lettere inseriscono, frecce spostano. Note: Ctrl+N, Spazio o N (fino a 16×16). Annulla: Ctrl+Z.',
   daily: 'Sfida del giorno', dailyDesc: 'La stessa griglia 9×9 (Medio) per tutti.', dailyDone: 'Completata in {t}. {s} Torna domani per una nuova griglia.',
@@ -933,7 +931,7 @@ tr: {
   d: ['Çiçekler arasında ilk adımlar', 'Çimenlerde sakin oyun', 'Sonbahar ormanı, 8×8 tahtalar', 'Kasabada klasik sudoku', 'Yüksek dağlar, rakamlar ve harfler', 'Uzmanlar için karlı zirve', 'Yıldızlar arasında dev tahtalar'],
   l: ['Çok kolay', 'Kolay', 'Orta', 'Zor', 'Uzman'],
   coinsTitle: 'Altınların', shop: 'Mağaza', loading: 'Yükleniyor…', mistakes: 'Hata', generating: 'Tahta oluşturuluyor…',
-  undo: 'Geri al', erase: 'Sil', notes: 'Notlar', hint: 'İpucu', zoomIn: 'Büyüt', zoomOut: 'Küçült', colors: 'Renkler', digits: 'Rakamlar',
+  undo: 'Geri al', erase: 'Sil', notes: 'Notlar', hint: 'İpucu', colors: 'Renkler', digits: 'Rakamlar',
   free: 'ücretsiz', coinsN: '{n} altın',
   kbd: 'Klavye: rakam ve harfler yazar, oklar hareket ettirir. Notlar: Ctrl+N, Boşluk veya N (16×16’ya kadar). Geri al: Ctrl+Z.',
   daily: 'Günün meydan okuması', dailyDesc: 'Herkes için aynı 9×9 tahta (Orta).', dailyDone: '{t} içinde bitti. {s} Yeni tahta için yarın gel.',
@@ -973,7 +971,7 @@ ru: {
   d: ['Первые шаги среди цветов', 'Спокойная игра на траве', 'Осенний лес, поля 8×8', 'Классическое судоку в городке', 'Высокие горы, цифры и буквы', 'Снежная вершина для экспертов', 'Гигантские поля среди звёзд'],
   l: ['Очень легко', 'Легко', 'Средне', 'Сложно', 'Эксперт'],
   coinsTitle: 'Ваши монеты', shop: 'Магазин', loading: 'Загрузка…', mistakes: 'Ошибки', generating: 'Создаю поле…',
-  undo: 'Отменить', erase: 'Ластик', notes: 'Заметки', hint: 'Подсказка', zoomIn: 'Увеличить', zoomOut: 'Уменьшить', colors: 'Цвета', digits: 'Цифры',
+  undo: 'Отменить', erase: 'Ластик', notes: 'Заметки', hint: 'Подсказка', colors: 'Цвета', digits: 'Цифры',
   free: 'бесплатно', coinsN: 'монеты: {n}',
   kbd: 'Клавиатура: цифры и буквы вводят, стрелки двигают. Заметки: Ctrl+N, Пробел или N (до 16×16). Отменить: Ctrl+Z.',
   daily: 'Задача дня', dailyDesc: 'Одно поле 9×9 (Средне) для всех игроков.', dailyDone: 'Решено за {t}. {s} Возвращайтесь завтра за новым полем.',
@@ -1013,7 +1011,7 @@ uk: {
   d: ['Перші кроки серед квітів', 'Спокійна гра на траві', 'Осінній ліс, поля 8×8', 'Класичне судоку в містечку', 'Високі гори, цифри й літери', 'Засніжена вершина для експертів', 'Велетенські поля серед зірок'],
   l: ['Дуже легко', 'Легко', 'Середньо', 'Складно', 'Експерт'],
   coinsTitle: 'Ваші монети', shop: 'Крамниця', loading: 'Завантаження…', mistakes: 'Помилки', generating: 'Створюю поле…',
-  undo: 'Скасувати', erase: 'Гумка', notes: 'Нотатки', hint: 'Підказка', zoomIn: 'Збільшити', zoomOut: 'Зменшити', colors: 'Кольори', digits: 'Цифри',
+  undo: 'Скасувати', erase: 'Гумка', notes: 'Нотатки', hint: 'Підказка', colors: 'Кольори', digits: 'Цифри',
   free: 'безкоштовно', coinsN: 'монети: {n}',
   kbd: 'Клавіатура: цифри й літери вводять, стрілки рухають. Нотатки: Ctrl+N, Пробіл або N (до 16×16). Скасувати: Ctrl+Z.',
   daily: 'Завдання дня', dailyDesc: 'Те саме поле 9×9 (Середньо) для всіх гравців.', dailyDone: 'Розв’язано за {t}. {s} Повертайтеся завтра по нове поле.',
@@ -1053,7 +1051,7 @@ id: {
   d: ['Langkah pertama di antara bunga', 'Main santai di rumput', 'Hutan musim gugur, papan 8×8', 'Sudoku klasik di kota kecil', 'Gunung tinggi, angka dan huruf', 'Puncak bersalju untuk ahli', 'Papan raksasa di antara bintang'],
   l: ['Sangat mudah', 'Mudah', 'Sedang', 'Sulit', 'Ahli'],
   coinsTitle: 'Koinmu', shop: 'Toko', loading: 'Memuat…', mistakes: 'Salah', generating: 'Membuat papan…',
-  undo: 'Batal', erase: 'Hapus', notes: 'Catatan', hint: 'Petunjuk', zoomIn: 'Perbesar', zoomOut: 'Perkecil', colors: 'Warna', digits: 'Angka',
+  undo: 'Batal', erase: 'Hapus', notes: 'Catatan', hint: 'Petunjuk', colors: 'Warna', digits: 'Angka',
   free: 'gratis', coinsN: '{n} koin',
   kbd: 'Keyboard: angka dan huruf mengisi, panah memindah. Catatan: Ctrl+N, Spasi atau N (sampai 16×16). Batal: Ctrl+Z.',
   daily: 'Tantangan harian', dailyDesc: 'Papan 9×9 (Sedang) yang sama untuk semua pemain.', dailyDone: 'Selesai dalam {t}. {s} Kembali besok untuk papan baru.',
@@ -1093,7 +1091,7 @@ hi: {
   d: ['फूलों के बीच पहले कदम', 'घास पर शांत खेल', 'पतझड़ का जंगल, 8×8 बोर्ड', 'कस्बे में क्लासिक सुडोकू', 'ऊँचे पहाड़, अंक और अक्षर', 'विशेषज्ञों के लिए बर्फीली चोटी', 'तारों के बीच विशाल बोर्ड'],
   l: ['बहुत आसान', 'आसान', 'मध्यम', 'कठिन', 'विशेषज्ञ'],
   coinsTitle: 'आपके सिक्के', shop: 'दुकान', loading: 'लोड हो रहा है…', mistakes: 'गलतियाँ', generating: 'बोर्ड बन रहा है…',
-  undo: 'वापस', erase: 'मिटाएँ', notes: 'नोट्स', hint: 'संकेत', zoomIn: 'बड़ा करें', zoomOut: 'छोटा करें', colors: 'रंग', digits: 'अंक',
+  undo: 'वापस', erase: 'मिटाएँ', notes: 'नोट्स', hint: 'संकेत', colors: 'रंग', digits: 'अंक',
   free: 'मुफ़्त', coinsN: '{n} सिक्के',
   kbd: 'कीबोर्ड: अंक और अक्षर भरते हैं, तीर चलाते हैं। नोट्स: Ctrl+N, Space या N (16×16 तक)। वापस: Ctrl+Z।',
   daily: 'आज की चुनौती', dailyDesc: 'सभी खिलाड़ियों के लिए एक ही 9×9 बोर्ड (मध्यम)।', dailyDone: '{t} में पूरा। {s} नए बोर्ड के लिए कल आएँ।',
@@ -1133,7 +1131,7 @@ ja: {
   d: ['花の中で最初の一歩', '草の上でのんびり', '秋の森、8×8の盤', '町でクラシック数独', '高い山、数字と文字', '上級者向けの雪の山頂', '星の中の巨大な盤'],
   l: ['とてもやさしい', 'やさしい', 'ふつう', 'むずかしい', 'エキスパート'],
   coinsTitle: 'コイン', shop: 'ショップ', loading: '読み込み中…', mistakes: 'ミス', generating: '盤面を作成中…',
-  undo: '戻す', erase: '消す', notes: 'メモ', hint: 'ヒント', zoomIn: '拡大', zoomOut: '縮小', colors: '色', digits: '数字',
+  undo: '戻す', erase: '消す', notes: 'メモ', hint: 'ヒント', colors: '色', digits: '数字',
   free: '無料', coinsN: '{n} コイン',
   kbd: 'キーボード：数字と文字で入力、矢印で移動。メモ：Ctrl+N、スペース、N（16×16まで）。戻す：Ctrl+Z。',
   daily: '今日のチャレンジ', dailyDesc: '全プレイヤー共通の9×9盤（ふつう）。', dailyDone: '{t}でクリア。{s} 明日また新しい盤が出ます。',
@@ -1173,7 +1171,7 @@ ko: {
   d: ['꽃 사이의 첫걸음', '풀밭 위의 편안한 게임', '가을 숲, 8×8 보드', '마을의 클래식 스도쿠', '높은 산, 숫자와 문자', '전문가를 위한 눈 덮인 정상', '별 사이의 거대한 보드'],
   l: ['아주 쉬움', '쉬움', '보통', '어려움', '전문가'],
   coinsTitle: '내 코인', shop: '상점', loading: '불러오는 중…', mistakes: '실수', generating: '보드 생성 중…',
-  undo: '되돌리기', erase: '지우기', notes: '메모', hint: '힌트', zoomIn: '확대', zoomOut: '축소', colors: '색', digits: '숫자',
+  undo: '되돌리기', erase: '지우기', notes: '메모', hint: '힌트', colors: '색', digits: '숫자',
   free: '무료', coinsN: '코인 {n}',
   kbd: '키보드: 숫자와 문자로 입력, 화살표로 이동. 메모: Ctrl+N, 스페이스 또는 N (16×16까지). 되돌리기: Ctrl+Z.',
   daily: '오늘의 도전', dailyDesc: '모든 플레이어에게 같은 9×9 보드(보통).', dailyDone: '{t}에 완료. {s} 내일 새 보드가 열립니다.',
@@ -1213,7 +1211,7 @@ zh: {
   d: ['在花丛中迈出第一步', '在草地上轻松游戏', '秋天的森林，8×8 棋盘', '小镇里的经典数独', '更高的山，数字和字母', '专家的雪山顶', '星空中的巨型棋盘'],
   l: ['非常简单', '简单', '中等', '困难', '专家'],
   coinsTitle: '你的金币', shop: '商店', loading: '加载中…', mistakes: '错误', generating: '正在生成棋盘…',
-  undo: '撤销', erase: '擦除', notes: '笔记', hint: '提示', zoomIn: '放大', zoomOut: '缩小', colors: '颜色', digits: '数字',
+  undo: '撤销', erase: '擦除', notes: '笔记', hint: '提示', colors: '颜色', digits: '数字',
   free: '免费', coinsN: '{n} 金币',
   kbd: '键盘：数字和字母填写，方向键移动。笔记：Ctrl+N、空格或 N（最多 16×16）。撤销：Ctrl+Z。',
   daily: '每日挑战', dailyDesc: '所有玩家同一个 9×9 棋盘（中等）。', dailyDone: '用时 {t} 完成。{s} 明天再来玩新棋盘。',
@@ -3608,14 +3606,14 @@ function applyLang() {
 const HINT_COST = 15;
 // Colour mode palette. No red or pink: red means a mistake.
 const COLORS = ['#00a6d6','#f4a261','#e9c46a','#2a9d8f','#3a5bd9','#8e44ad','#8ac926','#7f5539','#6c757d'];
-const KEY = 'sudokrok-v1';
+const KEY = 'sudokrok-v1'; // old name kept on purpose: changing it would erase players' saved progress
 const $ = s => document.querySelector(s);
 const wOf = n => WORLDS.find(w => w.n === n);
 const wIdx = n => WORLDS.findIndex(w => w.n === n);
 
 let S = { coins: 60, premium: false, prog: {}, daily: {}, mode: 'num', game: null, lang: '', mapStyle: 'kids', seen: [], intro: false };
 let winMapTo = [0, 'region'];
-let zoom = false, sel = -1, notesMode = false, genId = 0, undo = [];
+let sel = -1, notesMode = false, genId = 0, undo = [];
 
 function load(d) {
   let x = d && d.coins !== undefined ? d : null;
@@ -3770,12 +3768,7 @@ function buildBoard() {
   const g = S.game, n = g.n, sp = spec(n), b = $('#board');
   b.style.setProperty('--n', n);
   // RULE: the board never scrolls. It always fits its box, at every size (no minimum cell width, no zoom).
-  const minc = 0; zoom = false;
-  $('#tZoom').hidden = true;
   $('.tools').style.setProperty('--tc', 5);
-  $('#zoomLbl').textContent = t(zoom ? 'zoomOut' : 'zoomIn');
-  $('#tZoom').classList.toggle('on', zoom);
-  b.style.setProperty('--minc', minc + 'px');
   // Big boards get a wider column on large screens, so cells stay readable without any scrolling.
   $('.play').style.setProperty('--need', n >= 16 && innerWidth >= 600 ? 'min(860px, calc(100svh - 150px))' : '0px');
   b.style.setProperty('--nc', Math.ceil(Math.sqrt(n)));
@@ -3999,8 +3992,6 @@ $('#tUndo').onclick = doUndo;
 $('#tErase').onclick = erase;
 $('#tNotes').onclick = () => { notesMode = !notesMode; render(); };
 $('#tHint').onclick = hint;
-$('#tZoom').onclick = () => { zoom = !zoom; buildBoard(); render(); showSel(); };
-function showSel() { if (zoom && sel >= 0) { const c = $('#board').children[sel]; c && c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
 $('#tMode').onclick = () => { S.mode = S.mode === 'color' ? 'num' : 'color'; save(); render(); };
 $('#miniMap').addEventListener('click', mapClick);
 $('#openMapBtn').onclick = () => openMap();
@@ -4012,7 +4003,7 @@ $('#mBack').onclick = () => openMap(undefined, 'over');
 $('#mStory').onclick = () => { MV.view = 'story'; drawMap(false); };
 $('#mClose').onclick = closeMap;
 // Test tool: Admin view opens every land, quest and Premium world. It does not change saved progress.
-// Set DEV to false before a store release to hide the button.
+// `python3 build.py --release` sets DEV to false and hides the button in store builds.
 const DEV = true;
 $('#mAdmin').hidden = !DEV;
 $('#mAdmin').onclick = () => { S.admin = !S.admin; save(); onStyle(); toast(S.admin ? 'Admin: ON' : 'Admin: OFF'); };
@@ -4050,7 +4041,7 @@ document.addEventListener('keydown', e => {
   if (((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'n') || k === ' ') { e.preventDefault(); notesMode = !notesMode; render(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const mv = { ArrowUp: -n, ArrowDown: n, ArrowLeft: -1, ArrowRight: 1 }[k];
-  if (mv) { e.preventDefault(); sel = sel < 0 ? 0 : (sel + mv + n * n) % (n * n); render(); showSel(); return; }
+  if (mv) { e.preventDefault(); sel = sel < 0 ? 0 : (sel + mv + n * n) % (n * n); render(); return; }
   if (k === 'Backspace' || k === 'Delete' || k === '0') { erase(); return; }
   if ((k === 'n' || k === 'N') && SYM.indexOf('N') >= n) { notesMode = !notesMode; render(); return; }
   const v = SYM.indexOf(k.toUpperCase());
