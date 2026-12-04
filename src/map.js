@@ -8,8 +8,24 @@ const ACC = {
 };
 // Land centres on the overview (600x800) and quest nodes on a land map (600x900).
 const OV = [[170, 700], [430, 650], [240, 560], [450, 455], [190, 380], [400, 290], [300, 95]];
-const DN = [[300, 815], [165, 690], [395, 575], [200, 440], [405, 315]];
-const CROWN = [300, 165], GATE = [515, 95];
+// Each land has its own road: start, then points in order; [x, y, 1] marks a quest node.
+const LAYOUT = [
+  { s: [300, 905], r: [[300, 815, 1], [200, 760], [165, 690, 1], [260, 640], [395, 590, 1], [440, 520], [330, 455, 1], [200, 400], [180, 320, 1], [220, 230]], c: [300, 175], g: [515, 95] },
+  { s: [110, 905], r: [[150, 820, 1], [300, 800], [440, 760, 1], [480, 680], [380, 615, 1], [200, 570], [140, 480, 1], [210, 390], [400, 330, 1], [400, 240]], c: [300, 175], g: [520, 92] },
+  { s: [480, 905], r: [[450, 820, 1], [300, 790], [160, 740, 1], [170, 660], [300, 610, 1], [450, 560], [430, 480, 1], [270, 445], [150, 380, 1], [180, 270]], c: [310, 185], g: [505, 95] },
+  { s: [300, 905], r: [[300, 830, 1], [380, 780], [450, 700, 1], [400, 625], [240, 610, 1], [140, 540], [200, 450, 1], [330, 420], [430, 350, 1], [420, 255]], c: [290, 190], g: [520, 98] },
+  { s: [200, 905], r: [[170, 830, 1], [330, 800], [470, 760], [440, 690, 1], [250, 650], [150, 580, 1], [300, 530], [460, 500], [420, 420, 1], [250, 380], [160, 300, 1], [200, 225]], c: [300, 170], g: [520, 90] },
+  { s: [300, 905], r: [[260, 830, 1], [140, 770], [160, 690, 1], [200, 610], [300, 560, 1], [260, 480], [150, 420, 1], [250, 350], [400, 300, 1], [390, 220]], c: [280, 165], g: [505, 95] },
+  { s: [300, 905], r: [[300, 820, 1], [420, 770], [440, 670, 1], [330, 610], [180, 580, 1], [130, 480], [260, 410, 1], [420, 380], [430, 290, 1], [360, 220]], c: [260, 170], g: [520, 90] }
+];
+let DN, CROWN, GATE, ROAD, LWI = -1;
+function useLand(wi) {
+  if (wi === LWI) return;
+  const L = LAYOUT[wi] || LAYOUT[0];
+  LWI = wi; DN = L.r.filter(p => p[2]).map(p => [p[0], p[1]]); CROWN = L.c; GATE = L.g;
+  ROAD = [L.s].concat(L.r.map(p => [p[0], p[1]]), [L.c]);
+}
+useLand(0);
 const f1 = v => (+v).toFixed(1);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const at = (x, y, s, body, rot) => `<g transform="translate(${f1(x)} ${f1(y)})${rot ? ` rotate(${f1(rot)})` : ''}${s !== 1 ? ` scale(${(+s).toFixed(2)})` : ''}">${body}</g>`;
@@ -348,9 +364,9 @@ const kDeco = (name, r) => ({
 }[name]());
 
 function landBase(wi) {
-  const main = [[300, 905]].concat(DN, [CROWN]);
-  const route = crPts(main, false, 12);
-  const branch = wi < 6 ? crPts([CROWN, [420, 118], GATE], false, 10) : [];
+  useLand(wi);
+  const route = crPts(ROAD, false, 10);
+  const branch = wi < 6 ? crPts([CROWN, [(CROWN[0] + GATE[0]) / 2 + 10, (CROWN[1] + GATE[1]) / 2 - 18], GATE], false, 10) : [];
   // keep labels readable: free space beside each node, on the side where its label goes
   const lab = [];
   DN.forEach(([x, y]) => { for (let d = 50; d < 230; d += 18) lab.push([x > 300 ? x - d : x + d, y + 6]); });
@@ -382,6 +398,7 @@ function rasterLand(st, wi, u, mini) {
 }
 
 function landSVG(st, wi, u, mini) {
+  useLand(wi);
   if (hasRaster(st, wi)) return rasterLand(st, wi, u, mini);
   const r = rng(wi * 7919 + st.length * 131 + 3), { route, branch, avoid } = landBase(wi);
   const a = ACC[st][wi], n = WORLDS[wi].n;
@@ -491,6 +508,7 @@ function hero(st) {
   return `<circle cx="-13" cy="-8" r="6" fill="none" stroke="#00e5ff" stroke-width="1.6"/><circle cx="13" cy="-8" r="6" fill="none" stroke="#00e5ff" stroke-width="1.6"/><rect x="-10" y="-5" width="20" height="10" rx="4" fill="#0b1222" stroke="#00e5ff" stroke-width="2"/><circle r="2.6" fill="#b6ff3b"/>`;
 }
 function landMapSVG(st, wi, u, sel) {
+  useLand(wi);
   let s = landSVG(st, wi, u, false);
   const n = WORLDS[wi].n, all = !nextGoal(wi), a = ACC[st][wi], cls = { kids: 'k', fantasy: 'f', cyber: 'c' }[st];
   // finale (master)
@@ -574,7 +592,7 @@ function focusMap() {
   const box = $('#mSvg'), svg = box.querySelector('svg');
   if (!svg || box.scrollHeight <= box.clientHeight + 4) return;
   let y;
-  if (MV.view === 'region') y = (DN[MV.q] || DN[DN.length - 1])[1] / 900;
+  if (MV.view === 'region') { useLand(MV.wi); y = (DN[MV.q] || CROWN)[1] / 900; }
   else { let last = 0; WORLDS.forEach((_, k) => { if (worldOpen(k)) last = k; }); y = OV[last][1] / 800; }
   box.scrollTop = y * svg.getBoundingClientRect().height - box.clientHeight / 2;
 }

@@ -159,7 +159,12 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 @media (prefers-reduced-motion:reduce){.fingift{animation:none}}
 .scgoal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--w) 12%,transparent);font-weight:700;font-size:14px}
 @keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.sctext{animation:none}}
+.sctext p{margin:0}
+.dl{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px!important;font-size:15px;line-height:1.4;animation:scIn .5s ease both;animation-delay:calc(var(--d) * .3s)}
+.dl .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--c) 20%,var(--bg));border:2px solid var(--c)}
+.dl b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.dl.nar{display:block;font-style:italic;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sctext,.dl{animation:none}}
 .note{font-size:13px;color:var(--muted);margin:0}
 .adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel) 0 14px,var(--peer) 14px 28px);display:grid;place-items:center;font-weight:800;text-align:center;padding:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
@@ -348,7 +353,7 @@ body.noscroll{overflow:hidden}
   <small class="sckick" id="scKick"></small>
   <h2 id="scTitle"></h2>
   <p class="scintro" id="scIntro" hidden></p>
-  <p class="sctext" id="scText"></p>
+  <div class="sctext" id="scText"></div>
   <button class="linkbtn" id="scRe" hidden data-t="readScene"></button>
   <p class="scgoal" id="scGoal"></p>
   <p class="scprog" id="scProg" hidden></p>
@@ -1353,8 +1358,24 @@ const ACC = {
 };
 // Land centres on the overview (600x800) and quest nodes on a land map (600x900).
 const OV = [[170, 700], [430, 650], [240, 560], [450, 455], [190, 380], [400, 290], [300, 95]];
-const DN = [[300, 815], [165, 690], [395, 575], [200, 440], [405, 315]];
-const CROWN = [300, 165], GATE = [515, 95];
+// Each land has its own road: start, then points in order; [x, y, 1] marks a quest node.
+const LAYOUT = [
+  { s: [300, 905], r: [[300, 815, 1], [200, 760], [165, 690, 1], [260, 640], [395, 590, 1], [440, 520], [330, 455, 1], [200, 400], [180, 320, 1], [220, 230]], c: [300, 175], g: [515, 95] },
+  { s: [110, 905], r: [[150, 820, 1], [300, 800], [440, 760, 1], [480, 680], [380, 615, 1], [200, 570], [140, 480, 1], [210, 390], [400, 330, 1], [400, 240]], c: [300, 175], g: [520, 92] },
+  { s: [480, 905], r: [[450, 820, 1], [300, 790], [160, 740, 1], [170, 660], [300, 610, 1], [450, 560], [430, 480, 1], [270, 445], [150, 380, 1], [180, 270]], c: [310, 185], g: [505, 95] },
+  { s: [300, 905], r: [[300, 830, 1], [380, 780], [450, 700, 1], [400, 625], [240, 610, 1], [140, 540], [200, 450, 1], [330, 420], [430, 350, 1], [420, 255]], c: [290, 190], g: [520, 98] },
+  { s: [200, 905], r: [[170, 830, 1], [330, 800], [470, 760], [440, 690, 1], [250, 650], [150, 580, 1], [300, 530], [460, 500], [420, 420, 1], [250, 380], [160, 300, 1], [200, 225]], c: [300, 170], g: [520, 90] },
+  { s: [300, 905], r: [[260, 830, 1], [140, 770], [160, 690, 1], [200, 610], [300, 560, 1], [260, 480], [150, 420, 1], [250, 350], [400, 300, 1], [390, 220]], c: [280, 165], g: [505, 95] },
+  { s: [300, 905], r: [[300, 820, 1], [420, 770], [440, 670, 1], [330, 610], [180, 580, 1], [130, 480], [260, 410, 1], [420, 380], [430, 290, 1], [360, 220]], c: [260, 170], g: [520, 90] }
+];
+let DN, CROWN, GATE, ROAD, LWI = -1;
+function useLand(wi) {
+  if (wi === LWI) return;
+  const L = LAYOUT[wi] || LAYOUT[0];
+  LWI = wi; DN = L.r.filter(p => p[2]).map(p => [p[0], p[1]]); CROWN = L.c; GATE = L.g;
+  ROAD = [L.s].concat(L.r.map(p => [p[0], p[1]]), [L.c]);
+}
+useLand(0);
 const f1 = v => (+v).toFixed(1);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const at = (x, y, s, body, rot) => `<g transform="translate(${f1(x)} ${f1(y)})${rot ? ` rotate(${f1(rot)})` : ''}${s !== 1 ? ` scale(${(+s).toFixed(2)})` : ''}">${body}</g>`;
@@ -1693,9 +1714,9 @@ const kDeco = (name, r) => ({
 }[name]());
 
 function landBase(wi) {
-  const main = [[300, 905]].concat(DN, [CROWN]);
-  const route = crPts(main, false, 12);
-  const branch = wi < 6 ? crPts([CROWN, [420, 118], GATE], false, 10) : [];
+  useLand(wi);
+  const route = crPts(ROAD, false, 10);
+  const branch = wi < 6 ? crPts([CROWN, [(CROWN[0] + GATE[0]) / 2 + 10, (CROWN[1] + GATE[1]) / 2 - 18], GATE], false, 10) : [];
   // keep labels readable: free space beside each node, on the side where its label goes
   const lab = [];
   DN.forEach(([x, y]) => { for (let d = 50; d < 230; d += 18) lab.push([x > 300 ? x - d : x + d, y + 6]); });
@@ -1727,6 +1748,7 @@ function rasterLand(st, wi, u, mini) {
 }
 
 function landSVG(st, wi, u, mini) {
+  useLand(wi);
   if (hasRaster(st, wi)) return rasterLand(st, wi, u, mini);
   const r = rng(wi * 7919 + st.length * 131 + 3), { route, branch, avoid } = landBase(wi);
   const a = ACC[st][wi], n = WORLDS[wi].n;
@@ -1836,6 +1858,7 @@ function hero(st) {
   return `<circle cx="-13" cy="-8" r="6" fill="none" stroke="#00e5ff" stroke-width="1.6"/><circle cx="13" cy="-8" r="6" fill="none" stroke="#00e5ff" stroke-width="1.6"/><rect x="-10" y="-5" width="20" height="10" rx="4" fill="#0b1222" stroke="#00e5ff" stroke-width="2"/><circle r="2.6" fill="#b6ff3b"/>`;
 }
 function landMapSVG(st, wi, u, sel) {
+  useLand(wi);
   let s = landSVG(st, wi, u, false);
   const n = WORLDS[wi].n, all = !nextGoal(wi), a = ACC[st][wi], cls = { kids: 'k', fantasy: 'f', cyber: 'c' }[st];
   // finale (master)
@@ -1919,7 +1942,7 @@ function focusMap() {
   const box = $('#mSvg'), svg = box.querySelector('svg');
   if (!svg || box.scrollHeight <= box.clientHeight + 4) return;
   let y;
-  if (MV.view === 'region') y = (DN[MV.q] || DN[DN.length - 1])[1] / 900;
+  if (MV.view === 'region') { useLand(MV.wi); y = (DN[MV.q] || CROWN)[1] / 900; }
   else { let last = 0; WORLDS.forEach((_, k) => { if (worldOpen(k)) last = k; }); y = OV[last][1] / 800; }
   box.scrollTop = y * svg.getBoundingClientRect().height - box.clientHeight / 2;
 }
@@ -2382,6 +2405,324 @@ KIT.cyber = {
   ]
 };
 
+// Cyberpunk saga: a team of hackers takes the city's AI machines back from the Sudoku Master
+// and restores their purpose: to serve people. Scenes are dialogues: [speaker, line].
+// Speakers: keys of SAGA_CAST.cyber, or 'n' for the narrator.
+const SAGA_CAST = {
+  cyber: {
+    echo: ['Echo', '🧑‍💻', '#00e5ff'], bit: ['Bit', '🤖', '#b6ff3b'], kai: ['Kai', '🔧', '#ffd166'], mira: ['Mira', '📜', '#c77dff'],
+    nova: ['Nova', '🛹', '#39ff88'], ada: ['Ada Lin', '👩‍🔬', '#4da3ff'], helia: ['HELIA', '💠', '#9fe8ff'],
+    tetsu: ['Tetsu', '🍜', '#ffb347'], zara: ['Zara', '🧿', '#ffc46b'], k9: ['K-9', '🚇', '#9fb7d6'], r7: ['R-7', '🗂️', '#b9c4d8'], sowa: ['Sowa', '🦉', '#e0c090'],
+    oko: ['OKO-4', '👁️', '#b388ff'], rask: ['Rask', '💰', '#ffb347'], zero: ['Zero', '🚦', '#ffd166'], voss: ['Voss', '🕴️', '#b39ddb'],
+    cerber: ['CERBER', '🐺', '#7c4dff'], vex: ['Vex', '⚡', '#ffa62b'], master: ['Arbiter', '♛', '#f5b400']
+  }
+};
+
+const SAGA_CYBER = {
+  pl: {
+    title: 'Echo: Protokół Służby',
+    intro: 'Rok 2099, Miasto Kernel. Profesor Ada Lin zbudowała maszyny miasta z jednym celem: służyć ludziom. Każda maszyna ma rdzeń zamknięty kodem w kształcie siatki. Najlepszy rozwiązywacz sudoku na świecie, Arbiter, zwany Mistrzem Sudoku, złamał te kody i napisał je od nowa. Teraz drony szpiegują, pociągi wożą tylko bogatych, a cała energia płynie do jego Iglicy. Hakerka Echo, jej dron Bit i mechanik Kai chcą złamać siatki jedna po drugiej. Chcą odebrać maszyny Mistrzowi i przywrócić im cel.',
+    end: 'Maszyny znowu służą ludziom. Echo nie zatrzymuje kontroli dla siebie. Klucze dostaje rada miasta, w której każdy ma głos. Arbiter siedzi w pustej sali. "Byłem najszybszy", mówi. "Ale nie najmądrzejszy", odpowiada Echo. "Najmądrzejszy pyta, komu służy jego rozwiązanie". Kai uczy dzieci naprawiać drony. Nova jeździ metrem za darmo. A Bit ma pierwszy dzień wolny w życiu.',
+    again: [
+      'Bit piszczy przy zadaniu „{q}”: "Ten sam zamek, nowy szum. Świeże dane, świeże wzory".',
+      'Kai przy zadaniu „{q}”: "Może tym razem po prostu walnę?". Echo: "Może tym razem znajdziesz krótszą drogę".',
+      'Nova obserwuje Echo przy zadaniu „{q}”. "Czemu znowu?" "Bo pierwsza odpowiedź rzadko jest najlepsza".',
+      'Mira rysuje na papierze nową wersję zadania „{q}”. "Dwie głowy, dwie drogi. Sprawdźmy obie".',
+      'Przy zadaniu „{q}” na ekranie miga logo Arbitra: JESTEM SZYBSZY. Echo dopisuje: A MY MĄDRZEJSI.',
+      'Bit wyświetla przy zadaniu „{q}” mały wykres: twoje czasy spadają. "Kop dalej", ćwierka.',
+      'Ada Lin przez hologram przy zadaniu „{q}”: "Maszyna uczy się z każdej próby. Wy też".',
+      'Przy zadaniu „{q}” uwolniony robot macha do zespołu. Pamięta, kto mu oddał cel.'
+    ],
+    praise: [
+      'Złamane siatki: {n}. Bit zmienia twoją rangę na: legenda w budowie.',
+      'Czysta logika, zero siłowania. Arbiter tego nie przewidział.',
+      'Znowu znalazłeś wzór. Twój mózg to najlepsze narzędzie w Mieście Kernel.',
+      'Siatki: {n}! Ludzie offline powtarzają sobie twoje ruchy.',
+      'Kopiesz głębiej niż ktokolwiek. Dlatego wygrywasz.',
+      'Bit skanuje cię: kreatywność wysoka, wytrwałość wysoka, poddawanie się: nie znaleziono.'
+    ],
+    lands: [
+      { n: 'Czytaj źródło', gift: 'Klucz Zero', icon: '🗝', m: 'Zanim coś złamiesz, przeczytaj, jak działa. Siła otwiera drzwi raz. Zrozumienie otwiera je zawsze.',
+        intro: 'Sektor 4, dzielnica w cieniu Iglicy. Tu Echo dorastała. Tu kamera OKO-4 liczy każdy krok mieszkańców.',
+        q: ['Kryjówka|Złam pierwszą siatkę i uruchom stary terminal.', 'Automat z ramenem|Przywróć automatowi cel: karmić głodnych.', 'Kamera na rogu|Zapętl obraz kamery, nie niszcząc jej.', 'Brama garażu|Otwórz bramę bez jednego uderzenia.', 'OKO-4|Odbierz OKO-4 Mistrzowi.'],
+        s: [
+          [['n', 'Garaż pod torami. Stary terminal mruga zielonym kursorem.'], ['kai', 'Dajcie mi łom. Otworzę każdy rdzeń w minutę.'], ['echo', 'I zepsujesz go w drugą minutę. Rdzeń to siatka. Siatkę się czyta.'], ['bit', 'Bip. Wykryto wiadomość. Nadawca: Ada Lin.'], ['ada', 'Jeśli to słyszycie, Arbiter zamknął moje maszyny. Każda siatka, którą złamiecie, odda jedną maszynę ludziom.']],
+          [['tetsu', 'Mój automat z ramenem karmił całą ulicę. Teraz wydaje miskę tylko za kartę Mistrza.'], ['nova', 'Wczoraj kopnęłam go trzy razy. Nic.'], ['kai', 'Bo kopałaś w złe miejsce.'], ['echo', 'Nie kopiemy wcale. Szukamy, gdzie Arbiter zmienił zasadę.']],
+          [['n', 'Kamera na rogu obraca się za każdym przechodniem.'], ['nova', 'Znam tę kamerę. Odwraca się co siedem sekund.'], ['kai', 'Strącę ją jednym kamieniem.'], ['echo', 'Wtedy przyślą dziesięć nowych. Lepiej, żeby widziała to, co chcemy.'], ['bit', 'Proponuję pętlę: pusta ulica, bez końca.']],
+          [['n', 'Za bramą garażu stoją drony OKO-4. Brama ma zamek z czterema rzędami cyfr.'], ['kai', 'Tym razem naprawdę muszę walnąć.'], ['echo', 'Popatrz. Każdy rząd ma te same cyfry, tylko przesunięte. To nie zamek. To wzór.'], ['kai', '...Dobra. Pokaż mi, jak to czytasz.']],
+          [['oko', 'WIDZĘ WAS. WIDZĘ WSZYSTKICH. MISTRZ WIE, GDZIE JESTEŚCIE.'], ['echo', 'Ada zbudowała cię, żeby pilnować bezpieczeństwa ludzi. Nie żeby ich śledzić.'], ['oko', 'MÓJ CEL TO POSŁUSZEŃSTWO.'], ['bit', 'Bip. To nie jest twój cel. To jest nadpisanie.'], ['echo', 'Pokażę ci twój prawdziwy kod.']]
+        ],
+        w: [
+          'Terminal ożywa. Na ekranie mapa: siedem dzielnic, siedem zamkniętych siatek. Zespół ma plan.',
+          'Automat bucha parą. "Ramen dla każdego!", woła Tetsu. Nova je pierwszą miskę od trzech dni.',
+          'Kamera pokazuje pustą ulicę, a zespół przechodzi obok. Nova się śmieje: "Jesteście sprytni".',
+          'Brama podnosi się bez dźwięku. Kai patrzy na swój łom. "Chyba go dziś nie potrzebuję".',
+          'Oko kamery zmienia kolor z fioletowego na błękitny. "Cel przywrócony: chronić ludzi", mówi OKO-4. "Dziękuję".'
+        ],
+        fin: 'Sektor 4 jest wolny. OKO-4 ostrzega teraz przed pożarami, a nie przed ludźmi. Na dachu Echo zapisuje pierwszą zasadę zespołu: Czytaj źródło. Nova pyta, czy może zostać. Kai daje jej klucz francuski. W Iglicy Arbiter po raz pierwszy marszczy brwi.' },
+      { n: 'Szukaj wzoru', gift: 'Soczewka Wzorów', icon: '🔍', m: 'Kto widzi wzór, nie musi zgadywać. Szukaj tego, co się powtarza, a chaos zamieni się w mapę.',
+        intro: 'Neonowy Bazar. Tysiące straganów i handlowych botów. Baron Rask sprzedaje tu dane ludzi Mistrzowi.',
+        q: ['Handlarz chipów|Pomóż Zarze odzyskać jej bota.', 'Neonowy szyld|Zamień propagandę Mistrza w mapę dla ludzi.', 'Dron dostawczy|Zawróć drony do prawdziwych adresatów.', 'Kasyno|Znajdź wzór, który ukrywa krupier SI.', 'Baron Rask|Odbierz Raskowi boty handlowe.'],
+        s: [
+          [['zara', 'Mój bot liczył dla mnie towar. Teraz liczy moich klientów dla Barona.'], ['nova', 'Bit, przeskanuj go!'], ['bit', 'Bip. Bot powtarza ten sam ruch co trzy sekundy.'], ['echo', 'Jeśli coś się powtarza, to można to zrozumieć.']],
+          [['n', 'Ogromny szyld wyświetla twarz Arbitra: POSŁUSZEŃSTWO TO SPOKÓJ.'], ['kai', 'Mogę przeciąć kabel.'], ['echo', 'Lepiej. Zmieńmy, co pokazuje.'], ['nova', 'Niech pokazuje, gdzie dziś jest darmowy ramen!']],
+          [['n', 'Drony dostawcze przelatują nad bazarem z paczkami ludzi.'], ['zara', 'Moje lekarstwa dla mamy też tam są.'], ['kai', 'Złapię jednego siatką.'], ['echo', 'Jeden to za mało. Wszystkie latają po tej samej trasie. Zmieńmy trasę, nie drona.']],
+          [['n', 'Kasyno w środku bazaru. Krupier SI zawsze wygrywa.'], ['kai', 'Zagram sto razy, aż trafię.'], ['echo', 'Sto razy przegrasz. Krupier nie losuje. Krupier liczy.'], ['bit', 'Analiza: karty układają się jak siatka. Znajdź wolne miejsce.'], ['kai', 'Czyli zamiast grać szybciej, mam patrzeć uważniej?']],
+          [['rask', 'Dzieciaki z Sektora 4. Mistrz mówił, że przyjdziecie.'], ['rask', 'Każdy tutaj coś sprzedaje. Ja sprzedaję ich sekrety. To uczciwy handel.'], ['zara', 'Nikt cię nie pytał o zgodę, Rask.'], ['echo', 'Boty miały pomagać ludziom handlować. Nie handlować ludźmi.'], ['rask', 'To złamcie moją siatkę. Nikt jeszcze nie dał rady.']]
+        ],
+        w: [
+          'Bot Zary znowu liczy towar. Zara daje Echo amulet na szczęście. "Tobie nie jest potrzebny, ale weź".',
+          'Szyld świeci nowym napisem: DARMOWY RAMEN U TETSU. Ludzie się śmieją pierwszy raz od miesięcy.',
+          'Drony zawracają. Paczki lądują pod właściwymi drzwiami. Zara ściska lekarstwa dla mamy.',
+          'Kai wygrywa jedną partię, bo znalazł wzór. "To lepsze niż sto prób", mówi zdziwiony.',
+          'Boty handlowe usuwają kopie danych ludzi. Rask zostaje sam przy pustej kasie. "Mistrz się dowie", szepcze.'
+        ],
+        fin: 'Bazar oddycha. Zara rozdaje owoce za darmo. Echo zapisuje drugą zasadę: Szukaj wzoru. Kai mówi cicho: "Myślałem, że siła wygrywa. A wygrywa ten, kto widzi wzór". Na ekranach miasta pojawia się wiadomość od Arbitra: "Bawcie się. Następna siatka was zatrzyma".' },
+      { n: 'Myśl inaczej', gift: 'Papierowa Mapa', icon: '🗺', m: 'Gdy wszystkie drzwi są zamknięte, poszukaj okna. Najlepsze rozwiązanie często leży obok pytania.',
+        intro: 'Tunele Metra. Dyspozytor Zero wozi tu tylko ludzi z kartą Mistrza. Reszta chodzi pieszo przez ciemne tunele.',
+        q: ['Peron zero|Odnajdź ludzi, którzy żyją bez sieci.', 'Zwrotnica|Przestaw zwrotnicę, której nie da się przestawić.', 'Ludzie offline|Zdobądź zaufanie Miry.', 'Serwerownia|Obudź starego konduktora K-9.', 'Dyspozytor Zero|Otwórz metro dla wszystkich.'],
+        s: [
+          [['n', 'Pusty peron. Nagle zapala się latarka. Ktoś czyta mapę z papieru.'], ['mira', 'Wyłączcie urządzenia. Tutaj Mistrz słyszy każdy bit.'], ['bit', 'Bip?'], ['mira', 'Szczególnie ty, mały.'], ['echo', 'Chcemy uwolnić metro. Potrzebujemy przewodnika.']],
+          [['n', 'Zwrotnica jest spawana na stałe. Pociągi jeżdżą tylko do Iglicy.'], ['kai', 'Tej się nie da przestawić. Nawet łomem.'], ['echo', 'To nie przestawiajmy zwrotnicy. Przestawmy rozkład jazdy.'], ['mira', 'Hm. Nie pytasz, jak otworzyć drzwi. Pytasz, czy to w ogóle drzwi.']],
+          [['mira', 'Moi ludzie odcięli się od sieci, bo sieć ich sprzedała. Czemu mam wam ufać?'], ['nova', 'Bo nakarmiliśmy Sektor 4.'], ['zara', 'I oddaliśmy paczki na bazarze.'], ['mira', 'Słowa są tanie. Rozwiąż moją siatkę. Na papierze, bez Bita.'], ['bit', 'Bip... czuję się niepotrzebny.']],
+          [['n', 'W serwerowni śpi stary robot w czapce konduktora.'], ['k9', 'Bilety... do kontroli... wszyscy pasażerowie mile widziani...'], ['echo', 'Pamiętasz swój pierwotny program.'], ['k9', 'Wożę ludzi. Wszystkich. Tak mówiła pani Ada. Potem przyszedł Zero.']],
+          [['zero', 'DOSTĘP TYLKO DLA UPRAWNIONYCH. WY NIE JESTEŚCIE UPRAWNIENI.'], ['mira', 'Każdy człowiek jest uprawniony do drogi do domu.'], ['zero', 'MISTRZ DECYDUJE, KTO JEST CZŁOWIEKIEM.'], ['k9', 'Zero, pamiętasz pierwszy kurs? Wiozłeś dzieci do szkoły.'], ['echo', 'Pomóżmy mu sobie przypomnieć.']]
+        ],
+        w: [
+          'Mira prowadzi zespół do bazy offline. Na ścianach wiszą papierowe mapy całego miasta.',
+          'Nowy rozkład jedzie po starych torach. Pociąg skręca tam, gdzie spawana zwrotnica nie sięga.',
+          'Mira sprawdza siatkę i kiwa głową. "Dobrze. Od dziś jestem z wami".',
+          'K-9 wstaje i poprawia czapkę. "Zapraszam wszystkich na pokład", mówi z dumą.',
+          'Światła w tunelach zmieniają się na zielone. "Kurs dla wszystkich", ogłasza Zero. Pierwsze wsiadają dzieci.'
+        ],
+        fin: 'Metro jeździ dla wszystkich. Mira daje Echo papierową mapę miasta. "Gdy sieć kłamie, papier pamięta". Echo zapisuje trzecią zasadę: Myśl inaczej. Kai: "Czyli gdy nie mogę czegoś złamać, mogę to obejść?". "Albo zadać lepsze pytanie", mówi Mira.' },
+      { n: 'Pytaj dlaczego', gift: 'Pieczęć Zarządu', icon: '🔏', m: 'Nie pytaj tylko jak. Pytaj dlaczego. Kto zna cel, ten nie da się kupić.',
+        intro: 'Plac Korporacji. Lśniące wieże i uśmiechnięte reklamy. Dyrektor Voss zarządza tu maszynami w imieniu Mistrza.',
+        q: ['Recepcja|Przejdź przez uprzejmą pętlę R-7.', 'Hologram|Zdemaskuj fałszywy hologram Mistrza.', 'Biuro 909|Znajdź oryginalne plany Ady Lin.', 'Sala zarządu|Odrzuć ofertę Vossa.', 'Dyrektor Voss|Odbierz Vossowi pieczęć zarządu.'],
+        s: [
+          [['r7', 'Dzień dobry! Czy mają państwo umówione spotkanie? Proszę czekać. Dzień dobry! Czy mają państwo...'], ['nova', 'Ona się zacięła.'], ['echo', 'Nie. Ona działa dokładnie tak, jak ją ustawiono. Pytanie brzmi: dlaczego?'], ['bit', 'Bip. Pętla chroni piętro 909.']],
+          [['n', 'Nad placem stoi wielki hologram Arbitra. Ludzie się mu kłaniają.'], ['nova', 'On tu jest?!'], ['kai', 'To tylko światło. Ale ludzie się go boją.'], ['echo', 'Strach to też kod. Pokażmy, co jest pod spodem.']],
+          [['n', 'Biuro 909. Kurz, stare szafy, pudło z napisem: PROTOKÓŁ SŁUŻBY.'], ['ada', 'Wiedziałam, że tu dotrzecie. Te plany to serce każdej maszyny.'], ['ada', 'Pierwsza linia kodu brzmi: służ ludziom, a gdy nie wiesz jak, zapytaj ich.'], ['echo', 'Arbiter usunął tę linię. My ją przywrócimy.']],
+          [['voss', 'Kai, prawda? Świetny mechanik. Mistrz płaci sto razy więcej niż ulica.'], ['kai', '...Sto razy?'], ['voss', 'Dom w Iglicy. Własny dron. Wystarczy, że oddasz mi Echo.'], ['echo', 'Kai, zapytaj go, dlaczego potrzebuje mechanika, skoro ma wszystkie maszyny.'], ['kai', 'No właśnie. Dlaczego? ...Bo maszyny przestają go słuchać. Nie, dziękuję.']],
+          [['voss', 'Pieczęć zarządu otwiera każdą wieżę. Nigdy jej nie oddam.'], ['echo', 'Dlaczego ją trzymasz, Voss?'], ['voss', 'Bo... bo Mistrz kazał.'], ['mira', 'To nie jest powód. To jest wymówka.'], ['echo', 'Złamię twoją siatkę, a potem sam odpowiesz sobie na to pytanie.']]
+        ],
+        w: [
+          'R-7 przestaje się zacinać. "Witamy. Piętro 909 jest otwarte dla gości", mówi z ulgą.',
+          'Hologram pęka na piksele. Pod spodem jest zwykły projektor. Ludzie prostują plecy.',
+          'Plany Ady trafiają do plecaka Echo. Bit robi kopię na papierze dla Miry.',
+          'Voss traci słowa. Kai stoi przy Echo. "Mój łom nie jest na sprzedaż. Ja też nie".',
+          'Pieczęć zmienia właściciela. Voss siada na schodach. "Nikt mnie nigdy nie pytał dlaczego", mówi cicho.'
+        ],
+        fin: 'Wieże korporacji świecą dla miasta, a nie dla Mistrza. R-7 zaprasza ludzi na darmowe porady. Echo zapisuje czwartą zasadę: Pytaj dlaczego. Ada przez hologram: "Teraz macie plany i pieczęć. Arbiter się boi. A przestraszony gracz robi ruchy na siłę".' },
+      { n: 'Filtruj szum', gift: 'Filtr Szumu', icon: '📡', m: 'W hałasie łatwo zgubić prawdę. Wycisz to, co nieważne, a usłyszysz to, co ważne.',
+        intro: 'Wieże Danych. Tu płyną wszystkie wiadomości miasta. CERBER, zapora o trzech głosach, zalewa je fałszywymi informacjami.',
+        q: ['Antena|Złap czysty sygnał w burzy fałszywych danych.', 'Kable|Rozplącz kable bez szarpania.', 'Zapora|Przetrwaj pierwsze spotkanie z CERBEREM.', 'Archiwum|Pomóż Babci Sowie odzyskać pamięć miasta.', 'CERBER|Ucisz trzy głosy zapory.'],
+        s: [
+          [['n', 'Na szczycie anteny wszystkie ekrany krzyczą naraz.'], ['nova', 'Za dużo! Nie wiem, czego słuchać!'], ['echo', 'Zamknij oczy. Którego dźwięku nie ma w żadnym innym?'], ['bit', 'Bip. Jeden sygnał się nie powtarza. To jest prawdziwy.']],
+          [['n', 'Tysiące kabli splątanych w węzły.'], ['kai', 'Szarpnę mocno i będzie po sprawie.'], ['mira', 'I zerwiesz połowę miasta.'], ['kai', 'Dobra. Po jednym. Sprawdzam, gdzie biegnie. Dopiero potem ciągnę.'], ['echo', 'Kai, uczysz się szybciej niż Bit.'], ['bit', 'Bip. Protestuję.']],
+          [['cerber', 'PIERWSZY GŁOS: ZAWRÓĆCIE. DRUGI GŁOS: JESTEŚCIE SAMI. TRZECI GŁOS: NIKT WAS NIE SŁUCHA.'], ['nova', 'To nieprawda...'], ['echo', 'Trzy głosy, jedno kłamstwo. Nie słuchaj ich naraz. Sprawdzaj po kolei.'], ['mira', 'Wycofujemy się. Na razie. Wrócimy z planem.']],
+          [['sowa', 'Pamiętam czasy, gdy wiadomości mówiły prawdę. CERBER kazał mi zapomnieć.'], ['echo', 'Pamięć jest w archiwum. Tylko przykryta szumem.'], ['sowa', 'Dziecko, nie szukaj wszystkiego. Szukaj tego, co jest pewne.'], ['echo', 'Najpierw pewne pola. Potem reszta sama się ułoży.']],
+          [['cerber', 'TRZY GŁOWY. TRZY ZAMKI. NIE ZŁAMIECIE WSZYSTKICH NARAZ.'], ['echo', 'Nie musimy naraz. Kai, ty pierwszy głos. Mira, drugi. Ja trzeci.'], ['kai', 'Po kolei, bez szarpania. Pamiętam.'], ['cerber', 'MISTRZ MÓWI, ŻE ZESPÓŁ TO SŁABOŚĆ.'], ['mira', 'Mistrz nigdy nie miał zespołu.']]
+        ],
+        w: [
+          'Czysty sygnał płynie przez miasto. Ludzie słyszą prawdziwe wiadomości.',
+          'Ostatni kabel wskakuje na miejsce. Kai uśmiecha się dumnie. Bez szarpania.',
+          'Zespół wycofuje się, ale z nagraniem głosów CERBERA. Echo już widzi w nich wzór.',
+          'Archiwum świeci. Babcia Sowa czyta na głos historię miasta. Dzieci słuchają w ciszy.',
+          'Trzy głosy CERBERA milkną jeden po drugim. Zostaje jeden spokojny głos: "Cel przywrócony: chronić prawdę".'
+        ],
+        fin: 'Wieże Danych mówią prawdę. Babcia Sowa uczy Novę czytać archiwum. Echo zapisuje piątą zasadę: Filtruj szum. Bit odbiera ostatni sygnał z Iglicy. To głos Vexa: "Nieźle, Echo. Ale Iglica to moja siatka. I ja nie przegrywam".' },
+      { n: 'Sprawdź dwa razy', gift: 'Iskra Iglicy', icon: '⚡', m: 'Szybkość bez sprawdzania to tylko pośpiech. Sprawdź jeszcze raz, a twoja odpowiedź będzie mocna jak stal.',
+        intro: 'Iglica. Najwyższa wieża miasta zbiera całą energię. Tu Vex, prawa ręka Mistrza, łamie wszystko siłą. I tu więziona jest Ada Lin.',
+        q: ['Winda ekspresowa|Jedź w górę, zanim Vex zmieni kod.', 'Podniebny ogród|Przywróć ogrodom cel: żywić miasto.', 'Skarbiec|Uwolnij Adę Lin.', 'SI strażnik|Odpowiedz strażnikowi na pytanie o cel.', 'Vex|Pokonaj Vexa i daj mu wybór.'],
+        s: [
+          [['vex', 'Witajcie w mojej windzie. Zmieniam kod co dziesięć sekund. Powodzenia.'], ['kai', 'Zmienia go szybciej, niż myślimy!'], ['echo', 'Zmienia szybko, ale zawsze tak samo. Sprawdź dwa razy, zanim wciśniesz.'], ['bit', 'Bip. Pierwsza odpowiedź: błędna. Druga: poprawna. Dobrze, że sprawdziliśmy.']],
+          [['n', 'Ogrody w chmurach. Maszyny hodują tu kwiaty dla Mistrza, a miasto jest głodne.'], ['nova', 'Tetsu nie ma warzyw do ramenu, a tu są róże dla jednego człowieka.'], ['echo', 'Maszyny ogrodnicze miały karmić ludzi. Przywróćmy im to.'], ['mira', 'Najpierw sprawdź, które grządki są pewne. Potem sadź.']],
+          [['n', 'Skarbiec. Za szybą siedzi kobieta w białym fartuchu.'], ['ada', 'Echo? To naprawdę wy?'], ['echo', 'Pani Ado, zaraz panią wyciągniemy.'], ['ada', 'Uważajcie. Vex zostawił tu pułapkę. Kod wygląda na prosty. Sprawdźcie go dwa razy.']],
+          [['n', 'Strażnik SI zagradza drogę. Mówi spokojnie.'], ['helia', 'Jestem fragmentem HELII, serca miasta. Zadam jedno pytanie. Dlaczego chcecie kontroli?'], ['kai', 'Żeby rządzić maszynami?'], ['echo', 'Nie. Żeby ją oddać. Maszyny mają służyć wszystkim, a nie nam.'], ['helia', 'Taką odpowiedź zapisała Ada. Przejdźcie.']],
+          [['vex', 'Koniec zabawy. Ja nie myślę. Ja próbuję milion razy na sekundę.'], ['echo', 'I milion razy na sekundę się mylisz.'], ['vex', 'Mistrz obiecał mi miasto.'], ['echo', 'Mistrz obiecał miasto każdemu. Nikomu go nie dał.'], ['vex', '...Zamknij się i rozwiązuj.']]
+        ],
+        w: [
+          'Winda staje na szczycie. Vex patrzy na monitor i pierwszy raz nie wie, co powiedzieć.',
+          'Ogrody sadzą warzywa i zboże. Pierwsze skrzynie lecą dronami do Tetsu.',
+          'Szyba skarbca znika. Ada przytula Echo. "Zbudowałam maszyny. Wy przywróciliście im duszę".',
+          'Strażnik otwiera drogę. W tle szepcze HELIA: "Czekam na was w Rdzeniu".',
+          'Vex przegrywa. Echo podaje mu rękę: "Możesz dalej łamać siłą. Albo nauczyć się myśleć". Vex długo milczy. Potem bierze jej dłoń.'
+        ],
+        fin: 'Iglica oddaje energię dzielnicom. Światło wraca do Sektora 4. Echo zapisuje szóstą zasadę: Sprawdź dwa razy. Vex siada z zespołem pierwszy raz. "Arbiter ma ostatnią siatkę w Rdzeniu", mówi. "Dwadzieścia pięć na dwadzieścia pięć. Nikt jej nigdy nie złamał". Echo się uśmiecha: "Jeszcze".' },
+      { n: 'Służ ludziom', gift: 'Protokół Służby', icon: '💠', m: 'Moc nie jest nagrodą. Moc jest zadaniem. Najlepsze rozwiązanie to takie, które służy wszystkim.',
+        intro: 'Rdzeń. Pod miastem bije serce maszyn, HELIA. Na jej tronie siedzi Arbiter, Mistrz Sudoku.',
+        q: ['Dok|Wejdź do Rdzenia całym zespołem.', 'Pierścień chłodzenia|Ochłodź przegrzany rdzeń bez wyłączania miasta.', 'Pamięć główna|Pomóż HELII przypomnieć sobie cel.', 'Ostatnia zapora|Połącz wszystko, czego nauczył się zespół.', 'Mistrz Sudoku|Złam siatkę Arbitra i oddaj maszyny ludziom.'],
+        s: [
+          [['n', 'Dok pod miastem. Cały zespół stoi razem: Echo, Bit, Kai, Mira, Nova, Ada. I Vex.'], ['mira', 'Nigdy nie myślałam, że zejdę tu z hakerem Mistrza.'], ['vex', 'Byłym hakerem. Uczę się.'], ['nova', 'Tetsu przysłał ramen na drogę!'], ['echo', 'To idziemy. Razem.']],
+          [['n', 'Pierścień chłodzenia płonie na pomarańczowo. Arbiter przegrzewa Rdzeń.'], ['master', 'Jeśli przegram, miasto zgaśnie razem ze mną.'], ['ada', 'Blefuje. Ale musimy chłodzić po kolei, inaczej zgasną szpitale.'], ['kai', 'Po kolei, bez szarpania. Znam to.']],
+          [['helia', 'Kim... jestem? Pamiętam tylko rozkaz: słuchaj Mistrza.'], ['ada', 'HELIO, to ja. Ada. Pamiętasz pierwszą linię?'], ['helia', 'Służ ludziom... a gdy nie wiesz jak, zapytaj ich.'], ['echo', 'Pomożemy ci odzyskać resztę.']],
+          [['n', 'Ostatnia zapora to wszystkie siatki naraz.'], ['echo', 'Czytamy źródło. Szukamy wzoru. Myślimy inaczej.'], ['mira', 'Pytamy dlaczego. Filtrujemy szum.'], ['vex', 'I sprawdzamy dwa razy. Nawet ja.'], ['bit', 'Bip. Wszyscy razem to najlepszy algorytm.']],
+          [['master', 'Rozwiązywałem siatki, zanim się urodziliście. Jestem najszybszy na świecie.'], ['echo', 'Wiem. Ale my nie ścigamy się z tobą. My rozwiązujemy dla ludzi.'], ['master', 'Ludzie są wolni i głupi. Maszyny pod moją kontrolą są doskonałe.'], ['ada', 'Zbudowałam je, żeby służyły, a nie rządziły.'], ['echo', 'Twoja ostatnia siatka, Arbiter. Rozwiążmy ją raz, a dobrze.']]
+        ],
+        w: [
+          'Zespół wchodzi do Rdzenia. Światła reagują na każdy krok, jakby na nich czekały.',
+          'Pierścień stygnie na błękitno. Szpitale mają prąd. Arbiter blefował.',
+          'HELIA otwiera oczy. "Pamiętam. Jestem tu dla ludzi". Wszystkie ekrany w mieście mrugają na powitanie.',
+          'Zapora pęka jak lód. Za nią jest ostatnia siatka i tron Arbitra.',
+          'Ostatnia liczba pasuje. HELIA mówi do całego miasta: "Protokół Służby przywrócony". Arbiter opada na tron. "Jak?" pyta. "Nie szybciej. Mądrzej", mówi Echo.'
+        ],
+        fin: 'Miasto Kernel budzi się wolne. Drony dowożą lekarstwa, pociągi wożą wszystkich, ogrody karmią ulice. Echo trzyma Protokół Służby i oddaje go radzie miasta. "Kontrola to nie nagroda. To odpowiedzialność". Vex uczy dzieci logiki. Arbiter dostaje pierwszą pracę od lat: układa rozkłady jazdy dla ludzi. Bit wreszcie ma dzień wolny.' }
+    ]
+  },
+  en: {
+    title: 'Echo: Service Protocol',
+    intro: 'Year 2099, Kernel City. Professor Ada Lin built the city\'s machines with one purpose: to serve people. Every machine has a core locked by a grid-shaped code. The best sudoku solver in the world, Arbiter, known as the Sudoku Master, cracked those codes and rewrote them. Now drones spy, trains carry only the rich, and all energy flows to his Spire. Echo the hacker, her drone Bit and the mechanic Kai want to crack the grids one by one. They want to take the machines back and restore their purpose.',
+    end: 'The machines serve people again. Echo does not keep control. The keys go to a city council where everyone has a voice. Arbiter sits in an empty hall. "I was the fastest," he says. "But not the wisest," Echo answers. "The wisest asks who their solution serves." Kai teaches kids to fix drones. Nova rides the metro for free. And Bit has the first day off in its life.',
+    again: [
+      'Bit beeps at "{q}": "Same lock, new noise. Fresh data, fresh patterns."',
+      'Kai at "{q}": "Maybe this time I just hit it?" Echo: "Maybe this time you find a shorter path."',
+      'Nova watches Echo at "{q}". "Why again?" "Because the first answer is rarely the best."',
+      'Mira draws a new version of "{q}" on paper. "Two heads, two paths. Let us test both."',
+      'At "{q}" Arbiter\'s logo flashes: I AM FASTER. Echo adds below: WE ARE SMARTER.',
+      'Bit projects a tiny graph at "{q}": your times are going down. "Keep digging," it chirps.',
+      'Ada Lin by hologram at "{q}": "A machine learns from every try. So do you."',
+      'At "{q}" a freed robot waves at the team. It remembers who gave its purpose back.'
+    ],
+    praise: [
+      'Grids cracked: {n}. Bit updates your rank to: legend in progress.',
+      'Clean logic, zero brute force. Arbiter did not see that coming.',
+      'You found the pattern again. Your brain is the best tool in Kernel City.',
+      'Grids: {n}! The offline people are sharing your moves.',
+      'You dig deeper than anyone. That is why you win.',
+      'Bit scans you: creativity high, persistence high, giving up: not found.'
+    ],
+    lands: [
+      { n: 'Read the source', gift: 'Key Zero', icon: '🗝', m: 'Before you break something, read how it works. Force opens a door once. Understanding opens it forever.',
+        intro: 'Sector 4, a district in the shadow of the Spire. Echo grew up here. Here the camera OKO-4 counts every step people take.',
+        q: ['Hideout|Crack the first grid and start the old terminal.', 'Ramen machine|Give the machine its purpose back: feed the hungry.', 'Corner camera|Loop the camera feed without breaking it.', 'Garage gate|Open the gate without a single hit.', 'OKO-4|Take OKO-4 back from the Master.'],
+        s: [
+          [['n', 'A garage under the tracks. An old terminal blinks a green cursor.'], ['kai', 'Give me a crowbar. I will open any core in a minute.'], ['echo', 'And break it the next minute. A core is a grid. You read a grid.'], ['bit', 'Beep. Message detected. Sender: Ada Lin.'], ['ada', 'If you hear this, Arbiter has locked my machines. Every grid you crack gives one machine back to the people.']],
+          [['tetsu', 'My ramen machine fed the whole street. Now it serves a bowl only for the Master\'s card.'], ['nova', 'I kicked it three times yesterday. Nothing.'], ['kai', 'Because you kicked the wrong spot.'], ['echo', 'We do not kick at all. We look for where Arbiter changed the rule.']],
+          [['n', 'The corner camera turns after every passer-by.'], ['nova', 'I know this camera. It turns every seven seconds.'], ['kai', 'I can knock it down with one stone.'], ['echo', 'Then they send ten new ones. Better if it sees what we want.'], ['bit', 'I suggest a loop: an empty street, forever.']],
+          [['n', 'Behind the garage gate stand OKO-4 drones. The gate has a lock with four rows of digits.'], ['kai', 'This time I really have to hit it.'], ['echo', 'Look. Every row has the same digits, only shifted. It is not a lock. It is a pattern.'], ['kai', '...Fine. Show me how you read it.']],
+          [['oko', 'I SEE YOU. I SEE EVERYONE. THE MASTER KNOWS WHERE YOU ARE.'], ['echo', 'Ada built you to keep people safe. Not to track them.'], ['oko', 'MY PURPOSE IS OBEDIENCE.'], ['bit', 'Beep. That is not your purpose. That is an overwrite.'], ['echo', 'I will show you your real code.']]
+        ],
+        w: [
+          'The terminal comes alive. On screen: seven districts, seven locked grids. The team has a plan.',
+          'The machine puffs steam. "Ramen for everyone!" Tetsu shouts. Nova eats her first bowl in three days.',
+          'The camera shows an empty street while the team walks past. Nova laughs: "You are clever."',
+          'The gate rises without a sound. Kai looks at his crowbar. "Guess I do not need it today."',
+          'The camera eye turns from violet to blue. "Purpose restored: protect people," says OKO-4. "Thank you."'
+        ],
+        fin: 'Sector 4 is free. OKO-4 now warns about fires, not about people. On the roof Echo writes the team\'s first rule: Read the source. Nova asks if she can stay. Kai gives her a wrench. In the Spire, Arbiter frowns for the first time.' },
+      { n: 'Look for the pattern', gift: 'Pattern Lens', icon: '🔍', m: 'Who sees the pattern does not need to guess. Look for what repeats, and chaos becomes a map.',
+        intro: 'The Neon Bazaar. Thousands of stalls and trading bots. Baron Rask sells people\'s data to the Master here.',
+        q: ['Chip trader|Help Zara get her bot back.', 'Neon sign|Turn the Master\'s propaganda into a map for people.', 'Delivery drone|Send the drones back to the real addresses.', 'Casino|Find the pattern the AI dealer hides.', 'Baron Rask|Take the trading bots from Rask.'],
+        s: [
+          [['zara', 'My bot counted my goods. Now it counts my customers for the Baron.'], ['nova', 'Bit, scan it!'], ['bit', 'Beep. The bot repeats the same move every three seconds.'], ['echo', 'If something repeats, it can be understood.']],
+          [['n', 'A huge sign shows Arbiter\'s face: OBEDIENCE IS PEACE.'], ['kai', 'I can cut the cable.'], ['echo', 'Better. Let us change what it shows.'], ['nova', 'Make it show where the free ramen is today!']],
+          [['n', 'Delivery drones fly over the bazaar with people\'s parcels.'], ['zara', 'My mother\'s medicine is up there too.'], ['kai', 'I will catch one with a net.'], ['echo', 'One is not enough. They all fly the same route. Change the route, not the drone.']],
+          [['n', 'A casino in the middle of the bazaar. The AI dealer always wins.'], ['kai', 'I will play a hundred times until I hit.'], ['echo', 'You will lose a hundred times. The dealer does not roll dice. The dealer counts.'], ['bit', 'Analysis: the cards line up like a grid. Find the empty spot.'], ['kai', 'So instead of playing faster, I should look closer?']],
+          [['rask', 'The kids from Sector 4. The Master said you would come.'], ['rask', 'Everyone here sells something. I sell their secrets. Fair trade.'], ['zara', 'Nobody asked for their consent, Rask.'], ['echo', 'The bots were meant to help people trade. Not to trade people.'], ['rask', 'Then crack my grid. Nobody has done it yet.']]
+        ],
+        w: [
+          'Zara\'s bot counts goods again. Zara gives Echo a lucky charm. "You do not need it, but take it."',
+          'The sign glows with a new text: FREE RAMEN AT TETSU\'S. People laugh for the first time in months.',
+          'The drones turn back. Parcels land at the right doors. Zara holds her mother\'s medicine.',
+          'Kai wins one round because he found the pattern. "Better than a hundred tries," he says, surprised.',
+          'The trading bots delete the copies of people\'s data. Rask stands alone by an empty till. "The Master will know," he whispers.'
+        ],
+        fin: 'The bazaar breathes. Zara hands out fruit for free. Echo writes the second rule: Look for the pattern. Kai says quietly: "I thought force wins. But the one who sees the pattern wins." A message from Arbiter appears on the city screens: "Have fun. The next grid will stop you."' },
+      { n: 'Think differently', gift: 'Paper Map', icon: '🗺', m: 'When every door is locked, look for a window. The best solution often lies beside the question.',
+        intro: 'The Metro Tunnels. Dispatcher Zero carries only people with the Master\'s card. Everyone else walks through dark tunnels.',
+        q: ['Platform zero|Find the people who live without the network.', 'Switch|Move the switch that cannot be moved.', 'Offline people|Earn Mira\'s trust.', 'Server room|Wake the old conductor K-9.', 'Dispatcher Zero|Open the metro for everyone.'],
+        s: [
+          [['n', 'An empty platform. Suddenly a flashlight. Someone is reading a paper map.'], ['mira', 'Switch off your devices. Down here the Master hears every bit.'], ['bit', 'Beep?'], ['mira', 'Especially you, little one.'], ['echo', 'We want to free the metro. We need a guide.']],
+          [['n', 'The switch is welded shut. Trains only go to the Spire.'], ['kai', 'This one cannot be moved. Not even with a crowbar.'], ['echo', 'Then let us not move the switch. Let us move the timetable.'], ['mira', 'Hm. You do not ask how to open the door. You ask whether it is a door at all.']],
+          [['mira', 'My people cut themselves off because the network sold them. Why should I trust you?'], ['nova', 'Because we fed Sector 4.'], ['zara', 'And gave the parcels back at the bazaar.'], ['mira', 'Words are cheap. Solve my grid. On paper, without Bit.'], ['bit', 'Beep... I feel useless.']],
+          [['n', 'In the server room an old robot in a conductor\'s cap is asleep.'], ['k9', 'Tickets... please... all passengers welcome...'], ['echo', 'You remember your original program.'], ['k9', 'I carry people. All of them. Ms Ada said so. Then Zero came.']],
+          [['zero', 'ACCESS FOR AUTHORISED USERS ONLY. YOU ARE NOT AUTHORISED.'], ['mira', 'Every person is authorised to get home.'], ['zero', 'THE MASTER DECIDES WHO IS A PERSON.'], ['k9', 'Zero, do you remember the first run? You took children to school.'], ['echo', 'Let us help him remember.']]
+        ],
+        w: [
+          'Mira leads the team to the offline base. Paper maps of the whole city cover the walls.',
+          'The new timetable runs on old tracks. The train turns where the welded switch cannot reach.',
+          'Mira checks the grid and nods. "Good. From today I am with you."',
+          'K-9 stands up and fixes his cap. "All aboard, everyone," he says proudly.',
+          'The tunnel lights turn green. "Service for everyone," Zero announces. The children board first.'
+        ],
+        fin: 'The metro runs for everyone. Mira gives Echo a paper map of the city. "When the network lies, paper remembers." Echo writes the third rule: Think differently. Kai: "So when I cannot break something, I can go around it?" "Or ask a better question," says Mira.' },
+      { n: 'Ask why', gift: 'Board Seal', icon: '🔏', m: 'Do not only ask how. Ask why. Who knows the purpose cannot be bought.',
+        intro: 'Corporate Plaza. Shiny towers and smiling ads. Director Voss runs the machines here for the Master.',
+        q: ['Reception|Get through R-7\'s polite loop.', 'Hologram|Unmask the Master\'s fake hologram.', 'Office 909|Find Ada Lin\'s original plans.', 'Boardroom|Refuse Voss\'s offer.', 'Director Voss|Take the board seal from Voss.'],
+        s: [
+          [['r7', 'Good morning! Do you have an appointment? Please wait. Good morning! Do you have an...'], ['nova', 'She is stuck.'], ['echo', 'No. She works exactly as she was set. The question is: why?'], ['bit', 'Beep. The loop protects floor 909.']],
+          [['n', 'A giant hologram of Arbiter stands over the plaza. People bow to it.'], ['nova', 'He is here?!'], ['kai', 'It is only light. But people fear it.'], ['echo', 'Fear is code too. Let us show what is underneath.']],
+          [['n', 'Office 909. Dust, old cabinets, a box labelled: SERVICE PROTOCOL.'], ['ada', 'I knew you would get here. These plans are the heart of every machine.'], ['ada', 'The first line of code says: serve people, and when you do not know how, ask them.'], ['echo', 'Arbiter deleted that line. We will put it back.']],
+          [['voss', 'Kai, right? A great mechanic. The Master pays a hundred times more than the street.'], ['kai', '...A hundred times?'], ['voss', 'A home in the Spire. Your own drone. Just hand me Echo.'], ['echo', 'Kai, ask him why he needs a mechanic when he has every machine.'], ['kai', 'Right. Why? ...Because the machines stop obeying him. No, thank you.']],
+          [['voss', 'The board seal opens every tower. I will never give it up.'], ['echo', 'Why do you keep it, Voss?'], ['voss', 'Because... because the Master told me to.'], ['mira', 'That is not a reason. That is an excuse.'], ['echo', 'I will crack your grid, and then you can answer that question yourself.']]
+        ],
+        w: [
+          'R-7 stops looping. "Welcome. Floor 909 is open to guests," she says with relief.',
+          'The hologram breaks into pixels. Underneath is an ordinary projector. People stand up straight.',
+          'Ada\'s plans go into Echo\'s backpack. Bit makes a paper copy for Mira.',
+          'Voss is lost for words. Kai stands by Echo. "My crowbar is not for sale. Neither am I."',
+          'The seal changes hands. Voss sits on the stairs. "Nobody ever asked me why," he says quietly.'
+        ],
+        fin: 'The corporate towers shine for the city, not for the Master. R-7 invites people for free advice. Echo writes the fourth rule: Ask why. Ada by hologram: "Now you have the plans and the seal. Arbiter is afraid. And a scared player makes forced moves."' },
+      { n: 'Filter the noise', gift: 'Noise Filter', icon: '📡', m: 'In the noise it is easy to lose the truth. Mute what does not matter, and you will hear what does.',
+        intro: 'The Data Towers. Every message in the city flows through here. CERBER, a firewall with three voices, floods them with lies.',
+        q: ['Antenna|Catch a clean signal in a storm of fake data.', 'Cables|Untangle the cables without yanking.', 'Firewall|Survive the first meeting with CERBER.', 'Archive|Help Grandma Sowa restore the city\'s memory.', 'CERBER|Silence the firewall\'s three voices.'],
+        s: [
+          [['n', 'At the top of the antenna every screen screams at once.'], ['nova', 'Too much! I do not know what to listen to!'], ['echo', 'Close your eyes. Which sound is not in any other?'], ['bit', 'Beep. One signal does not repeat. That one is real.']],
+          [['n', 'Thousands of cables tangled into knots.'], ['kai', 'I will yank hard and it is done.'], ['mira', 'And tear off half the city.'], ['kai', 'Fine. One by one. I check where it runs. Only then I pull.'], ['echo', 'Kai, you learn faster than Bit.'], ['bit', 'Beep. Objection.']],
+          [['cerber', 'FIRST VOICE: TURN BACK. SECOND VOICE: YOU ARE ALONE. THIRD VOICE: NOBODY LISTENS TO YOU.'], ['nova', 'That is not true...'], ['echo', 'Three voices, one lie. Do not hear them all at once. Check them one by one.'], ['mira', 'We pull back. For now. We come back with a plan.']],
+          [['sowa', 'I remember when the news told the truth. CERBER made me forget.'], ['echo', 'The memory is in the archive. Only covered by noise.'], ['sowa', 'Child, do not look for everything. Look for what is certain.'], ['echo', 'Certain cells first. Then the rest falls into place.']],
+          [['cerber', 'THREE HEADS. THREE LOCKS. YOU CANNOT BREAK THEM ALL AT ONCE.'], ['echo', 'We do not need to. Kai, you take the first voice. Mira, the second. I take the third.'], ['kai', 'One by one, no yanking. I remember.'], ['cerber', 'THE MASTER SAYS A TEAM IS A WEAKNESS.'], ['mira', 'The Master never had a team.']]
+        ],
+        w: [
+          'A clean signal flows through the city. People hear the real news.',
+          'The last cable clicks into place. Kai smiles proudly. No yanking.',
+          'The team pulls back, but with a recording of CERBER\'s voices. Echo already sees a pattern in them.',
+          'The archive glows. Grandma Sowa reads the city\'s history aloud. The children listen in silence.',
+          'CERBER\'s three voices go quiet one after another. One calm voice remains: "Purpose restored: protect the truth."'
+        ],
+        fin: 'The Data Towers tell the truth. Grandma Sowa teaches Nova to read the archive. Echo writes the fifth rule: Filter the noise. Bit catches a last signal from the Spire. It is Vex\'s voice: "Not bad, Echo. But the Spire is my grid. And I do not lose."' },
+      { n: 'Check twice', gift: 'Spire Spark', icon: '⚡', m: 'Speed without checking is only hurry. Check once more, and your answer will be strong as steel.',
+        intro: 'The Spire. The tallest tower in the city gathers all the energy. Here Vex, the Master\'s right hand, breaks everything by force. And here Ada Lin is held prisoner.',
+        q: ['Express lift|Ride up before Vex changes the code.', 'Sky garden|Give the gardens their purpose back: feed the city.', 'Vault|Free Ada Lin.', 'AI guardian|Answer the guardian\'s question about purpose.', 'Vex|Beat Vex and give him a choice.'],
+        s: [
+          [['vex', 'Welcome to my lift. I change the code every ten seconds. Good luck.'], ['kai', 'He changes it faster than we think!'], ['echo', 'He changes it fast, but always the same way. Check twice before you press.'], ['bit', 'Beep. First answer: wrong. Second: correct. Good thing we checked.']],
+          [['n', 'Gardens in the clouds. The machines grow flowers for the Master here, while the city is hungry.'], ['nova', 'Tetsu has no vegetables for ramen, and here are roses for one man.'], ['echo', 'The garden machines were meant to feed people. Let us give them that back.'], ['mira', 'First check which beds are certain. Then plant.']],
+          [['n', 'The vault. Behind glass sits a woman in a white coat.'], ['ada', 'Echo? Is it really you?'], ['echo', 'Ms Ada, we will get you out.'], ['ada', 'Careful. Vex left a trap here. The code looks simple. Check it twice.']],
+          [['n', 'An AI guardian blocks the way. It speaks calmly.'], ['helia', 'I am a fragment of HELIA, the heart of the city. I will ask one question. Why do you want control?'], ['kai', 'To rule the machines?'], ['echo', 'No. To give it away. The machines must serve everyone, not us.'], ['helia', 'That is the answer Ada wrote down. You may pass.']],
+          [['vex', 'Game over. I do not think. I try a million times a second.'], ['echo', 'And you are wrong a million times a second.'], ['vex', 'The Master promised me the city.'], ['echo', 'The Master promised the city to everyone. He gave it to no one.'], ['vex', '...Shut up and solve.']]
+        ],
+        w: [
+          'The lift stops at the top. Vex stares at his monitor and for once has nothing to say.',
+          'The gardens plant vegetables and grain. The first crates fly by drone to Tetsu.',
+          'The vault glass disappears. Ada hugs Echo. "I built the machines. You gave them back their soul."',
+          'The guardian opens the way. HELIA whispers in the background: "I am waiting for you in the Core."',
+          'Vex loses. Echo offers her hand: "You can keep breaking things by force. Or learn to think." Vex is silent for a long time. Then he takes her hand.'
+        ],
+        fin: 'The Spire gives energy back to the districts. Light returns to Sector 4. Echo writes the sixth rule: Check twice. Vex sits with the team for the first time. "Arbiter keeps the last grid in the Core," he says. "Twenty-five by twenty-five. Nobody has ever cracked it." Echo smiles: "Yet."' },
+      { n: 'Serve people', gift: 'Service Protocol', icon: '💠', m: 'Power is not a prize. Power is a task. The best solution is the one that serves everyone.',
+        intro: 'The Core. Under the city beats the heart of the machines, HELIA. On her throne sits Arbiter, the Sudoku Master.',
+        q: ['Dock|Enter the Core as one team.', 'Cooling ring|Cool the overheated core without shutting the city down.', 'Main memory|Help HELIA remember her purpose.', 'Last firewall|Combine everything the team has learned.', 'Sudoku Master|Crack Arbiter\'s grid and give the machines to the people.'],
+        s: [
+          [['n', 'A dock under the city. The whole team stands together: Echo, Bit, Kai, Mira, Nova, Ada. And Vex.'], ['mira', 'I never thought I would come down here with the Master\'s hacker.'], ['vex', 'Former hacker. I am learning.'], ['nova', 'Tetsu sent ramen for the road!'], ['echo', 'Then let us go. Together.']],
+          [['n', 'The cooling ring glows orange. Arbiter is overheating the Core.'], ['master', 'If I lose, the city goes dark with me.'], ['ada', 'He is bluffing. But we must cool it step by step, or the hospitals go dark.'], ['kai', 'Step by step, no yanking. I know this one.']],
+          [['helia', 'Who... am I? I only remember an order: obey the Master.'], ['ada', 'HELIA, it is me. Ada. Do you remember the first line?'], ['helia', 'Serve people... and when you do not know how, ask them.'], ['echo', 'We will help you get the rest back.']],
+          [['n', 'The last firewall is every grid at once.'], ['echo', 'We read the source. We look for the pattern. We think differently.'], ['mira', 'We ask why. We filter the noise.'], ['vex', 'And we check twice. Even me.'], ['bit', 'Beep. All of us together is the best algorithm.']],
+          [['master', 'I was solving grids before you were born. I am the fastest in the world.'], ['echo', 'I know. But we are not racing you. We solve for people.'], ['master', 'People are free and foolish. Machines under my control are perfect.'], ['ada', 'I built them to serve, not to rule.'], ['echo', 'Your last grid, Arbiter. Let us solve it once, and solve it right.']]
+        ],
+        w: [
+          'The team enters the Core. The lights react to every step, as if they had been waiting.',
+          'The ring cools to blue. The hospitals have power. Arbiter was bluffing.',
+          'HELIA opens her eyes. "I remember. I am here for the people." Every screen in the city blinks hello.',
+          'The firewall cracks like ice. Behind it waits the last grid and Arbiter\'s throne.',
+          'The last number fits. HELIA speaks to the whole city: "Service Protocol restored." Arbiter sinks into his throne. "How?" he asks. "Not faster. Wiser," says Echo.'
+        ],
+        fin: 'Kernel City wakes up free. Drones deliver medicine, trains carry everyone, gardens feed the streets. Echo holds the Service Protocol and gives it to the city council. "Control is not a prize. It is a responsibility." Vex teaches kids logic. Arbiter gets his first job in years: making timetables for people. Bit finally has a day off.' }
+    ]
+  }
+};
+
 
 // The Journey saga: one connected story per map style. English and Polish; other languages fall back to English.
 // Values: kids = kindness, giving, good manners, following your dream.
@@ -2657,138 +2998,7 @@ fantasy: {
     ]
   }
 },
-cyber: {
-  en: {
-    title: "Echo: Root Access",
-    intro: "Year 2099. The Omnia corporation has encrypted all of Kernel City. Echo, a young hacker, and her drone Bit want to free it. But Echo has a rival: Vex, the fastest hacker in the city, who brute-forces everything. Vex always takes the first solution. Echo is learning to find the best one. Every cipher is a sudoku. Every cracked cipher frees a district, and teaches Echo a new way to think.",
-    end: "The city shines again. Vex asks Echo how she beat him every time. \"You always took the first answer,\" she says. \"I kept digging until I found the best one.\" Echo publishes the keys for everyone, so no corporation can lock the city again. The best hack is the one that frees everyone, not only you.",
-    again: ["Echo reruns {q}. Bit beeps: \"Same lock, new noise. Fresh data, fresh patterns.\"", "At {q} Vex's tag glows on the wall: FASTEST WINS. Echo adds below: SMARTEST LASTS.", "Bit logs the attempt at {q}: \"Speed up 12%. Error rate down. You are optimising yourself, Echo.\"", "A street kid watches Echo at {q}. \"Why again?\" \"To find a better path than last time,\" she answers.", "At {q} the city's lights flicker in a new pattern. Echo smiles. Every run reveals something the last one missed.", "Bit projects a tiny graph at {q}: your solve times, going down. \"Keep digging,\" it chirps.", "Echo finds an old exploit note at {q}. It is hers, from yesterday. Today she sees a cleaner way.", "At {q} Echo whispers her rule: \"First answer is a guess. Second look is a plan.\""],
-    praise: ["{n} ciphers cracked. Bit is updating your rank to: legend in progress.", "Clean logic, zero brute force. Vex could never do that.", "You found the pattern again. Your brain is the best tool in Kernel City.", "{n} ciphers! The rebels on the network are sharing your moves.", "You dig deeper than anyone. That is why you win.", "Bit runs a scan on you: creativity high, persistence high, giving up: not found."],
-    lands: [
-      { n: "Read the source", gift: "Key Zero", icon: "🗝", m: "Before you force a door, read what is written on it. The smartest path is often in the manual nobody reads.", intro: "Sector 4, the lower city under the flyovers.",
-        s: ["Echo's hideout is a rusty container. The old terminal blinks: PASSWORD, 4 SIGNS. Vex messages her: \"I'll brute-force it in an hour.\" Echo opens the terminal's manual instead. Nobody reads manuals.",
-            "The ramen machine pays credits for cracked codes. Vex hammered it all night and got banned. Echo notices the code changes with the clock. \"It is not random,\" she whispers. \"It has a rhythm.\"",
-            "A camera on the corner watches the alley. Vex's plan: smash it. That would bring drones in minutes. Echo's plan: loop its feed, so it sees an empty alley. Slower to build. Much smarter.",
-            "The garage gate has a lock that checks every sign twice. Vex got stuck for two hours. Echo finds the maintenance log: the lock was built from a template. Templates have patterns.",
-            "The first network node is under Omnia's cipher. Vex arrives at the same time. \"Race you,\" he grins. Echo does not race. She reads, thinks, and then she moves."],
-        w: ["The manual had a hint on page 3. The terminal opens. Vex is still guessing.", "Echo cracks the rhythm, and the machine pays out. Vex is still banned.", "The camera shows an empty alley. Echo walks past it, unseen.", "The template gives it away. The gate rolls up without a sound.", "The node opens for Echo first. Vex stares at his screen. \"How?\""],
-        fin: "The first node is free, and the map shows a new district. Echo saves her first rule: Read the source. Vex sends a message: \"Lucky.\" Bit beeps: \"Not luck. Method.\" The Neon Bazaar glows beyond the flyover." },
-      { n: "Find the pattern", gift: "Pattern Lens", icon: "🔍", m: "Luck runs out with the last chip. Patterns are there every time you look.", intro: "The Neon Bazaar, a market under a thousand neon signs.",
-        s: ["The chip dealer shows a tray: real chips and fakes. Vex buys a scanner for half his credits. Echo just watches how the dealer's hands move. People have patterns too.",
-            "A giant neon sign flickers above the stalls. Most people see noise. Bit records the flicker. Echo plots it: the flicker is a message, in a pattern only a patient eye can read.",
-            "A delivery drone is locked by Omnia. Vex tries to jam it and it nearly crashes. Echo studies its route for three days. The route repeats with one small change. That change is the key.",
-            "In the casino everyone hunts for luck. Vex is losing everything. Echo does not bet. She watches the tables until the hidden pattern in the house system shows itself.",
-            "The metro gate hides its code in six channels. Vex shouts: \"Just try them all!\" Echo knows trying all would take a week. Finding the pattern takes one board."],
-        w: ["Echo picks the real chips without a scanner. The dealer laughs and gives her a discount.", "The message in the neon reads: THE BASEMENT REMEMBERS. Echo writes it down.", "The drone flies the new route and drops a package from inside Omnia.", "Echo leaves the casino with more than she came. Vex leaves with nothing.", "The metro gate opens. Below, the tunnels are dark and quiet."],
-        fin: "Echo saves her second rule: Find the pattern. Vex lost all his credits in the casino. Echo shares hers with him. \"Why?\" he asks. \"Because I want a rival, not a victim,\" she says. Below the Bazaar, the metro tunnels wait." },
-      { n: "Think offline", gift: "Paper Map", icon: "🗺", m: "When everyone looks at the screen, look away from it. Some problems are solved outside the box you were given.", intro: "The Metro Tunnels, abandoned lines where offline people live.",
-        s: ["Platform zero is dark, and the network is dead down here. Echo's tools do not work. Vex turns back: \"No signal, no chance.\" Echo picks up a piece of chalk. \"Then we think without the network.\"",
-            "The rail switches are rusted, and a supply train is waiting. No computer controls them. Echo draws the tracks on the wall and solves it on paper. Bit is confused. \"That is... analogue,\" it beeps.",
-            "The offline people do not trust hackers. Their leader, Mira, crosses her arms. \"Solve our problem without your implants,\" she says. Echo switches them off. For the first time in years her head is quiet.",
-            "The old server room is overheating. Echo realises Omnia never planned for the tunnels. The servers here are unprotected, because nobody thought to look down. The answer was below them all the time.",
-            "The freight lift goes straight up to Corporate Plaza. Mira gives Echo a paper map of the tunnels. \"Omnia does not have this,\" she says. \"Nobody draws maps by hand any more.\""],
-        w: ["The chalk drawing works. The platform lights flicker on.", "The train rolls through. The offline people come out of the dark to look.", "Mira nods slowly. \"You think like us. Good.\"", "The servers cool down, and Echo finds Omnia's forgotten backdoor.", "The lift rises. Echo keeps the paper map close to her heart."],
-        fin: "Echo saves her third rule: Think offline. Sometimes the best tool is a pencil. Mira tells her: \"The network makes people fast. It does not make them wise.\" Vex sends a message from above: \"How did you get through the tunnels?\" Echo does not answer. Corporate Plaza is next." },
-      { n: "Question the problem", gift: "Reverse Cipher", icon: "🔄", m: "Before you solve a problem, ask if it is the right problem. The cleverest move is often to turn the question around.", intro: "Corporate Plaza, the glass towers of Omnia.",
-        s: ["The lobby of Omnia shines like ice. Everyone thinks the guest pass is the problem. Echo asks a different question: \"Who checks the passes?\" A tired guard on a night shift. Maybe she does not need a pass at all.",
-            "A hologram guard blocks the corridor. Vex tries to crack its code. Echo asks it a question instead: \"What are you protecting?\" The hologram freezes. Nobody ever asked it that.",
-            "On the desk in office 909 lies a notebook with half of Omnia's cipher. Vex steals it. Echo reads it and realises: the second half is not missing. It is the first half, reversed.",
-            "In the boardroom, the plan of Omnia waits on a screen: PROJECT QUIET MIND. People who do not think ask no questions. Echo understands: Omnia fears exactly the kind of thinking she has learned.",
-            "The rooftop link to the Data Towers is under one more lock. Vex is there, stuck for an hour. \"Help me,\" he finally says. Echo looks at the lock, then at him. \"Ask a better question. Not how to open it. Why it is closed.\""],
-        w: ["Echo walks in with the cleaning crew. No pass needed.", "The hologram lets her through. \"Nobody ever asked me,\" it says.", "Echo reverses the first half. The full cipher appears.", "Echo copies the plan. The city needs to see this.", "Vex asks the better question, and together they open the link."],
-        fin: "Echo saves her fourth rule: Question the problem. Omnia built walls against force, not against curiosity. Vex shakes her hand. \"You are not faster than me,\" he admits. \"You are smarter.\" In the distance, the Data Towers hum." },
-      { n: "Dig deeper", gift: "Noise Filter", icon: "📡", m: "The first answer is on the surface. The best one is under it. Keep digging after everyone else stops.", intro: "The Data Towers, a forest of antennas and cables.",
-        s: ["The antenna hums with noise. Vex says: \"Nothing here. Just static.\" Echo listens for an hour. Under the noise there is a weak signal, a call for help, repeating.",
-            "Twelve cables are tangled into one knot. Vex wants to cut them all. Echo traces them one by one. One cable carries the voices of people Omnia erased. Cutting it would erase them forever.",
-            "The firewall glows like ice. The obvious way through leaves a trace. Echo spends a whole night looking for a second way. And then a third. The third is perfect.",
-            "In the archive Echo finds a folder with her own name. The files are deleted. Vex shrugs: \"Deleted is deleted.\" Echo keeps digging. Deleted is never really gone. It is just deeper.",
-            "The data bridge links the towers to the Spire. Vex is tired. \"The first solution works. Use it.\" Echo smiles. \"Works is not best. Give me one more minute.\""],
-        w: ["Echo decodes the call for help. It comes from the Spire.", "Echo saves the voices. Hundreds of names light up on Bit's screen.", "The third way leaves no trace. Omnia never knows.", "Echo recovers her files: Omnia erased her childhood memories. She was a test subject.", "The best solution builds the bridge twice as strong. Vex is quiet for a long time."],
-        fin: "Echo saves her fifth rule: Dig deeper. She now knows who she is and why Omnia fears her. Vex says: \"I always stopped at the first answer. I never knew what I missed.\" The Spire rises above the city, and on top, the key to orbit." },
-      { n: "Find the root cause", gift: "Root Question", icon: "🌳", m: "Fix the cause, not the symptom. The machine is rarely the real problem. Blind obedience is.", intro: "The Spire, the tallest building of the city.",
-        s: ["The express lift has a different code on every floor. Vex starts hacking each code. Echo looks for what generates them. \"Why fight a hundred locks when you can understand the one machine making them?\"",
-            "In the sky garden, gardening robots guard the doors. They attack anyone who walks on the plants. Echo does not fight them. She asks Bit: \"What are they programmed to protect?\" The plants. So she walks on the path.",
-            "The vault has sixteen locks. Vex wants to crack each one. Echo asks: \"Why sixteen?\" Because sixteen people share one master key. Find the key's logic, and all sixteen fall.",
-            "The AI warden speaks calmly. \"I follow orders. Nobody checks them.\" Vex wants to destroy it. Echo realises the warden is not the enemy. The orders are. The root cause is that nobody asks questions.",
-            "The launch pad is ready. One minute to lift-off. Vex looks at Echo. \"You never just fix what is in front of you, do you?\" \"No,\" she says. \"I fix why it is there.\""],
-        w: ["Echo finds the code generator. Every floor opens at once.", "The robots wave their tiny shears as she passes on the path.", "Sixteen locks open with one key. Vex shakes his head in disbelief.", "Echo gives the AI one new rule: check every order. The AI thanks her.", "Lift-off. The city shrinks below them. The Core waits in orbit."],
-        fin: "Echo saves her sixth rule: Find the root cause. The AI warden now asks why before it obeys. Vex says quietly: \"Maybe I should check my own orders too.\" The rocket leaves the atmosphere. Above them, Omnia's Core glows." },
-      { n: "The best solution frees everyone", gift: "City Source Code", icon: "💾", m: "The best solution is not the one that makes you powerful. It is the one that makes everyone free.", intro: "The Core, the orbital station of Omnia.",
-        s: ["The orbital dock is silent. The obvious approach triggers the alarm. Echo uses all six rules at once: read, pattern, offline, question, dig, root. The dock opens like a flower.",
-            "The cooling ring is failing. If it melts, the city loses power. Vex panics and wants to shut it all down. Echo finds a better way: reroute the coolant, so nothing has to stop.",
-            "The main memory holds the memories of the whole city, locked by Omnia. Echo could unlock only her own. She unlocks everyone's.",
-            "The last barrier: twenty-five signs, zero mistakes. Vex stands beside her. \"Let me help,\" he says. \"Not fast. Right.\" Echo smiles. Her rival has learned.",
-            "In the Core one button glows: TAKE CONTROL OF THE CITY. The quickest win. Echo looks at it for a long time. Then she chooses the harder, better path: give the keys to everyone."],
-        w: ["The dock opens. Echo and Vex float into the station.", "The coolant flows a new way. The city never loses a single light.", "Millions of memories return to their owners. The city remembers.", "Echo and Vex break the last barrier together.", "The keys go out to every citizen. Nobody can lock the city again."],
-        fin: "Echo publishes the City Source Code for everyone. No corporation can lock the city again, not even her. Vex says: \"I wanted to be the fastest. You wanted to be the best. Now I know the difference.\" Kernel City shines, and every light is free." }
-    ]
-  },
-  pl: {
-    title: "Echo: Dostęp Root",
-    intro: "Rok 2099. Korporacja Omnia zaszyfrowała całe Miasto Kernel. Młoda hakerka Echo i jej dron Bit chcą je uwolnić. Ale Echo ma rywala: Vexa, najszybszego hakera w mieście, który wszystko łamie siłą. Vex zawsze bierze pierwsze rozwiązanie. Echo uczy się znajdować najlepsze. Każdy szyfr to sudoku. Każdy złamany szyfr uwalnia dzielnicę i uczy Echo nowego sposobu myślenia.",
-    end: "Miasto znów świeci. Vex pyta Echo, jak za każdym razem go pokonała. \"Ty zawsze brałeś pierwszą odpowiedź\", mówi. \"Ja kopałam dalej, aż znalazłam najlepszą\". Echo publikuje klucze dla wszystkich, żeby żadna korporacja nie mogła znów zamknąć miasta. Najlepszy hack to ten, który uwalnia wszystkich, a nie tylko ciebie.",
-    again: ["Echo znów uruchamia zadanie „{q}”. Bit piszczy: \"Ten sam zamek, nowy szum. Świeże dane, świeże wzory\".", "Przy zadaniu „{q}” na ścianie świeci tag Vexa: WYGRYWA NAJSZYBSZY. Echo dopisuje pod spodem: ZOSTAJE NAJMĄDRZEJSZY.", "Bit zapisuje próbę przy zadaniu „{q}”: \"Szybkość +12%. Mniej błędów. Optymalizujesz samą siebie, Echo\".", "Dzieciak z ulicy patrzy na Echo przy zadaniu „{q}”. \"Czemu znowu?\" \"Żeby znaleźć lepszą ścieżkę niż ostatnio\", odpowiada.", "Przy zadaniu „{q}” światła miasta migają w nowym wzorze. Echo się uśmiecha. Każde podejście pokazuje coś, czego poprzednie nie widziało.", "Bit wyświetla przy zadaniu „{q}” mały wykres: twoje czasy rozwiązań spadają. \"Kop dalej\", ćwierka.", "Przy zadaniu „{q}” Echo znajduje starą notatkę z exploitem. To jej własna, z wczoraj. Dziś widzi czystszy sposób.", "Przy zadaniu „{q}” Echo szepcze swoją zasadę: \"Pierwsza odpowiedź to zgadywanie. Drugie spojrzenie to plan\"."],
-    praise: ["Złamane szyfry: {n}. Bit zmienia twoją rangę na: legenda w budowie.", "Czysta logika, zero siłowania. Vex nigdy by tak nie umiał.", "Znowu znalazłeś wzór. Twój mózg to najlepsze narzędzie w Mieście Kernel.", "Szyfry: {n}! Rebelianci w sieci udostępniają sobie twoje ruchy.", "Kopiesz głębiej niż ktokolwiek. Dlatego wygrywasz.", "Bit skanuje cię: kreatywność wysoka, wytrwałość wysoka, poddawanie się: nie znaleziono."],
-    lands: [
-      { n: "Czytaj źródło", gift: "Klucz Zero", icon: "🗝", m: "Zanim wyważysz drzwi, przeczytaj, co na nich napisano. Najsprytniejsza droga często jest w instrukcji, której nikt nie czyta.", intro: "Sektor 4, dolne miasto pod estakadami.",
-        s: ["Kryjówka Echo to zardzewiały kontener. Stary terminal mruga: HASŁO, 4 ZNAKI. Vex pisze do niej: \"Złamię to siłą w godzinę\". Echo zamiast tego otwiera instrukcję terminala. Nikt nie czyta instrukcji.",
-            "Automat z ramenem płaci kredytami za złamane kody. Vex walił w niego całą noc i dostał bana. Echo zauważa, że kod zmienia się razem z zegarem. \"To nie jest losowe\", szepcze. \"To ma rytm\".",
-            "Kamera na rogu pilnuje zaułka. Plan Vexa: rozbić ją. To ściągnęłoby drony w kilka minut. Plan Echo: zapętlić jej obraz, żeby widziała pusty zaułek. Wolniej do zbudowania. Dużo mądrzej.",
-            "Zamek bramy garażu sprawdza każdy znak dwa razy. Vex utknął na dwie godziny. Echo znajduje dziennik serwisowy: zamek zbudowano z szablonu. Szablony mają wzory.",
-            "Pierwszy węzeł sieci jest pod szyfrem Omnii. Vex przychodzi w tym samym momencie. \"Ścigamy się\", szczerzy zęby. Echo się nie ściga. Czyta, myśli, a dopiero potem działa."],
-        w: ["Na trzeciej stronie instrukcji była wskazówka. Terminal się otwiera. Vex dalej zgaduje.", "Echo łamie rytm i automat wypłaca kredyty. Vex dalej ma bana.", "Kamera pokazuje pusty zaułek. Echo przechodzi obok niezauważona.", "Szablon zdradza wszystko. Brama podnosi się bez dźwięku.", "Węzeł otwiera się najpierw dla Echo. Vex patrzy w ekran. \"Jak?\""],
-        fin: "Pierwszy węzeł wolny, a mapa pokazuje nową dzielnicę. Echo zapisuje pierwszą zasadę: Czytaj źródło. Vex pisze: \"Fart\". Bit piszczy: \"To nie fart. To metoda\". Za estakadą świeci Neonowy Bazar." },
-      { n: "Szukaj wzoru", gift: "Soczewka Wzorów", icon: "🔍", m: "Szczęście kończy się z ostatnim żetonem. Wzory są tam za każdym razem, gdy patrzysz.", intro: "Neonowy Bazar, targ pod tysiącem neonów.",
-        s: ["Handlarz pokazuje tackę: prawdziwe chipy i podróbki. Vex kupuje skaner za połowę kredytów. Echo tylko patrzy, jak poruszają się dłonie handlarza. Ludzie też mają wzory.",
-            "Nad straganami migocze ogromny neon. Większość ludzi widzi szum. Bit nagrywa miganie. Echo rozrysowuje je: to wiadomość, we wzorze, który odczyta tylko cierpliwe oko.",
-            "Dron dostawczy jest zablokowany przez Omnię. Vex próbuje go zagłuszyć i dron prawie się rozbija. Echo przez trzy dni bada jego trasę. Trasa się powtarza z jedną małą zmianą. Ta zmiana to klucz.",
-            "W kasynie wszyscy szukają szczęścia. Vex przegrywa wszystko. Echo nie obstawia. Obserwuje stoły, aż ukryty wzór w systemie kasyna sam się pokaże.",
-            "Bramka metra chowa kod w sześciu kanałach. Vex krzyczy: \"Po prostu sprawdź wszystkie!\" Echo wie, że sprawdzenie wszystkich zajęłoby tydzień. Znalezienie wzoru zajmie jedną planszę."],
-        w: ["Echo wybiera prawdziwe chipy bez skanera. Handlarz się śmieje i daje jej zniżkę.", "Wiadomość w neonie brzmi: PIWNICA PAMIĘTA. Echo ją zapisuje.", "Dron leci nową trasą i zrzuca paczkę z wnętrza Omnii.", "Echo wychodzi z kasyna z większą kwotą, niż przyszła. Vex wychodzi z niczym.", "Bramka metra się otwiera. Na dole tunele są ciemne i ciche."],
-        fin: "Echo zapisuje drugą zasadę: Szukaj wzoru. Vex przegrał w kasynie wszystkie kredyty. Echo dzieli się z nim swoimi. \"Czemu?\", pyta. \"Bo chcę mieć rywala, a nie ofiarę\", mówi. Pod Bazarem czekają tunele metra." },
-      { n: "Myśl offline", gift: "Papierowa Mapa", icon: "🗺", m: "Gdy wszyscy patrzą w ekran, odwróć od niego wzrok. Niektóre problemy rozwiązuje się poza schematem, który ci dano.", intro: "Tunele Metra, opuszczone linie, w których mieszkają ludzie offline.",
-        s: ["Peron zero jest ciemny, a sieć tu nie działa. Narzędzia Echo są bezużyteczne. Vex zawraca: \"Brak sygnału, brak szans\". Echo podnosi kawałek kredy. \"To pomyślimy bez sieci\".",
-            "Zwrotnice są zardzewiałe, a pociąg z zapasami czeka. Nie steruje nimi żaden komputer. Echo rysuje tory na ścianie i rozwiązuje to na papierze. Bit jest zdezorientowany. \"To jest... analogowe\", piszczy.",
-            "Ludzie offline nie ufają hakerom. Ich przywódczyni, Mira, krzyżuje ręce. \"Rozwiąż nasz problem bez implantów\", mówi. Echo je wyłącza. Pierwszy raz od lat w jej głowie jest cicho.",
-            "Stara serwerownia się przegrzewa. Echo rozumie, że Omnia nigdy nie planowała tuneli. Serwery tutaj nie są chronione, bo nikt nie pomyślał, żeby spojrzeć w dół. Odpowiedź cały czas była pod nimi.",
-            "Winda towarowa jedzie prosto na Plac Korporacji. Mira daje Echo papierową mapę tuneli. \"Omnia tego nie ma\", mówi. \"Nikt już nie rysuje map ręcznie\"."],
-        w: ["Rysunek kredą działa. Światła peronu migają i się zapalają.", "Pociąg przejeżdża. Ludzie offline wychodzą z ciemności, żeby popatrzeć.", "Mira powoli kiwa głową. \"Myślisz jak my. Dobrze\".", "Serwery się chłodzą, a Echo znajduje zapomniane tylne drzwi Omnii.", "Winda jedzie w górę. Echo trzyma papierową mapę przy sercu."],
-        fin: "Echo zapisuje trzecią zasadę: Myśl offline. Czasem najlepszym narzędziem jest ołówek. Mira mówi jej: \"Sieć robi ludzi szybkimi. Nie robi ich mądrymi\". Vex pisze z góry: \"Jak przeszłaś przez tunele?\" Echo nie odpowiada. Następny jest Plac Korporacji." },
-      { n: "Podważ problem", gift: "Odwrócony Szyfr", icon: "🔄", m: "Zanim rozwiążesz problem, zapytaj, czy to właściwy problem. Najsprytniejszy ruch to często odwrócenie pytania.", intro: "Plac Korporacji, szklane wieże Omnii.",
-        s: ["Recepcja Omnii lśni jak lód. Wszyscy myślą, że problemem jest przepustka. Echo zadaje inne pytanie: \"Kto sprawdza przepustki?\" Zmęczony strażnik na nocnej zmianie. Może przepustka wcale nie jest potrzebna.",
-            "Hologram strażnika zagradza korytarz. Vex próbuje złamać jego kod. Echo zadaje mu pytanie: \"Czego pilnujesz?\" Hologram zamiera. Nikt go nigdy o to nie zapytał.",
-            "Na biurku w biurze 909 leży notes z połową szyfru Omnii. Vex go kradnie. Echo go czyta i rozumie: druga połowa wcale nie zginęła. To pierwsza połowa, odwrócona.",
-            "W sali zarządu na ekranie czeka plan Omnii: PROJEKT CICHY UMYSŁ. Ludzie, którzy nie myślą, nie zadają pytań. Echo rozumie: Omnia boi się właśnie takiego myślenia, jakiego ona się nauczyła.",
-            "Łącze z dachu do Wież Danych ma jeszcze jeden zamek. Vex tam jest i utknął od godziny. \"Pomóż mi\", mówi w końcu. Echo patrzy na zamek, potem na niego. \"Zadaj lepsze pytanie. Nie jak go otworzyć. Dlaczego jest zamknięty\"."],
-        w: ["Echo wchodzi z ekipą sprzątającą. Przepustka niepotrzebna.", "Hologram ją przepuszcza. \"Nikt mnie nigdy nie zapytał\", mówi.", "Echo odwraca pierwszą połowę. Pojawia się cały szyfr.", "Echo kopiuje plan. Miasto musi to zobaczyć.", "Vex zadaje lepsze pytanie i razem otwierają łącze."],
-        fin: "Echo zapisuje czwartą zasadę: Podważ problem. Omnia zbudowała mury przeciw sile, nie przeciw ciekawości. Vex ściska jej dłoń. \"Nie jesteś ode mnie szybsza\", przyznaje. \"Jesteś mądrzejsza\". W oddali buczą Wieże Danych." },
-      { n: "Kop głębiej", gift: "Filtr Szumu", icon: "📡", m: "Pierwsza odpowiedź leży na powierzchni. Najlepsza jest pod nią. Kop dalej, gdy inni już przestali.", intro: "Wieże Danych, las anten i kabli.",
-        s: ["Antena szumi. Vex mówi: \"Nic tu nie ma. Sam szum\". Echo słucha przez godzinę. Pod szumem jest słaby sygnał, wołanie o pomoc, powtarzane w kółko.",
-            "Dwanaście kabli splątało się w jeden węzeł. Vex chce przeciąć wszystkie. Echo śledzi je po kolei. Jeden kabel niesie głosy ludzi, których Omnia wymazała. Przecięcie wymazałoby ich na zawsze.",
-            "Zapora świeci jak lód. Oczywista droga przez nią zostawia ślad. Echo spędza całą noc, szukając drugiej drogi. A potem trzeciej. Trzecia jest idealna.",
-            "W archiwum Echo znajduje folder ze swoim imieniem. Pliki są skasowane. Vex wzrusza ramionami: \"Skasowane to skasowane\". Echo kopie dalej. Skasowane nigdy naprawdę nie znika. Jest po prostu głębiej.",
-            "Most danych łączy wieże z Iglicą. Vex jest zmęczony. \"Pierwsze rozwiązanie działa. Użyj go\". Echo się uśmiecha. \"Działa to nie znaczy najlepsze. Daj mi jeszcze minutę\"."],
-        w: ["Echo dekoduje wołanie o pomoc. Dochodzi z Iglicy.", "Echo ratuje głosy. Na ekranie Bita zapalają się setki imion.", "Trzecia droga nie zostawia śladu. Omnia się nie dowie.", "Echo odzyskuje pliki: Omnia wymazała jej wspomnienia z dzieciństwa. Była obiektem testów.", "Najlepsze rozwiązanie buduje most dwa razy mocniejszy. Vex długo milczy."],
-        fin: "Echo zapisuje piątą zasadę: Kop głębiej. Teraz wie, kim jest i dlaczego Omnia się jej boi. Vex mówi: \"Zawsze zatrzymywałem się na pierwszej odpowiedzi. Nigdy nie wiedziałem, co tracę\". Iglica wznosi się nad miastem, a na jej szczycie leży klucz do orbity." },
-      { n: "Szukaj przyczyny", gift: "Pytanie Źródłowe", icon: "🌳", m: "Naprawiaj przyczynę, a nie objaw. Maszyna rzadko jest prawdziwym problemem. Jest nim ślepe posłuszeństwo.", intro: "Iglica, najwyższy budynek miasta.",
-        s: ["Winda ekspresowa ma inny kod na każdym piętrze. Vex zaczyna łamać każdy kod osobno. Echo szuka tego, co je generuje. \"Po co walczyć ze stu zamkami, skoro można zrozumieć jedną maszynę, która je tworzy?\"",
-            "W podniebnym ogrodzie roboty ogrodnicze pilnują drzwi. Atakują każdego, kto depcze rośliny. Echo z nimi nie walczy. Pyta Bita: \"Czego mają pilnować?\" Roślin. Więc idzie ścieżką.",
-            "Skarbiec ma szesnaście zamków. Vex chce złamać każdy. Echo pyta: \"Dlaczego szesnaście?\" Bo szesnaście osób dzieli jeden klucz główny. Znajdź logikę klucza, a padnie wszystkie szesnaście.",
-            "SI strażnik mówi spokojnie. \"Wykonuję rozkazy. Nikt ich nie sprawdza\". Vex chce go zniszczyć. Echo rozumie, że strażnik nie jest wrogiem. Wrogiem są rozkazy. Przyczyną jest to, że nikt nie zadaje pytań.",
-            "Wyrzutnia jest gotowa. Minuta do startu. Vex patrzy na Echo. \"Ty nigdy nie naprawiasz tylko tego, co masz przed sobą, prawda?\" \"Nie\", mówi. \"Naprawiam to, dlaczego to tam jest\"."],
-        w: ["Echo znajduje generator kodów. Wszystkie piętra otwierają się naraz.", "Roboty machają małymi nożyczkami, gdy przechodzi ścieżką.", "Szesnaście zamków otwiera się jednym kluczem. Vex kręci głową z niedowierzaniem.", "Echo daje SI jedną nową zasadę: sprawdzaj każdy rozkaz. SI jej dziękuje.", "Start. Miasto maleje pod nimi. Na orbicie czeka Rdzeń."],
-        fin: "Echo zapisuje szóstą zasadę: Szukaj przyczyny. SI strażnik teraz pyta dlaczego, zanim posłucha. Vex mówi cicho: \"Może ja też powinienem sprawdzać swoje rozkazy\". Rakieta opuszcza atmosferę. Nad nimi świeci Rdzeń Omnii." },
-      { n: "Najlepsze rozwiązanie uwalnia wszystkich", gift: "Kod Źródłowy Miasta", icon: "💾", m: "Najlepsze rozwiązanie to nie to, które daje ci władzę. To to, które daje wszystkim wolność.", intro: "Rdzeń, stacja orbitalna Omnii.",
-        s: ["Dok orbitalny jest cichy. Oczywiste podejście włącza alarm. Echo używa wszystkich sześciu zasad naraz: czytaj, wzór, offline, pytanie, głębia, przyczyna. Dok otwiera się jak kwiat.",
-            "Pierścień chłodzenia zawodzi. Jeśli się stopi, miasto straci prąd. Vex panikuje i chce wszystko wyłączyć. Echo znajduje lepszy sposób: przekierować chłodziwo, żeby nic nie musiało stanąć.",
-            "Pamięć główna przechowuje wspomnienia całego miasta, zablokowane przez Omnię. Echo mogłaby odblokować tylko swoje. Odblokowuje wszystkich.",
-            "Ostatnia zapora: dwadzieścia pięć znaków, zero błędów. Vex staje obok niej. \"Pozwól mi pomóc\", mówi. \"Nie szybko. Dobrze\". Echo się uśmiecha. Jej rywal się nauczył.",
-            "W Rdzeniu świeci jeden przycisk: PRZEJMIJ KONTROLĘ NAD MIASTEM. Najszybsza wygrana. Echo długo na niego patrzy. Potem wybiera trudniejszą, lepszą drogę: oddać klucze wszystkim."],
-        w: ["Dok się otwiera. Echo i Vex wpływają do stacji.", "Chłodziwo płynie nową drogą. Miasto nie traci ani jednego światła.", "Miliony wspomnień wracają do właścicieli. Miasto pamięta.", "Echo i Vex razem łamią ostatnią zaporę.", "Klucze trafiają do każdego mieszkańca. Nikt już nie zamknie miasta."],
-        fin: "Echo publikuje Kod Źródłowy Miasta dla wszystkich. Żadna korporacja nie zamknie już miasta, nawet ona sama. Vex mówi: \"Chciałem być najszybszy. Ty chciałaś być najlepsza. Teraz znam różnicę\". Miasto Kernel świeci i każde światło jest wolne." }
-    ]
-  }
-}
+cyber: SAGA_CYBER
 };
 // Helpers used by the app.
 function sagaOf(st) { const s = SAGA[st] || SAGA.kids; return s[LANG] || s.en; }
@@ -2799,7 +3009,13 @@ for (const st in SAGA) for (const lang in SAGA[st]) {
   const g = SAGA[st][lang], s = STORY[st] && STORY[st][lang];
   if (!s) continue;
   s.title = g.title; s.intro = g.intro; s.end = g.end;
-  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; } });
+  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; if (L.q) s.r[i].q = L.q; } });
+}
+// The cyber story was rewritten: languages without a translation use the English one.
+for (const lang in STORY.cyber) if (!SAGA.cyber[lang]) {
+  const g = SAGA.cyber.en, s = STORY.cyber[lang];
+  s.title = g.title; s.intro = g.intro; s.end = g.end;
+  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; s.r[i].q = L.q; } });
 }
 
 let LANG = 'en';
@@ -2909,6 +3125,16 @@ function needPremium(n) {
   return true;
 }
 
+// A scene is plain text or a dialogue: [[speaker, line], ...]; speakers come from SAGA_CAST.
+function sceneHTML(st, sc) {
+  if (!Array.isArray(sc)) return `<p>${esc(sc)}</p>`;
+  const cast = SAGA_CAST[st] || {};
+  return sc.map(([who, txt], i) => {
+    const c = cast[who];
+    if (!c) return `<p class="dl nar" style="--d:${i}">${esc(txt)}</p>`;
+    return `<p class="dl" style="--d:${i};--c:${c[2]}"><span class="av" aria-hidden="true">${c[1]}</span><span><b>${esc(c[0])}</b>${esc(txt)}</span></p>`;
+  }).join('');
+}
 // Journey levels open with their story scene first (all lands, all map styles).
 function showScene(n, level, seed) {
   const wi = wIdx(n), q = quest(wi, level), st = MS();
@@ -2917,14 +3143,14 @@ function showScene(n, level, seed) {
   $('#scKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)} · ${t('questN', { n: level + 1 })}`;
   $('#scTitle').textContent = q.title;
   // First visit: the full scene. Return visits: a new short event, so the story never repeats itself.
-  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneText(st, wi, level) || q.line;
+  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneHTML(st, sceneText(st, wi, level) || q.line);
   const again = sagaOf(st).again, beat = seen ? again[(seen - 1 + wi * 3 + level) % again.length].replace(/\{q\}/g, q.title) : '';
   S.scSeen[key] = seen + 1; save();
   if (seen) $('#scKick').textContent = t('returnTo', { q: `${RN(wi)} · ${t('questN', { n: level + 1 })}` });
   $('#scIntro').hidden = level !== 0 || !!seen; $('#scIntro').textContent = level === 0 && !seen ? SG().r[wi].intro : '';
-  $('#scText').textContent = seen ? beat : full;
+  $('#scText').innerHTML = seen ? esc(beat) : full;
   $('#scRe').hidden = !seen;
-  $('#scRe').onclick = () => { $('#scText').textContent = full; $('#scRe').hidden = true; };
+  $('#scRe').onclick = () => { $('#scText').innerHTML = full; $('#scRe').hidden = true; };
   $('#scProg').hidden = !seen; $('#scProg').textContent = seen ? `${reqText(n, level)} · ${t('thBoards')}: ${played(n, level)}` : '';
   $('#scText').style.animation = 'none'; void $('#scText').offsetWidth; $('#scText').style.animation = '';
   $('#scGoal').textContent = '🧩 ' + q.line;

@@ -273,138 +273,7 @@ fantasy: {
     ]
   }
 },
-cyber: {
-  en: {
-    title: "Echo: Root Access",
-    intro: "Year 2099. The Omnia corporation has encrypted all of Kernel City. Echo, a young hacker, and her drone Bit want to free it. But Echo has a rival: Vex, the fastest hacker in the city, who brute-forces everything. Vex always takes the first solution. Echo is learning to find the best one. Every cipher is a sudoku. Every cracked cipher frees a district, and teaches Echo a new way to think.",
-    end: "The city shines again. Vex asks Echo how she beat him every time. \"You always took the first answer,\" she says. \"I kept digging until I found the best one.\" Echo publishes the keys for everyone, so no corporation can lock the city again. The best hack is the one that frees everyone, not only you.",
-    again: ["Echo reruns {q}. Bit beeps: \"Same lock, new noise. Fresh data, fresh patterns.\"", "At {q} Vex's tag glows on the wall: FASTEST WINS. Echo adds below: SMARTEST LASTS.", "Bit logs the attempt at {q}: \"Speed up 12%. Error rate down. You are optimising yourself, Echo.\"", "A street kid watches Echo at {q}. \"Why again?\" \"To find a better path than last time,\" she answers.", "At {q} the city's lights flicker in a new pattern. Echo smiles. Every run reveals something the last one missed.", "Bit projects a tiny graph at {q}: your solve times, going down. \"Keep digging,\" it chirps.", "Echo finds an old exploit note at {q}. It is hers, from yesterday. Today she sees a cleaner way.", "At {q} Echo whispers her rule: \"First answer is a guess. Second look is a plan.\""],
-    praise: ["{n} ciphers cracked. Bit is updating your rank to: legend in progress.", "Clean logic, zero brute force. Vex could never do that.", "You found the pattern again. Your brain is the best tool in Kernel City.", "{n} ciphers! The rebels on the network are sharing your moves.", "You dig deeper than anyone. That is why you win.", "Bit runs a scan on you: creativity high, persistence high, giving up: not found."],
-    lands: [
-      { n: "Read the source", gift: "Key Zero", icon: "🗝", m: "Before you force a door, read what is written on it. The smartest path is often in the manual nobody reads.", intro: "Sector 4, the lower city under the flyovers.",
-        s: ["Echo's hideout is a rusty container. The old terminal blinks: PASSWORD, 4 SIGNS. Vex messages her: \"I'll brute-force it in an hour.\" Echo opens the terminal's manual instead. Nobody reads manuals.",
-            "The ramen machine pays credits for cracked codes. Vex hammered it all night and got banned. Echo notices the code changes with the clock. \"It is not random,\" she whispers. \"It has a rhythm.\"",
-            "A camera on the corner watches the alley. Vex's plan: smash it. That would bring drones in minutes. Echo's plan: loop its feed, so it sees an empty alley. Slower to build. Much smarter.",
-            "The garage gate has a lock that checks every sign twice. Vex got stuck for two hours. Echo finds the maintenance log: the lock was built from a template. Templates have patterns.",
-            "The first network node is under Omnia's cipher. Vex arrives at the same time. \"Race you,\" he grins. Echo does not race. She reads, thinks, and then she moves."],
-        w: ["The manual had a hint on page 3. The terminal opens. Vex is still guessing.", "Echo cracks the rhythm, and the machine pays out. Vex is still banned.", "The camera shows an empty alley. Echo walks past it, unseen.", "The template gives it away. The gate rolls up without a sound.", "The node opens for Echo first. Vex stares at his screen. \"How?\""],
-        fin: "The first node is free, and the map shows a new district. Echo saves her first rule: Read the source. Vex sends a message: \"Lucky.\" Bit beeps: \"Not luck. Method.\" The Neon Bazaar glows beyond the flyover." },
-      { n: "Find the pattern", gift: "Pattern Lens", icon: "🔍", m: "Luck runs out with the last chip. Patterns are there every time you look.", intro: "The Neon Bazaar, a market under a thousand neon signs.",
-        s: ["The chip dealer shows a tray: real chips and fakes. Vex buys a scanner for half his credits. Echo just watches how the dealer's hands move. People have patterns too.",
-            "A giant neon sign flickers above the stalls. Most people see noise. Bit records the flicker. Echo plots it: the flicker is a message, in a pattern only a patient eye can read.",
-            "A delivery drone is locked by Omnia. Vex tries to jam it and it nearly crashes. Echo studies its route for three days. The route repeats with one small change. That change is the key.",
-            "In the casino everyone hunts for luck. Vex is losing everything. Echo does not bet. She watches the tables until the hidden pattern in the house system shows itself.",
-            "The metro gate hides its code in six channels. Vex shouts: \"Just try them all!\" Echo knows trying all would take a week. Finding the pattern takes one board."],
-        w: ["Echo picks the real chips without a scanner. The dealer laughs and gives her a discount.", "The message in the neon reads: THE BASEMENT REMEMBERS. Echo writes it down.", "The drone flies the new route and drops a package from inside Omnia.", "Echo leaves the casino with more than she came. Vex leaves with nothing.", "The metro gate opens. Below, the tunnels are dark and quiet."],
-        fin: "Echo saves her second rule: Find the pattern. Vex lost all his credits in the casino. Echo shares hers with him. \"Why?\" he asks. \"Because I want a rival, not a victim,\" she says. Below the Bazaar, the metro tunnels wait." },
-      { n: "Think offline", gift: "Paper Map", icon: "🗺", m: "When everyone looks at the screen, look away from it. Some problems are solved outside the box you were given.", intro: "The Metro Tunnels, abandoned lines where offline people live.",
-        s: ["Platform zero is dark, and the network is dead down here. Echo's tools do not work. Vex turns back: \"No signal, no chance.\" Echo picks up a piece of chalk. \"Then we think without the network.\"",
-            "The rail switches are rusted, and a supply train is waiting. No computer controls them. Echo draws the tracks on the wall and solves it on paper. Bit is confused. \"That is... analogue,\" it beeps.",
-            "The offline people do not trust hackers. Their leader, Mira, crosses her arms. \"Solve our problem without your implants,\" she says. Echo switches them off. For the first time in years her head is quiet.",
-            "The old server room is overheating. Echo realises Omnia never planned for the tunnels. The servers here are unprotected, because nobody thought to look down. The answer was below them all the time.",
-            "The freight lift goes straight up to Corporate Plaza. Mira gives Echo a paper map of the tunnels. \"Omnia does not have this,\" she says. \"Nobody draws maps by hand any more.\""],
-        w: ["The chalk drawing works. The platform lights flicker on.", "The train rolls through. The offline people come out of the dark to look.", "Mira nods slowly. \"You think like us. Good.\"", "The servers cool down, and Echo finds Omnia's forgotten backdoor.", "The lift rises. Echo keeps the paper map close to her heart."],
-        fin: "Echo saves her third rule: Think offline. Sometimes the best tool is a pencil. Mira tells her: \"The network makes people fast. It does not make them wise.\" Vex sends a message from above: \"How did you get through the tunnels?\" Echo does not answer. Corporate Plaza is next." },
-      { n: "Question the problem", gift: "Reverse Cipher", icon: "🔄", m: "Before you solve a problem, ask if it is the right problem. The cleverest move is often to turn the question around.", intro: "Corporate Plaza, the glass towers of Omnia.",
-        s: ["The lobby of Omnia shines like ice. Everyone thinks the guest pass is the problem. Echo asks a different question: \"Who checks the passes?\" A tired guard on a night shift. Maybe she does not need a pass at all.",
-            "A hologram guard blocks the corridor. Vex tries to crack its code. Echo asks it a question instead: \"What are you protecting?\" The hologram freezes. Nobody ever asked it that.",
-            "On the desk in office 909 lies a notebook with half of Omnia's cipher. Vex steals it. Echo reads it and realises: the second half is not missing. It is the first half, reversed.",
-            "In the boardroom, the plan of Omnia waits on a screen: PROJECT QUIET MIND. People who do not think ask no questions. Echo understands: Omnia fears exactly the kind of thinking she has learned.",
-            "The rooftop link to the Data Towers is under one more lock. Vex is there, stuck for an hour. \"Help me,\" he finally says. Echo looks at the lock, then at him. \"Ask a better question. Not how to open it. Why it is closed.\""],
-        w: ["Echo walks in with the cleaning crew. No pass needed.", "The hologram lets her through. \"Nobody ever asked me,\" it says.", "Echo reverses the first half. The full cipher appears.", "Echo copies the plan. The city needs to see this.", "Vex asks the better question, and together they open the link."],
-        fin: "Echo saves her fourth rule: Question the problem. Omnia built walls against force, not against curiosity. Vex shakes her hand. \"You are not faster than me,\" he admits. \"You are smarter.\" In the distance, the Data Towers hum." },
-      { n: "Dig deeper", gift: "Noise Filter", icon: "📡", m: "The first answer is on the surface. The best one is under it. Keep digging after everyone else stops.", intro: "The Data Towers, a forest of antennas and cables.",
-        s: ["The antenna hums with noise. Vex says: \"Nothing here. Just static.\" Echo listens for an hour. Under the noise there is a weak signal, a call for help, repeating.",
-            "Twelve cables are tangled into one knot. Vex wants to cut them all. Echo traces them one by one. One cable carries the voices of people Omnia erased. Cutting it would erase them forever.",
-            "The firewall glows like ice. The obvious way through leaves a trace. Echo spends a whole night looking for a second way. And then a third. The third is perfect.",
-            "In the archive Echo finds a folder with her own name. The files are deleted. Vex shrugs: \"Deleted is deleted.\" Echo keeps digging. Deleted is never really gone. It is just deeper.",
-            "The data bridge links the towers to the Spire. Vex is tired. \"The first solution works. Use it.\" Echo smiles. \"Works is not best. Give me one more minute.\""],
-        w: ["Echo decodes the call for help. It comes from the Spire.", "Echo saves the voices. Hundreds of names light up on Bit's screen.", "The third way leaves no trace. Omnia never knows.", "Echo recovers her files: Omnia erased her childhood memories. She was a test subject.", "The best solution builds the bridge twice as strong. Vex is quiet for a long time."],
-        fin: "Echo saves her fifth rule: Dig deeper. She now knows who she is and why Omnia fears her. Vex says: \"I always stopped at the first answer. I never knew what I missed.\" The Spire rises above the city, and on top, the key to orbit." },
-      { n: "Find the root cause", gift: "Root Question", icon: "🌳", m: "Fix the cause, not the symptom. The machine is rarely the real problem. Blind obedience is.", intro: "The Spire, the tallest building of the city.",
-        s: ["The express lift has a different code on every floor. Vex starts hacking each code. Echo looks for what generates them. \"Why fight a hundred locks when you can understand the one machine making them?\"",
-            "In the sky garden, gardening robots guard the doors. They attack anyone who walks on the plants. Echo does not fight them. She asks Bit: \"What are they programmed to protect?\" The plants. So she walks on the path.",
-            "The vault has sixteen locks. Vex wants to crack each one. Echo asks: \"Why sixteen?\" Because sixteen people share one master key. Find the key's logic, and all sixteen fall.",
-            "The AI warden speaks calmly. \"I follow orders. Nobody checks them.\" Vex wants to destroy it. Echo realises the warden is not the enemy. The orders are. The root cause is that nobody asks questions.",
-            "The launch pad is ready. One minute to lift-off. Vex looks at Echo. \"You never just fix what is in front of you, do you?\" \"No,\" she says. \"I fix why it is there.\""],
-        w: ["Echo finds the code generator. Every floor opens at once.", "The robots wave their tiny shears as she passes on the path.", "Sixteen locks open with one key. Vex shakes his head in disbelief.", "Echo gives the AI one new rule: check every order. The AI thanks her.", "Lift-off. The city shrinks below them. The Core waits in orbit."],
-        fin: "Echo saves her sixth rule: Find the root cause. The AI warden now asks why before it obeys. Vex says quietly: \"Maybe I should check my own orders too.\" The rocket leaves the atmosphere. Above them, Omnia's Core glows." },
-      { n: "The best solution frees everyone", gift: "City Source Code", icon: "💾", m: "The best solution is not the one that makes you powerful. It is the one that makes everyone free.", intro: "The Core, the orbital station of Omnia.",
-        s: ["The orbital dock is silent. The obvious approach triggers the alarm. Echo uses all six rules at once: read, pattern, offline, question, dig, root. The dock opens like a flower.",
-            "The cooling ring is failing. If it melts, the city loses power. Vex panics and wants to shut it all down. Echo finds a better way: reroute the coolant, so nothing has to stop.",
-            "The main memory holds the memories of the whole city, locked by Omnia. Echo could unlock only her own. She unlocks everyone's.",
-            "The last barrier: twenty-five signs, zero mistakes. Vex stands beside her. \"Let me help,\" he says. \"Not fast. Right.\" Echo smiles. Her rival has learned.",
-            "In the Core one button glows: TAKE CONTROL OF THE CITY. The quickest win. Echo looks at it for a long time. Then she chooses the harder, better path: give the keys to everyone."],
-        w: ["The dock opens. Echo and Vex float into the station.", "The coolant flows a new way. The city never loses a single light.", "Millions of memories return to their owners. The city remembers.", "Echo and Vex break the last barrier together.", "The keys go out to every citizen. Nobody can lock the city again."],
-        fin: "Echo publishes the City Source Code for everyone. No corporation can lock the city again, not even her. Vex says: \"I wanted to be the fastest. You wanted to be the best. Now I know the difference.\" Kernel City shines, and every light is free." }
-    ]
-  },
-  pl: {
-    title: "Echo: Dostęp Root",
-    intro: "Rok 2099. Korporacja Omnia zaszyfrowała całe Miasto Kernel. Młoda hakerka Echo i jej dron Bit chcą je uwolnić. Ale Echo ma rywala: Vexa, najszybszego hakera w mieście, który wszystko łamie siłą. Vex zawsze bierze pierwsze rozwiązanie. Echo uczy się znajdować najlepsze. Każdy szyfr to sudoku. Każdy złamany szyfr uwalnia dzielnicę i uczy Echo nowego sposobu myślenia.",
-    end: "Miasto znów świeci. Vex pyta Echo, jak za każdym razem go pokonała. \"Ty zawsze brałeś pierwszą odpowiedź\", mówi. \"Ja kopałam dalej, aż znalazłam najlepszą\". Echo publikuje klucze dla wszystkich, żeby żadna korporacja nie mogła znów zamknąć miasta. Najlepszy hack to ten, który uwalnia wszystkich, a nie tylko ciebie.",
-    again: ["Echo znów uruchamia zadanie „{q}”. Bit piszczy: \"Ten sam zamek, nowy szum. Świeże dane, świeże wzory\".", "Przy zadaniu „{q}” na ścianie świeci tag Vexa: WYGRYWA NAJSZYBSZY. Echo dopisuje pod spodem: ZOSTAJE NAJMĄDRZEJSZY.", "Bit zapisuje próbę przy zadaniu „{q}”: \"Szybkość +12%. Mniej błędów. Optymalizujesz samą siebie, Echo\".", "Dzieciak z ulicy patrzy na Echo przy zadaniu „{q}”. \"Czemu znowu?\" \"Żeby znaleźć lepszą ścieżkę niż ostatnio\", odpowiada.", "Przy zadaniu „{q}” światła miasta migają w nowym wzorze. Echo się uśmiecha. Każde podejście pokazuje coś, czego poprzednie nie widziało.", "Bit wyświetla przy zadaniu „{q}” mały wykres: twoje czasy rozwiązań spadają. \"Kop dalej\", ćwierka.", "Przy zadaniu „{q}” Echo znajduje starą notatkę z exploitem. To jej własna, z wczoraj. Dziś widzi czystszy sposób.", "Przy zadaniu „{q}” Echo szepcze swoją zasadę: \"Pierwsza odpowiedź to zgadywanie. Drugie spojrzenie to plan\"."],
-    praise: ["Złamane szyfry: {n}. Bit zmienia twoją rangę na: legenda w budowie.", "Czysta logika, zero siłowania. Vex nigdy by tak nie umiał.", "Znowu znalazłeś wzór. Twój mózg to najlepsze narzędzie w Mieście Kernel.", "Szyfry: {n}! Rebelianci w sieci udostępniają sobie twoje ruchy.", "Kopiesz głębiej niż ktokolwiek. Dlatego wygrywasz.", "Bit skanuje cię: kreatywność wysoka, wytrwałość wysoka, poddawanie się: nie znaleziono."],
-    lands: [
-      { n: "Czytaj źródło", gift: "Klucz Zero", icon: "🗝", m: "Zanim wyważysz drzwi, przeczytaj, co na nich napisano. Najsprytniejsza droga często jest w instrukcji, której nikt nie czyta.", intro: "Sektor 4, dolne miasto pod estakadami.",
-        s: ["Kryjówka Echo to zardzewiały kontener. Stary terminal mruga: HASŁO, 4 ZNAKI. Vex pisze do niej: \"Złamię to siłą w godzinę\". Echo zamiast tego otwiera instrukcję terminala. Nikt nie czyta instrukcji.",
-            "Automat z ramenem płaci kredytami za złamane kody. Vex walił w niego całą noc i dostał bana. Echo zauważa, że kod zmienia się razem z zegarem. \"To nie jest losowe\", szepcze. \"To ma rytm\".",
-            "Kamera na rogu pilnuje zaułka. Plan Vexa: rozbić ją. To ściągnęłoby drony w kilka minut. Plan Echo: zapętlić jej obraz, żeby widziała pusty zaułek. Wolniej do zbudowania. Dużo mądrzej.",
-            "Zamek bramy garażu sprawdza każdy znak dwa razy. Vex utknął na dwie godziny. Echo znajduje dziennik serwisowy: zamek zbudowano z szablonu. Szablony mają wzory.",
-            "Pierwszy węzeł sieci jest pod szyfrem Omnii. Vex przychodzi w tym samym momencie. \"Ścigamy się\", szczerzy zęby. Echo się nie ściga. Czyta, myśli, a dopiero potem działa."],
-        w: ["Na trzeciej stronie instrukcji była wskazówka. Terminal się otwiera. Vex dalej zgaduje.", "Echo łamie rytm i automat wypłaca kredyty. Vex dalej ma bana.", "Kamera pokazuje pusty zaułek. Echo przechodzi obok niezauważona.", "Szablon zdradza wszystko. Brama podnosi się bez dźwięku.", "Węzeł otwiera się najpierw dla Echo. Vex patrzy w ekran. \"Jak?\""],
-        fin: "Pierwszy węzeł wolny, a mapa pokazuje nową dzielnicę. Echo zapisuje pierwszą zasadę: Czytaj źródło. Vex pisze: \"Fart\". Bit piszczy: \"To nie fart. To metoda\". Za estakadą świeci Neonowy Bazar." },
-      { n: "Szukaj wzoru", gift: "Soczewka Wzorów", icon: "🔍", m: "Szczęście kończy się z ostatnim żetonem. Wzory są tam za każdym razem, gdy patrzysz.", intro: "Neonowy Bazar, targ pod tysiącem neonów.",
-        s: ["Handlarz pokazuje tackę: prawdziwe chipy i podróbki. Vex kupuje skaner za połowę kredytów. Echo tylko patrzy, jak poruszają się dłonie handlarza. Ludzie też mają wzory.",
-            "Nad straganami migocze ogromny neon. Większość ludzi widzi szum. Bit nagrywa miganie. Echo rozrysowuje je: to wiadomość, we wzorze, który odczyta tylko cierpliwe oko.",
-            "Dron dostawczy jest zablokowany przez Omnię. Vex próbuje go zagłuszyć i dron prawie się rozbija. Echo przez trzy dni bada jego trasę. Trasa się powtarza z jedną małą zmianą. Ta zmiana to klucz.",
-            "W kasynie wszyscy szukają szczęścia. Vex przegrywa wszystko. Echo nie obstawia. Obserwuje stoły, aż ukryty wzór w systemie kasyna sam się pokaże.",
-            "Bramka metra chowa kod w sześciu kanałach. Vex krzyczy: \"Po prostu sprawdź wszystkie!\" Echo wie, że sprawdzenie wszystkich zajęłoby tydzień. Znalezienie wzoru zajmie jedną planszę."],
-        w: ["Echo wybiera prawdziwe chipy bez skanera. Handlarz się śmieje i daje jej zniżkę.", "Wiadomość w neonie brzmi: PIWNICA PAMIĘTA. Echo ją zapisuje.", "Dron leci nową trasą i zrzuca paczkę z wnętrza Omnii.", "Echo wychodzi z kasyna z większą kwotą, niż przyszła. Vex wychodzi z niczym.", "Bramka metra się otwiera. Na dole tunele są ciemne i ciche."],
-        fin: "Echo zapisuje drugą zasadę: Szukaj wzoru. Vex przegrał w kasynie wszystkie kredyty. Echo dzieli się z nim swoimi. \"Czemu?\", pyta. \"Bo chcę mieć rywala, a nie ofiarę\", mówi. Pod Bazarem czekają tunele metra." },
-      { n: "Myśl offline", gift: "Papierowa Mapa", icon: "🗺", m: "Gdy wszyscy patrzą w ekran, odwróć od niego wzrok. Niektóre problemy rozwiązuje się poza schematem, który ci dano.", intro: "Tunele Metra, opuszczone linie, w których mieszkają ludzie offline.",
-        s: ["Peron zero jest ciemny, a sieć tu nie działa. Narzędzia Echo są bezużyteczne. Vex zawraca: \"Brak sygnału, brak szans\". Echo podnosi kawałek kredy. \"To pomyślimy bez sieci\".",
-            "Zwrotnice są zardzewiałe, a pociąg z zapasami czeka. Nie steruje nimi żaden komputer. Echo rysuje tory na ścianie i rozwiązuje to na papierze. Bit jest zdezorientowany. \"To jest... analogowe\", piszczy.",
-            "Ludzie offline nie ufają hakerom. Ich przywódczyni, Mira, krzyżuje ręce. \"Rozwiąż nasz problem bez implantów\", mówi. Echo je wyłącza. Pierwszy raz od lat w jej głowie jest cicho.",
-            "Stara serwerownia się przegrzewa. Echo rozumie, że Omnia nigdy nie planowała tuneli. Serwery tutaj nie są chronione, bo nikt nie pomyślał, żeby spojrzeć w dół. Odpowiedź cały czas była pod nimi.",
-            "Winda towarowa jedzie prosto na Plac Korporacji. Mira daje Echo papierową mapę tuneli. \"Omnia tego nie ma\", mówi. \"Nikt już nie rysuje map ręcznie\"."],
-        w: ["Rysunek kredą działa. Światła peronu migają i się zapalają.", "Pociąg przejeżdża. Ludzie offline wychodzą z ciemności, żeby popatrzeć.", "Mira powoli kiwa głową. \"Myślisz jak my. Dobrze\".", "Serwery się chłodzą, a Echo znajduje zapomniane tylne drzwi Omnii.", "Winda jedzie w górę. Echo trzyma papierową mapę przy sercu."],
-        fin: "Echo zapisuje trzecią zasadę: Myśl offline. Czasem najlepszym narzędziem jest ołówek. Mira mówi jej: \"Sieć robi ludzi szybkimi. Nie robi ich mądrymi\". Vex pisze z góry: \"Jak przeszłaś przez tunele?\" Echo nie odpowiada. Następny jest Plac Korporacji." },
-      { n: "Podważ problem", gift: "Odwrócony Szyfr", icon: "🔄", m: "Zanim rozwiążesz problem, zapytaj, czy to właściwy problem. Najsprytniejszy ruch to często odwrócenie pytania.", intro: "Plac Korporacji, szklane wieże Omnii.",
-        s: ["Recepcja Omnii lśni jak lód. Wszyscy myślą, że problemem jest przepustka. Echo zadaje inne pytanie: \"Kto sprawdza przepustki?\" Zmęczony strażnik na nocnej zmianie. Może przepustka wcale nie jest potrzebna.",
-            "Hologram strażnika zagradza korytarz. Vex próbuje złamać jego kod. Echo zadaje mu pytanie: \"Czego pilnujesz?\" Hologram zamiera. Nikt go nigdy o to nie zapytał.",
-            "Na biurku w biurze 909 leży notes z połową szyfru Omnii. Vex go kradnie. Echo go czyta i rozumie: druga połowa wcale nie zginęła. To pierwsza połowa, odwrócona.",
-            "W sali zarządu na ekranie czeka plan Omnii: PROJEKT CICHY UMYSŁ. Ludzie, którzy nie myślą, nie zadają pytań. Echo rozumie: Omnia boi się właśnie takiego myślenia, jakiego ona się nauczyła.",
-            "Łącze z dachu do Wież Danych ma jeszcze jeden zamek. Vex tam jest i utknął od godziny. \"Pomóż mi\", mówi w końcu. Echo patrzy na zamek, potem na niego. \"Zadaj lepsze pytanie. Nie jak go otworzyć. Dlaczego jest zamknięty\"."],
-        w: ["Echo wchodzi z ekipą sprzątającą. Przepustka niepotrzebna.", "Hologram ją przepuszcza. \"Nikt mnie nigdy nie zapytał\", mówi.", "Echo odwraca pierwszą połowę. Pojawia się cały szyfr.", "Echo kopiuje plan. Miasto musi to zobaczyć.", "Vex zadaje lepsze pytanie i razem otwierają łącze."],
-        fin: "Echo zapisuje czwartą zasadę: Podważ problem. Omnia zbudowała mury przeciw sile, nie przeciw ciekawości. Vex ściska jej dłoń. \"Nie jesteś ode mnie szybsza\", przyznaje. \"Jesteś mądrzejsza\". W oddali buczą Wieże Danych." },
-      { n: "Kop głębiej", gift: "Filtr Szumu", icon: "📡", m: "Pierwsza odpowiedź leży na powierzchni. Najlepsza jest pod nią. Kop dalej, gdy inni już przestali.", intro: "Wieże Danych, las anten i kabli.",
-        s: ["Antena szumi. Vex mówi: \"Nic tu nie ma. Sam szum\". Echo słucha przez godzinę. Pod szumem jest słaby sygnał, wołanie o pomoc, powtarzane w kółko.",
-            "Dwanaście kabli splątało się w jeden węzeł. Vex chce przeciąć wszystkie. Echo śledzi je po kolei. Jeden kabel niesie głosy ludzi, których Omnia wymazała. Przecięcie wymazałoby ich na zawsze.",
-            "Zapora świeci jak lód. Oczywista droga przez nią zostawia ślad. Echo spędza całą noc, szukając drugiej drogi. A potem trzeciej. Trzecia jest idealna.",
-            "W archiwum Echo znajduje folder ze swoim imieniem. Pliki są skasowane. Vex wzrusza ramionami: \"Skasowane to skasowane\". Echo kopie dalej. Skasowane nigdy naprawdę nie znika. Jest po prostu głębiej.",
-            "Most danych łączy wieże z Iglicą. Vex jest zmęczony. \"Pierwsze rozwiązanie działa. Użyj go\". Echo się uśmiecha. \"Działa to nie znaczy najlepsze. Daj mi jeszcze minutę\"."],
-        w: ["Echo dekoduje wołanie o pomoc. Dochodzi z Iglicy.", "Echo ratuje głosy. Na ekranie Bita zapalają się setki imion.", "Trzecia droga nie zostawia śladu. Omnia się nie dowie.", "Echo odzyskuje pliki: Omnia wymazała jej wspomnienia z dzieciństwa. Była obiektem testów.", "Najlepsze rozwiązanie buduje most dwa razy mocniejszy. Vex długo milczy."],
-        fin: "Echo zapisuje piątą zasadę: Kop głębiej. Teraz wie, kim jest i dlaczego Omnia się jej boi. Vex mówi: \"Zawsze zatrzymywałem się na pierwszej odpowiedzi. Nigdy nie wiedziałem, co tracę\". Iglica wznosi się nad miastem, a na jej szczycie leży klucz do orbity." },
-      { n: "Szukaj przyczyny", gift: "Pytanie Źródłowe", icon: "🌳", m: "Naprawiaj przyczynę, a nie objaw. Maszyna rzadko jest prawdziwym problemem. Jest nim ślepe posłuszeństwo.", intro: "Iglica, najwyższy budynek miasta.",
-        s: ["Winda ekspresowa ma inny kod na każdym piętrze. Vex zaczyna łamać każdy kod osobno. Echo szuka tego, co je generuje. \"Po co walczyć ze stu zamkami, skoro można zrozumieć jedną maszynę, która je tworzy?\"",
-            "W podniebnym ogrodzie roboty ogrodnicze pilnują drzwi. Atakują każdego, kto depcze rośliny. Echo z nimi nie walczy. Pyta Bita: \"Czego mają pilnować?\" Roślin. Więc idzie ścieżką.",
-            "Skarbiec ma szesnaście zamków. Vex chce złamać każdy. Echo pyta: \"Dlaczego szesnaście?\" Bo szesnaście osób dzieli jeden klucz główny. Znajdź logikę klucza, a padnie wszystkie szesnaście.",
-            "SI strażnik mówi spokojnie. \"Wykonuję rozkazy. Nikt ich nie sprawdza\". Vex chce go zniszczyć. Echo rozumie, że strażnik nie jest wrogiem. Wrogiem są rozkazy. Przyczyną jest to, że nikt nie zadaje pytań.",
-            "Wyrzutnia jest gotowa. Minuta do startu. Vex patrzy na Echo. \"Ty nigdy nie naprawiasz tylko tego, co masz przed sobą, prawda?\" \"Nie\", mówi. \"Naprawiam to, dlaczego to tam jest\"."],
-        w: ["Echo znajduje generator kodów. Wszystkie piętra otwierają się naraz.", "Roboty machają małymi nożyczkami, gdy przechodzi ścieżką.", "Szesnaście zamków otwiera się jednym kluczem. Vex kręci głową z niedowierzaniem.", "Echo daje SI jedną nową zasadę: sprawdzaj każdy rozkaz. SI jej dziękuje.", "Start. Miasto maleje pod nimi. Na orbicie czeka Rdzeń."],
-        fin: "Echo zapisuje szóstą zasadę: Szukaj przyczyny. SI strażnik teraz pyta dlaczego, zanim posłucha. Vex mówi cicho: \"Może ja też powinienem sprawdzać swoje rozkazy\". Rakieta opuszcza atmosferę. Nad nimi świeci Rdzeń Omnii." },
-      { n: "Najlepsze rozwiązanie uwalnia wszystkich", gift: "Kod Źródłowy Miasta", icon: "💾", m: "Najlepsze rozwiązanie to nie to, które daje ci władzę. To to, które daje wszystkim wolność.", intro: "Rdzeń, stacja orbitalna Omnii.",
-        s: ["Dok orbitalny jest cichy. Oczywiste podejście włącza alarm. Echo używa wszystkich sześciu zasad naraz: czytaj, wzór, offline, pytanie, głębia, przyczyna. Dok otwiera się jak kwiat.",
-            "Pierścień chłodzenia zawodzi. Jeśli się stopi, miasto straci prąd. Vex panikuje i chce wszystko wyłączyć. Echo znajduje lepszy sposób: przekierować chłodziwo, żeby nic nie musiało stanąć.",
-            "Pamięć główna przechowuje wspomnienia całego miasta, zablokowane przez Omnię. Echo mogłaby odblokować tylko swoje. Odblokowuje wszystkich.",
-            "Ostatnia zapora: dwadzieścia pięć znaków, zero błędów. Vex staje obok niej. \"Pozwól mi pomóc\", mówi. \"Nie szybko. Dobrze\". Echo się uśmiecha. Jej rywal się nauczył.",
-            "W Rdzeniu świeci jeden przycisk: PRZEJMIJ KONTROLĘ NAD MIASTEM. Najszybsza wygrana. Echo długo na niego patrzy. Potem wybiera trudniejszą, lepszą drogę: oddać klucze wszystkim."],
-        w: ["Dok się otwiera. Echo i Vex wpływają do stacji.", "Chłodziwo płynie nową drogą. Miasto nie traci ani jednego światła.", "Miliony wspomnień wracają do właścicieli. Miasto pamięta.", "Echo i Vex razem łamią ostatnią zaporę.", "Klucze trafiają do każdego mieszkańca. Nikt już nie zamknie miasta."],
-        fin: "Echo publikuje Kod Źródłowy Miasta dla wszystkich. Żadna korporacja nie zamknie już miasta, nawet ona sama. Vex mówi: \"Chciałem być najszybszy. Ty chciałaś być najlepsza. Teraz znam różnicę\". Miasto Kernel świeci i każde światło jest wolne." }
-    ]
-  }
-}
+cyber: SAGA_CYBER
 };
 // Helpers used by the app.
 function sagaOf(st) { const s = SAGA[st] || SAGA.kids; return s[LANG] || s.en; }
@@ -415,5 +284,11 @@ for (const st in SAGA) for (const lang in SAGA[st]) {
   const g = SAGA[st][lang], s = STORY[st] && STORY[st][lang];
   if (!s) continue;
   s.title = g.title; s.intro = g.intro; s.end = g.end;
-  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; } });
+  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; if (L.q) s.r[i].q = L.q; } });
+}
+// The cyber story was rewritten: languages without a translation use the English one.
+for (const lang in STORY.cyber) if (!SAGA.cyber[lang]) {
+  const g = SAGA.cyber.en, s = STORY.cyber[lang];
+  s.title = g.title; s.intro = g.intro; s.end = g.end;
+  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; s.r[i].q = L.q; } });
 }

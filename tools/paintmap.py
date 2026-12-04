@@ -719,8 +719,7 @@ def fantasy_lands():
              lake=((470, 610), 70), pal=dict(sea='#3b6680', shallow='#9cc7d4', meadow='#eef2f4', forest=['#2f4a3a'], pine=['#2c4636', '#36523f'],
                                             lit='#e9eef2', shade='#93a3b5', dark='#5d6b7c', hlit='#f2f5f7', hshade='#c2ccd6'),
              marks=['none', 'camp', 'none', 'none', 'tower', 'tower']),
-        dict(sky=True, islands=[((300, 845), 62), ((165, 700), 66), ((395, 585), 66), ((200, 450), 66), ((405, 325), 66), ((300, 180), 78),
-                                ((515, 105), 48), ((520, 760), 34), ((80, 560), 30), ((90, 250), 38), ((540, 430), 28)],
+        dict(sky=True, islands='auto',
              fields=0.12, fsize=16, forest=0.35, tstep=6, hills=0.3, clouds=0.6,
              marks=['none', 'tower', 'stones', 'hamlet', 'inn', 'castle'],
              pal=dict(cloud='#fbfaf6', cloudsh='#c9cfdc')),
@@ -896,7 +895,7 @@ def cyber_lands():
         dict(angle=0.35, block=(70, 120), lot=(14, 24), tall=0.6, dens=0.7, trim=0.12, parks=0.05,
              rails=[[[-20, 760], [200, 620], [420, 520], [620, 380]], [[-20, 300], [250, 360], [620, 230]]]),
         dict(angle=0.0, block=(90, 150), lot=(24, 44), tall=1.4, dens=0.8, trim=0.15, glass=0.45, parks=0.08,
-             plazas=[((300, 815), 60), ((395, 575), 55), ((405, 315), 55)]),
+             plazas='auto'),
         dict(angle=0.25, block=(80, 130), lot=(18, 34), tall=1.0, dens=0.85, trim=0.2, glass=0.1,
              roofs=['#1e2636', '#252f44', '#2c3850'], fx=[('dish', (480, 200), 18), ('dish', (90, 380), 14), ('dish', (520, 700), 16), ('dish', (110, 820), 12)]),
         dict(angle=-0.1, block=(80, 140), lot=(20, 36), tall=1.6, dens=0.75, trim=0.2, glass=0.35, greenroof=0.18, parks=0.1,
@@ -936,7 +935,7 @@ def kids_lands():
              pal=dict(fields=['#e9d36a', '#a6d86a', '#c9e07a', '#8fcf5e', '#d9c58a']),
              rivers=[R([[620, 300], [480, 420], [520, 560], [610, 700]], 5, 7)], marks=['hamlet', 'well', 'none', 'lodge', 'hamlet', 'tower']),
         dict(relief=14, fields=0.08, fsize=22, forest=0.16, mount=0.05, mount_edge=True, hills=1.0, flowers=1.6, trees=T, tstep=9, lone=0.02,
-             lake=((470, 760), 55), marks=['none', 'none', 'none', 'none', 'lodge', 'tower']),
+             lake=((230, 665), 55), marks=['none', 'none', 'none', 'none', 'lodge', 'tower']),
         dict(fields=0.0, forest=0.55, mount=0.06, mount_edge=True, hills=0.5, flowers=0.4, trees=['lolly', 'round', 'pine'], tstep=8.5,
              pal=dict(forest=['#f0a030', '#e9c03a', '#d98a1c', '#c9a227', '#7fb24a'], grass=['#d9d27a', '#b9c46a', '#a3b45a'], meadow='#ecd98a'),
              rivers=[R([[620, 120], [520, 300], [560, 500], [470, 700], [-20, 860]], 5, 10)], marks=['none', 'lodge', 'none', 'tower', 'none', 'tower']),
@@ -949,7 +948,7 @@ def kids_lands():
         dict(snowy=True, fields=0.0, forest=0.15, mount=0.42, mstep=26, hills=0.4, trees=['pine'], tstep=9, snow=0.55,
              lake=((470, 620), 60), pal=dict(lit='#dccff6', shade='#9a7fd8', dark='#6a4fb0', hlit='#f4f8ff', hshade='#d0ddf4', pine=['#4a2a86', '#5a3aa0']),
              marks=['none', 'camp', 'none', 'none', 'tower', 'tower']),
-        dict(space=True, islands=[((300, 845), 56), ((165, 700), 58), ((395, 585), 58), ((200, 450), 58), ((405, 325), 58), ((300, 180), 70), ((515, 105), 44)],
+        dict(space=True, islands='auto',
              fields=0.0, forest=0.12, trees=['lolly'], tstep=9, flowers=0.8, clouds=0.0, light=(0.8, 0.1),
              pal=dict(grass=['#b9b6e8', '#a6a2dc', '#c9c6f0'], meadow='#dcdaf8', forest=['#7fd4ff', '#ffd166', '#b48cf0'], flowers=['#ffffff', '#ffd166', '#7fd4ff']),
              planets=[(90, 150, 34, '#ffb347'), (540, 260, 18, '#4fc1e9'), (70, 560, 22, '#8e7ae0'), (540, 520, 26, '#2a9d8f'), (520, 790, 16, '#ffd166')],
@@ -970,7 +969,15 @@ def main():
             if spec is None or (only is not None and wi not in only):
                 continue
             paint = paint_cyber if st == 'cyber' else lambda *a: paint_land(st, *a)
-            arr = paint(wi, spec, g, 1000 + wi * 17 + len(st))
+            gl = dict(g, **g['lands'][wi])
+            if spec.get('islands') == 'auto':
+                big = [(tuple(p), 64) for p in gl['DN']] + [(tuple(gl['CROWN']), 76), (tuple(gl['GATE']), 46), ((300, 880), 40)]
+                deco = [(p, r) for p, r in [((540, 760), 32), ((70, 560), 30), ((80, 250), 36), ((545, 430), 28), ((60, 860), 26)]
+                        if all(math.hypot(p[0] - q[0][0], p[1] - q[0][1]) > 110 for q in big)]
+                spec = dict(spec, islands=big + deco)
+            if spec.get('plazas') == 'auto':
+                spec = dict(spec, plazas=[(tuple(p), 55) for p in gl['DN'][::2]])
+            arr = paint(wi, spec, gl, 1000 + wi * 17 + len(st))
             print(st, wi, save(arr, OUT / f'{st}-{wi}.webp') // 1024, 'KB', flush=True)
         if only is None or -1 in only:
             spec = overviews()[st]

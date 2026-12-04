@@ -148,7 +148,12 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 @media (prefers-reduced-motion:reduce){.fingift{animation:none}}
 .scgoal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--w) 12%,transparent);font-weight:700;font-size:14px}
 @keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.sctext{animation:none}}
+.sctext p{margin:0}
+.dl{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px!important;font-size:15px;line-height:1.4;animation:scIn .5s ease both;animation-delay:calc(var(--d) * .3s)}
+.dl .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--c) 20%,var(--bg));border:2px solid var(--c)}
+.dl b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--ink))}
+.dl.nar{display:block;font-style:italic;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sctext,.dl{animation:none}}
 .note{font-size:13px;color:var(--muted);margin:0}
 .adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel) 0 14px,var(--peer) 14px 28px);display:grid;place-items:center;font-weight:800;text-align:center;padding:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
@@ -337,7 +342,7 @@ body.noscroll{overflow:hidden}
   <small class="sckick" id="scKick"></small>
   <h2 id="scTitle"></h2>
   <p class="scintro" id="scIntro" hidden></p>
-  <p class="sctext" id="scText"></p>
+  <div class="sctext" id="scText"></div>
   <button class="linkbtn" id="scRe" hidden data-t="readScene"></button>
   <p class="scgoal" id="scGoal"></p>
   <p class="scprog" id="scProg" hidden></p>
@@ -553,6 +558,16 @@ function needPremium(n) {
   return true;
 }
 
+// A scene is plain text or a dialogue: [[speaker, line], ...]; speakers come from SAGA_CAST.
+function sceneHTML(st, sc) {
+  if (!Array.isArray(sc)) return `<p>${esc(sc)}</p>`;
+  const cast = SAGA_CAST[st] || {};
+  return sc.map(([who, txt], i) => {
+    const c = cast[who];
+    if (!c) return `<p class="dl nar" style="--d:${i}">${esc(txt)}</p>`;
+    return `<p class="dl" style="--d:${i};--c:${c[2]}"><span class="av" aria-hidden="true">${c[1]}</span><span><b>${esc(c[0])}</b>${esc(txt)}</span></p>`;
+  }).join('');
+}
 // Journey levels open with their story scene first (all lands, all map styles).
 function showScene(n, level, seed) {
   const wi = wIdx(n), q = quest(wi, level), st = MS();
@@ -561,14 +576,14 @@ function showScene(n, level, seed) {
   $('#scKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)} · ${t('questN', { n: level + 1 })}`;
   $('#scTitle').textContent = q.title;
   // First visit: the full scene. Return visits: a new short event, so the story never repeats itself.
-  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneText(st, wi, level) || q.line;
+  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneHTML(st, sceneText(st, wi, level) || q.line);
   const again = sagaOf(st).again, beat = seen ? again[(seen - 1 + wi * 3 + level) % again.length].replace(/\{q\}/g, q.title) : '';
   S.scSeen[key] = seen + 1; save();
   if (seen) $('#scKick').textContent = t('returnTo', { q: `${RN(wi)} · ${t('questN', { n: level + 1 })}` });
   $('#scIntro').hidden = level !== 0 || !!seen; $('#scIntro').textContent = level === 0 && !seen ? SG().r[wi].intro : '';
-  $('#scText').textContent = seen ? beat : full;
+  $('#scText').innerHTML = seen ? esc(beat) : full;
   $('#scRe').hidden = !seen;
-  $('#scRe').onclick = () => { $('#scText').textContent = full; $('#scRe').hidden = true; };
+  $('#scRe').onclick = () => { $('#scText').innerHTML = full; $('#scRe').hidden = true; };
   $('#scProg').hidden = !seen; $('#scProg').textContent = seen ? `${reqText(n, level)} · ${t('thBoards')}: ${played(n, level)}` : '';
   $('#scText').style.animation = 'none'; void $('#scText').offsetWidth; $('#scText').style.animation = '';
   $('#scGoal').textContent = '🧩 ' + q.line;
