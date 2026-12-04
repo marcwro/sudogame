@@ -1,18 +1,13 @@
-# Sudoku Ascent
+# Sudokrok — prototyp
 
-AI generated game of Sudoku with levels and storyline.
-
-Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy na mapie (3 style: Bajka, Fantasy, Cyberpunk), historia przed każdym poziomem, tryb kolorów, wyzwanie dnia.
+Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy, tryb kolorów, wyzwanie dnia.
 
 ## Pliki
 - `src/engine.js` — generator plansz i solvery (bez DOM). Test: `node -e "require('./src/engine.js')"`.
 - `src/app.html` — interfejs gry (HTML, CSS, JS). Miejsce `/*ENGINE*/` wypełnia build.
-- `src/i18n.js` — teksty interfejsu w 15 językach.
-- `src/story.js` — historia podróży i morały krain (PL, EN).
-- `src/scenes.js` — scena fabularna przed każdym poziomem (PL, EN).
-- `src/map.js` — mapy: ogólna i szczegółowa dla każdej krainy.
-- `src/detail.js` — wspólny silnik szczegółów map (pola, lasy, góry, osady, punkty przy zadaniach). Każda zmiana wyglądu idzie tędy, więc działa we wszystkich krainach.
-- `src/art-kids.js`, `src/art-fantasy.js`, `src/art-cyber.js` — rysunki dla trzech stylów map.
+- `src/story.js` — nazwy krain i zadań we wszystkich językach.
+- `src/saga.js` — fabuła trzech stylów (Bajka, Fantasy, Cyberpunk): sceny przed zadaniem, skutki po zadaniu, nowe wydarzenia przy powtórkach, pochwały, finał krainy z darem.
+- `src/map.js`, `src/detail.js`, `src/art-*.js` — malowane mapy i szczegóły krain.
 - `build.py` — buduje `www/index.html` (pełna aplikacja PWA) i `dist/sudokrok.html` (wersja do podglądu).
 - `www/` — gotowa aplikacja: `index.html`, `manifest.json`, `sw.js` (offline), `icon.svg`.
 

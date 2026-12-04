@@ -131,6 +131,21 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .sckick{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--w) 75%,var(--ink))}
 .scintro{margin:0;font-size:14px;font-style:italic;color:var(--muted)}
 .sctext{margin:0;font-size:17px;line-height:1.5;animation:scIn .6s ease both}
+.scprog{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;color:color-mix(in srgb,var(--w) 75%,var(--ink));cursor:pointer;justify-self:start}
+.wstory{margin:0;font-size:15px;line-height:1.45}
+.wpraise{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f2c14e 22%,transparent);border:1px solid color-mix(in srgb,#f2c14e 55%,transparent);font-weight:700;font-size:14px}
+.finsheet{text-align:center;gap:10px}
+.fingift{font-size:64px;line-height:1;animation:finPop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes finPop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.finname{margin:0;font-weight:800;font-size:18px}
+.finstr{margin:0;font-size:14px;color:var(--muted)}
+.fintext{margin:0;font-size:16px;line-height:1.5;text-align:left}
+.finmoral{margin:0;font-style:italic;border-left:3px solid var(--w);padding-left:10px;text-align:left}
+.gifts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.gifts li{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--w) 14%,transparent)}
+.gifts li.no{opacity:.25;filter:grayscale(1)}
+@media (prefers-reduced-motion:reduce){.fingift{animation:none}}
 .scgoal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--w) 12%,transparent);font-weight:700;font-size:14px}
 @keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sctext{animation:none}}
@@ -297,10 +312,24 @@ body.noscroll{overflow:hidden}
   <div class="stars" id="wStars">★★★</div>
   <h2 id="wTitle"></h2>
   <p class="wq" id="wQuest" hidden></p>
+  <p class="wstory" id="wStory" hidden></p>
+  <p class="wpraise" id="wPraise" hidden></p>
   <p class="note" id="wInfo"></p>
   <p class="wprog" id="wProg"></p>
   <div class="row"><button class="btn" id="wDouble" data-t="double"></button><button class="btn main" id="wNext"></button></div>
   <div class="row"><button class="btn" id="wMap" data-t="map"></button><button class="btn" id="wClose" data-t="close"></button></div>
+</div></div>
+
+<div class="modal" id="mFin" hidden><div class="sheet finsheet">
+  <small class="sckick" id="finKick"></small>
+  <h2 id="finTitle" data-t="landDone"></h2>
+  <div class="fingift" id="finIcon"></div>
+  <p class="finname" id="finName"></p>
+  <p class="finstr" id="finStr"></p>
+  <p class="fintext" id="finText"></p>
+  <p class="finmoral" id="finMoral"></p>
+  <ul class="gifts" id="finGifts"></ul>
+  <div class="row"><button class="btn main" id="finGo" data-t="claim"></button></div>
 </div></div>
 
 <div class="modal" id="mScene" hidden><div class="sheet scsheet">
@@ -309,7 +338,9 @@ body.noscroll{overflow:hidden}
   <h2 id="scTitle"></h2>
   <p class="scintro" id="scIntro" hidden></p>
   <p class="sctext" id="scText"></p>
+  <button class="linkbtn" id="scRe" hidden data-t="readScene"></button>
   <p class="scgoal" id="scGoal"></p>
+  <p class="scprog" id="scProg" hidden></p>
   <div class="row"><button class="btn" id="scMap" data-t="map"></button><button class="btn main" id="scGo" data-t="solveIt"></button></div>
 </div></div>
 
@@ -529,8 +560,16 @@ function showScene(n, level, seed) {
   $('#scArt').innerHTML = stageArt(wi, 'sc');
   $('#scKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)} · ${t('questN', { n: level + 1 })}`;
   $('#scTitle').textContent = q.title;
-  $('#scIntro').hidden = level !== 0; $('#scIntro').textContent = level === 0 ? SG().r[wi].intro : '';
-  $('#scText').textContent = sceneText(st, wi, level) || q.line;
+  // First visit: the full scene. Return visits: a new short event, so the story never repeats itself.
+  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneText(st, wi, level) || q.line;
+  const again = sagaOf(st).again, beat = seen ? again[(seen - 1 + wi * 3 + level) % again.length].replace(/\{q\}/g, q.title) : '';
+  S.scSeen[key] = seen + 1; save();
+  if (seen) $('#scKick').textContent = t('returnTo', { q: `${RN(wi)} · ${t('questN', { n: level + 1 })}` });
+  $('#scIntro').hidden = level !== 0 || !!seen; $('#scIntro').textContent = level === 0 && !seen ? SG().r[wi].intro : '';
+  $('#scText').textContent = seen ? beat : full;
+  $('#scRe').hidden = !seen;
+  $('#scRe').onclick = () => { $('#scText').textContent = full; $('#scRe').hidden = true; };
+  $('#scProg').hidden = !seen; $('#scProg').textContent = seen ? `${reqText(n, level)} · ${t('thBoards')}: ${played(n, level)}` : '';
   $('#scText').style.animation = 'none'; void $('#scText').offsetWidth; $('#scText').style.animation = '';
   $('#scGoal').textContent = '🧩 ' + q.line;
   $('#scGo').onclick = () => startGame(n, level, 'journey', seed, true);
@@ -727,7 +766,7 @@ function checkWin() {
   g.done = true;
   const stars = starsFor(g);
   const wi = wIdx(g.n);
-  const masterBefore = isMaster(wi);
+  const masterBefore = isMaster(wi), metBefore = reqMet(g.n, g.level);
   const openBefore = LEVELS.map((_, l) => levelOpen(wi, l)).concat(WORLDS.map((_, k) => worldOpen(k)));
   const reward = 5 + (g.level + 1) * (wIdx(g.n) + 1) * 3;
   g.reward = reward; g.stars = stars;
@@ -747,7 +786,16 @@ function checkWin() {
       : stars < r.stars ? t('notEnough', { s: '★'.repeat(r.stars), how: r.stars === 3 ? t('how3') : t('how2', { e: ERR2[g.n] }), r: reqText(g.n, g.level) })
       : t('progress', { r: reqText(g.n, g.level) });
   }
-  if (g.kind === 'journey' && !masterBefore && isMaster(wi)) winMapTo = [wi, 'master'];
+  const newMaster = g.kind === 'journey' && !masterBefore && isMaster(wi);
+  if (newMaster) winMapTo = [wi, 'master'];
+  // Story outcome when a quest is newly complete; praise every few journey wins.
+  let outcome = '', praise = '';
+  if (g.kind === 'journey') {
+    S.jw = (S.jw || 0) + 1;
+    const L = sagaLand(MS(), wi), met = !metBefore && reqMet(g.n, g.level);
+    if (met) outcome = L.w[g.level] || '';
+    if ((met && (g.level === 1 || g.level === 3)) || (!met && S.jw % 3 === 0)) { const pr = sagaOf(MS()).praise; praise = pr[(S.jw + wi) % pr.length].replace(/\{n\}/g, S.jw); }
+  }
   if (g.kind === 'daily' && g.day === today()) { const p = S.daily[g.day]; if (!p || p.stars < stars || p.time > g.time) S.daily[g.day] = { stars, time: g.time }; }
   save(); render();
   $('#wStars').innerHTML = '★'.repeat(stars) + `<i>${'★'.repeat(3 - stars)}</i>`;
@@ -759,9 +807,30 @@ function checkWin() {
   $('#wScene').innerHTML = stageArt(wi, 'w');
   $('#wQuest').hidden = g.kind !== 'journey';
   if (g.kind === 'journey') $('#wQuest').textContent = t('questDone', { q: quest(wi, g.level).title });
+  $('#wStory').hidden = !outcome; $('#wStory').textContent = outcome;
+  $('#wPraise').hidden = !praise; $('#wPraise').textContent = praise ? '🌟 ' + t('praiseH') + ' ' + praise : '';
   $('#wMap').hidden = g.kind !== 'journey';
   $('#wNext').textContent = nextLabel();
-  $('#mWin').hidden = false;
+  if (newMaster) showFinale(wi, () => { $('#mWin').hidden = false; });
+  else $('#mWin').hidden = false;
+}
+// Land finale: the gift, the strength the player showed, and the closing scene.
+function giftsHTML(st) {
+  return WORLDS.map((_, k) => { const L = sagaLand(st, k), ok = isMaster(k); return `<li class="${ok ? '' : 'no'}" title="${esc(ok ? L.gift : t('fogged'))}">${ok ? L.icon : '?'}</li>`; }).join('');
+}
+function showFinale(wi, then) {
+  const st = MS(), L = sagaLand(st, wi);
+  setWorld(WORLDS[wi].n);
+  $('#finKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)}`;
+  $('#finIcon').textContent = L.icon;
+  $('#finName').textContent = `${t('gift')}: ${L.gift}`;
+  $('#finStr').textContent = `${t('strength')}: ${L.n}`;
+  $('#finText').textContent = L.fin;
+  $('#finMoral').textContent = L.m;
+  $('#finGifts').innerHTML = giftsHTML(st);
+  $('#finGo').onclick = () => { $('#mFin').hidden = true; then && then(); };
+  $('#mFin').hidden = false;
+  $('#finGo').focus();
 }
 function nextTarget() {
   const g = S.game, wi = wIdx(g.n);

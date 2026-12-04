@@ -43,6 +43,7 @@ en: {
   progress: 'Progress: {r}.', winInfo: '{w}, {L}. Time {t}, mistakes {m}, hints {h}. You earn {c} coins.',
   perfect: 'Perfect!', bravo: 'Well done!', again: 'Again: {L}', nextTo: 'Next: {s} {L}', lang: 'Language',
   solveIt: 'Solve the puzzle', map: 'Map', mapStyle: 'Map style', stKids: 'Fairy tale', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Story', allLands: 'Whole map', startQuest: 'Start quest', questN: 'Quest {n}', questDone: 'Quest complete: {q}', gateTo: 'Road to {w}', fogged: 'Unexplored', chapters: 'Chapters', chapterN: 'Chapter {n}', storyNote: 'The story is in English for now.', openMap: 'Open map', prologue: 'Prologue', epilogue: 'Epilogue',
+  readScene: 'Read the scene again', landDone: 'Land complete!', gift: 'Gift', strength: 'Your strength', treasures: 'Treasures', claim: 'Take the gift', praiseH: 'Well done!', returnTo: 'Return to: {q}',
   lockedM: "Locked. Become Master of {w} first.", moral: "Lesson", masterHint: "Finish all 5 quests to become Master of this land. Then its lesson is revealed."
 },
 pl: {
@@ -82,6 +83,7 @@ pl: {
   progress: 'Postęp: {r}.', winInfo: '{w}, {L}. Czas {t}, błędy {m}, podpowiedzi {h}. Monety: +{c}.',
   perfect: 'Perfekcyjnie!', bravo: 'Brawo!', again: 'Jeszcze raz: {L}', nextTo: 'Dalej: {s} {L}', lang: 'Język',
   solveIt: 'Rozwiąż zagadkę', map: 'Mapa', mapStyle: 'Styl mapy', stKids: 'Bajka', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Historia', allLands: 'Cała mapa', startQuest: 'Rozpocznij zadanie', questN: 'Zadanie {n}', questDone: 'Zadanie wykonane: {q}', gateTo: 'Droga do: {w}', fogged: 'Nieodkryte', chapters: 'Rozdziały', chapterN: 'Rozdział {n}', storyNote: 'Historia jest na razie po angielsku.', openMap: 'Otwórz mapę', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Przeczytaj scenę jeszcze raz', landDone: 'Kraina ukończona!', gift: 'Dar', strength: 'Twoja mocna strona', treasures: 'Skarby', claim: 'Odbierz dar', praiseH: 'Brawo!', returnTo: 'Powrót: {q}',
   lockedM: "Zablokowane. Najpierw zostań Mistrzem krainy {w}.", moral: "Morał", masterHint: "Ukończ wszystkie 5 zadań, aby zostać Mistrzem tej krainy. Wtedy poznasz jej morał."
 },
 es: {
@@ -121,6 +123,7 @@ es: {
   progress: 'Progreso: {r}.', winInfo: '{w}, {L}. Tiempo {t}, errores {m}, pistas {h}. Monedas: +{c}.',
   perfect: '¡Perfecto!', bravo: '¡Bien hecho!', again: 'Otra vez: {L}', nextTo: 'Siguiente: {s} {L}', lang: 'Idioma',
   solveIt: 'Resolver el enigma', map: 'Mapa', mapStyle: 'Estilo del mapa', stKids: 'Cuento', stFantasy: 'Fantasía', stCyber: 'Cyberpunk', story: 'Historia', allLands: 'Mapa completo', startQuest: 'Empezar misión', questN: 'Misión {n}', questDone: 'Misión cumplida: {q}', gateTo: 'Camino a {w}', fogged: 'Sin explorar', chapters: 'Capítulos', chapterN: 'Capítulo {n}', storyNote: 'Por ahora la historia está en inglés.', openMap: 'Abrir mapa', prologue: 'Prólogo', epilogue: 'Epílogo',
+  readScene: 'Leer la escena otra vez', landDone: '¡Tierra completada!', gift: 'Regalo', strength: 'Tu fortaleza', treasures: 'Tesoros', claim: 'Recoger el regalo', praiseH: '¡Muy bien!', returnTo: 'Regreso: {q}',
   lockedM: "Bloqueado. Primero conviértete en Maestro de {w}.", moral: "Moraleja", masterHint: "Completa las 5 misiones para ser Maestro de esta tierra. Entonces conocerás su moraleja."
 },
 pt: {
@@ -160,6 +163,7 @@ pt: {
   progress: 'Progresso: {r}.', winInfo: '{w}, {L}. Tempo {t}, erros {m}, dicas {h}. Moedas: +{c}.',
   perfect: 'Perfeito!', bravo: 'Muito bem!', again: 'De novo: {L}', nextTo: 'Próximo: {s} {L}', lang: 'Idioma',
   solveIt: 'Resolver o enigma', map: 'Mapa', mapStyle: 'Estilo do mapa', stKids: 'Conto de fadas', stFantasy: 'Fantasia', stCyber: 'Cyberpunk', story: 'História', allLands: 'Mapa completo', startQuest: 'Começar missão', questN: 'Missão {n}', questDone: 'Missão cumprida: {q}', gateTo: 'Caminho para {w}', fogged: 'Inexplorado', chapters: 'Capítulos', chapterN: 'Capítulo {n}', storyNote: 'Por enquanto, a história está em inglês.', openMap: 'Abrir mapa', prologue: 'Prólogo', epilogue: 'Epílogo',
+  readScene: 'Ler a cena outra vez', landDone: 'Terra concluída!', gift: 'Presente', strength: 'Sua força', treasures: 'Tesouros', claim: 'Pegar o presente', praiseH: 'Muito bem!', returnTo: 'Retorno: {q}',
   lockedM: "Bloqueado. Primeiro torne-se Mestre de {w}.", moral: "Moral", masterHint: "Conclua as 5 missões para se tornar Mestre desta terra. Então a moral será revelada."
 },
 fr: {
@@ -199,6 +203,7 @@ fr: {
   progress: 'Progression : {r}.', winInfo: '{w}, {L}. Temps {t}, erreurs {m}, indices {h}. Pièces : +{c}.',
   perfect: 'Parfait !', bravo: 'Bravo !', again: 'Encore : {L}', nextTo: 'Suivant : {s} {L}', lang: 'Langue',
   solveIt: "Résoudre l'énigme", map: 'Carte', mapStyle: 'Style de carte', stKids: 'Conte', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Histoire', allLands: 'Carte entière', startQuest: 'Lancer la quête', questN: 'Quête {n}', questDone: 'Quête accomplie : {q}', gateTo: 'Route vers {w}', fogged: 'Inexploré', chapters: 'Chapitres', chapterN: 'Chapitre {n}', storyNote: 'Pour l’instant, l’histoire est en anglais.', openMap: 'Ouvrir la carte', prologue: 'Prologue', epilogue: 'Épilogue',
+  readScene: 'Relire la scène', landDone: 'Terre terminée !', gift: 'Cadeau', strength: 'Ta force', treasures: 'Trésors', claim: 'Prendre le cadeau', praiseH: 'Bravo !', returnTo: 'Retour : {q}',
   lockedM: "Verrouillé. Deviens d’abord Maître de {w}.", moral: "Morale", masterHint: "Termine les 5 quêtes pour devenir Maître de cette terre. Sa morale sera alors révélée."
 },
 de: {
@@ -238,6 +243,7 @@ de: {
   progress: 'Fortschritt: {r}.', winInfo: '{w}, {L}. Zeit {t}, Fehler {m}, Tipps {h}. Münzen: +{c}.',
   perfect: 'Perfekt!', bravo: 'Gut gemacht!', again: 'Nochmal: {L}', nextTo: 'Weiter: {s} {L}', lang: 'Sprache',
   solveIt: 'Rätsel lösen', map: 'Karte', mapStyle: 'Kartenstil', stKids: 'Märchen', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Geschichte', allLands: 'Ganze Karte', startQuest: 'Quest starten', questN: 'Quest {n}', questDone: 'Quest erfüllt: {q}', gateTo: 'Weg nach {w}', fogged: 'Unerforscht', chapters: 'Kapitel', chapterN: 'Kapitel {n}', storyNote: 'Die Geschichte ist vorerst auf Englisch.', openMap: 'Karte öffnen', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Szene erneut lesen', landDone: 'Land abgeschlossen!', gift: 'Geschenk', strength: 'Deine Stärke', treasures: 'Schätze', claim: 'Geschenk annehmen', praiseH: 'Gut gemacht!', returnTo: 'Zurück: {q}',
   lockedM: "Gesperrt. Werde zuerst Meister von {w}.", moral: "Lehre", masterHint: "Schließe alle 5 Quests ab, um Meister dieses Landes zu werden. Dann erfährst du seine Lehre."
 },
 it: {
@@ -277,6 +283,7 @@ it: {
   progress: 'Progresso: {r}.', winInfo: '{w}, {L}. Tempo {t}, errori {m}, aiuti {h}. Monete: +{c}.',
   perfect: 'Perfetto!', bravo: 'Bravo!', again: 'Ancora: {L}', nextTo: 'Avanti: {s} {L}', lang: 'Lingua',
   solveIt: "Risolvi l'enigma", map: 'Mappa', mapStyle: 'Stile mappa', stKids: 'Fiaba', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Storia', allLands: 'Mappa intera', startQuest: 'Inizia missione', questN: 'Missione {n}', questDone: 'Missione compiuta: {q}', gateTo: 'Strada per {w}', fogged: 'Inesplorato', chapters: 'Capitoli', chapterN: 'Capitolo {n}', storyNote: 'Per ora la storia è in inglese.', openMap: 'Apri mappa', prologue: 'Prologo', epilogue: 'Epilogo',
+  readScene: 'Rileggi la scena', landDone: 'Terra completata!', gift: 'Dono', strength: 'La tua forza', treasures: 'Tesori', claim: 'Prendi il dono', praiseH: 'Bravo!', returnTo: 'Ritorno: {q}',
   lockedM: "Bloccato. Prima diventa Maestro di {w}.", moral: "Morale", masterHint: "Completa tutte le 5 missioni per diventare Maestro di questa terra. Poi scoprirai la sua morale."
 },
 tr: {
@@ -316,6 +323,7 @@ tr: {
   progress: 'İlerleme: {r}.', winInfo: '{w}, {L}. Süre {t}, hata {m}, ipucu {h}. Altın: +{c}.',
   perfect: 'Mükemmel!', bravo: 'Aferin!', again: 'Tekrar: {L}', nextTo: 'İleri: {s} {L}', lang: 'Dil',
   solveIt: 'Bulmacayı çöz', map: 'Harita', mapStyle: 'Harita stili', stKids: 'Masal', stFantasy: 'Fantastik', stCyber: 'Siberpunk', story: 'Hikâye', allLands: 'Tüm harita', startQuest: 'Göreve başla', questN: 'Görev {n}', questDone: 'Görev tamamlandı: {q}', gateTo: '{w} yolu', fogged: 'Keşfedilmedi', chapters: 'Bölümler', chapterN: 'Bölüm {n}', storyNote: 'Hikâye şimdilik İngilizce.', openMap: 'Haritayı aç', prologue: 'Önsöz', epilogue: 'Sonsöz',
+  readScene: 'Sahneyi tekrar oku', landDone: 'Diyar tamamlandı!', gift: 'Hediye', strength: 'Güçlü yanın', treasures: 'Hazineler', claim: 'Hediyeyi al', praiseH: 'Aferin!', returnTo: 'Dönüş: {q}',
   lockedM: "Kilitli. Önce {w} Ustası ol.", moral: "Ders", masterHint: "Bu diyarın Ustası olmak için 5 görevin hepsini bitir. Sonra dersi açılır."
 },
 ru: {
@@ -355,6 +363,7 @@ ru: {
   progress: 'Прогресс: {r}.', winInfo: '{w}, {L}. Время {t}, ошибки {m}, подсказки {h}. Монеты: +{c}.',
   perfect: 'Идеально!', bravo: 'Отлично!', again: 'Ещё раз: {L}', nextTo: 'Дальше: {s} {L}', lang: 'Язык',
   solveIt: 'Решить загадку', map: 'Карта', mapStyle: 'Стиль карты', stKids: 'Сказка', stFantasy: 'Фэнтези', stCyber: 'Киберпанк', story: 'История', allLands: 'Вся карта', startQuest: 'Начать задание', questN: 'Задание {n}', questDone: 'Задание выполнено: {q}', gateTo: 'Дорога: {w}', fogged: 'Не исследовано', chapters: 'Главы', chapterN: 'Глава {n}', storyNote: 'Пока история только на английском.', openMap: 'Открыть карту', prologue: 'Пролог', epilogue: 'Эпилог',
+  readScene: 'Перечитать сцену', landDone: 'Земля пройдена!', gift: 'Дар', strength: 'Твоя сила', treasures: 'Сокровища', claim: 'Забрать дар', praiseH: 'Молодец!', returnTo: 'Возвращение: {q}',
   lockedM: "Закрыто. Сначала стань Мастером мира {w}.", moral: "Мораль", masterHint: "Заверши все 5 заданий, чтобы стать Мастером этой земли. Тогда откроется её мораль."
 },
 uk: {
@@ -394,6 +403,7 @@ uk: {
   progress: 'Прогрес: {r}.', winInfo: '{w}, {L}. Час {t}, помилки {m}, підказки {h}. Монети: +{c}.',
   perfect: 'Ідеально!', bravo: 'Чудово!', again: 'Ще раз: {L}', nextTo: 'Далі: {s} {L}', lang: 'Мова',
   solveIt: 'Розв’язати загадку', map: 'Мапа', mapStyle: 'Стиль мапи', stKids: 'Казка', stFantasy: 'Фентезі', stCyber: 'Кіберпанк', story: 'Історія', allLands: 'Уся мапа', startQuest: 'Почати завдання', questN: 'Завдання {n}', questDone: 'Завдання виконано: {q}', gateTo: 'Дорога: {w}', fogged: 'Не досліджено', chapters: 'Розділи', chapterN: 'Розділ {n}', storyNote: 'Поки що історія лише англійською.', openMap: 'Відкрити мапу', prologue: 'Пролог', epilogue: 'Епілог',
+  readScene: 'Перечитати сцену', landDone: 'Землю пройдено!', gift: 'Дар', strength: 'Твоя сила', treasures: 'Скарби', claim: 'Забрати дар', praiseH: 'Молодець!', returnTo: 'Повернення: {q}',
   lockedM: "Закрито. Спершу стань Майстром світу {w}.", moral: "Мораль", masterHint: "Заверши всі 5 завдань, щоб стати Майстром цієї землі. Тоді відкриється її мораль."
 },
 id: {
@@ -433,6 +443,7 @@ id: {
   progress: 'Kemajuan: {r}.', winInfo: '{w}, {L}. Waktu {t}, salah {m}, petunjuk {h}. Koin: +{c}.',
   perfect: 'Sempurna!', bravo: 'Hebat!', again: 'Lagi: {L}', nextTo: 'Lanjut: {s} {L}', lang: 'Bahasa',
   solveIt: 'Pecahkan teka-teki', map: 'Peta', mapStyle: 'Gaya peta', stKids: 'Dongeng', stFantasy: 'Fantasi', stCyber: 'Cyberpunk', story: 'Cerita', allLands: 'Seluruh peta', startQuest: 'Mulai misi', questN: 'Misi {n}', questDone: 'Misi selesai: {q}', gateTo: 'Jalan ke {w}', fogged: 'Belum dijelajahi', chapters: 'Bab', chapterN: 'Bab {n}', storyNote: 'Untuk sementara cerita dalam bahasa Inggris.', openMap: 'Buka peta', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Baca adegan lagi', landDone: 'Negeri selesai!', gift: 'Hadiah', strength: 'Kekuatanmu', treasures: 'Harta', claim: 'Ambil hadiah', praiseH: 'Hebat!', returnTo: 'Kembali: {q}',
   lockedM: "Terkunci. Jadilah Master {w} dulu.", moral: "Pesan moral", masterHint: "Selesaikan semua 5 misi untuk menjadi Master negeri ini. Lalu pesan moralnya terbuka."
 },
 hi: {
@@ -472,6 +483,7 @@ hi: {
   progress: 'प्रगति: {r}।', winInfo: '{w}, {L}। समय {t}, गलतियाँ {m}, संकेत {h}। सिक्के: +{c}।',
   perfect: 'शानदार!', bravo: 'बहुत बढ़िया!', again: 'फिर से: {L}', nextTo: 'आगे: {s} {L}', lang: 'भाषा',
   solveIt: 'पहेली हल करें', map: 'नक्शा', mapStyle: 'नक्शे की शैली', stKids: 'परी कथा', stFantasy: 'फ़ैंटेसी', stCyber: 'साइबरपंक', story: 'कहानी', allLands: 'पूरा नक्शा', startQuest: 'मिशन शुरू करें', questN: 'मिशन {n}', questDone: 'मिशन पूरा: {q}', gateTo: 'रास्ता: {w}', fogged: 'अनदेखा', chapters: 'अध्याय', chapterN: 'अध्याय {n}', storyNote: 'अभी कहानी केवल अंग्रेज़ी में है।', openMap: 'नक्शा खोलें', prologue: 'प्रस्तावना', epilogue: 'उपसंहार',
+  readScene: 'दृश्य फिर से पढ़ें', landDone: 'देश पूरा हुआ!', gift: 'उपहार', strength: 'तुम्हारी ताक़त', treasures: 'ख़ज़ाने', claim: 'उपहार लें', praiseH: 'शाबाश!', returnTo: 'वापसी: {q}',
   lockedM: "बंद है। पहले {w} के मास्टर बनें।", moral: "सीख", masterHint: "इस भूमि के मास्टर बनने के लिए सभी 5 मिशन पूरे करें। तब इसकी सीख खुलेगी।"
 },
 ja: {
@@ -511,6 +523,7 @@ ja: {
   progress: '進捗：{r}。', winInfo: '{w}、{L}。時間 {t}、ミス {m}、ヒント {h}。コイン：+{c}。',
   perfect: 'パーフェクト！', bravo: 'お見事！', again: 'もう一度：{L}', nextTo: '次へ：{s} {L}', lang: '言語',
   solveIt: '謎を解く', map: 'マップ', mapStyle: 'マップのスタイル', stKids: 'おとぎ話', stFantasy: 'ファンタジー', stCyber: 'サイバーパンク', story: 'ストーリー', allLands: '全体マップ', startQuest: 'クエスト開始', questN: 'クエスト {n}', questDone: 'クエスト達成：{q}', gateTo: '{w}への道', fogged: '未踏', chapters: '章', chapterN: '第{n}章', storyNote: 'ストーリーは現在英語のみです。', openMap: 'マップを開く', prologue: 'プロローグ', epilogue: 'エピローグ',
+  readScene: 'シーンをもう一度読む', landDone: '国をクリア！', gift: '贈り物', strength: 'あなたの強み', treasures: '宝物', claim: '贈り物を受け取る', praiseH: 'よくできました！', returnTo: '再訪：{q}',
   lockedM: "ロック中。まず{w}のマスターになってください。", moral: "教訓", masterHint: "5つのクエストをすべてクリアしてこの地のマスターになろう。すると教訓が明かされます。"
 },
 ko: {
@@ -550,6 +563,7 @@ ko: {
   progress: '진행: {r}.', winInfo: '{w}, {L}. 시간 {t}, 실수 {m}, 힌트 {h}. 코인: +{c}.',
   perfect: '완벽해요!', bravo: '잘했어요!', again: '다시: {L}', nextTo: '다음: {s} {L}', lang: '언어',
   solveIt: '퍼즐 풀기', map: '지도', mapStyle: '지도 스타일', stKids: '동화', stFantasy: '판타지', stCyber: '사이버펑크', story: '이야기', allLands: '전체 지도', startQuest: '퀘스트 시작', questN: '퀘스트 {n}', questDone: '퀘스트 완료: {q}', gateTo: '{w} 방면', fogged: '미탐험', chapters: '챕터', chapterN: '{n}장', storyNote: '이야기는 현재 영어로만 제공됩니다.', openMap: '지도 열기', prologue: '프롤로그', epilogue: '에필로그',
+  readScene: '장면 다시 읽기', landDone: '땅 완료!', gift: '선물', strength: '너의 강점', treasures: '보물', claim: '선물 받기', praiseH: '잘했어요!', returnTo: '다시 방문: {q}',
   lockedM: "잠김. 먼저 {w}의 마스터가 되세요.", moral: "교훈", masterHint: "퀘스트 5개를 모두 완료하면 이 땅의 마스터가 되고 교훈이 공개됩니다."
 },
 zh: {
@@ -589,6 +603,7 @@ zh: {
   progress: '进度：{r}。', winInfo: '{w}，{L}。用时 {t}，错误 {m}，提示 {h}。金币：+{c}。',
   perfect: '完美！', bravo: '干得好！', again: '再来：{L}', nextTo: '下一个：{s} {L}', lang: '语言',
   solveIt: '解开谜题', map: '地图', mapStyle: '地图风格', stKids: '童话', stFantasy: '奇幻', stCyber: '赛博朋克', story: '故事', allLands: '全图', startQuest: '开始任务', questN: '任务 {n}', questDone: '任务完成：{q}', gateTo: '通往{w}', fogged: '未探索', chapters: '章节', chapterN: '第{n}章', storyNote: '故事目前只有英文版。', openMap: '打开地图', prologue: '序章', epilogue: '尾声',
+  readScene: '再读一遍场景', landDone: '区域完成！', gift: '礼物', strength: '你的长处', treasures: '宝藏', claim: '收下礼物', praiseH: '干得好！', returnTo: '重返：{q}',
   lockedM: "未解锁。请先成为{w}的大师。", moral: "寓意", masterHint: "完成全部 5 个任务即可成为这片土地的大师，并揭开它的寓意。"
 }
 };

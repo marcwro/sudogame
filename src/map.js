@@ -525,7 +525,7 @@ function drawMap(svgToo) {
     h += `<p class="mlead">${esc(SG().r[wi].intro)}</p>${note}`;
     if (l === 5) {
       const ok = isMaster(wi);
-      h += `<div class="qcard"><small>${esc(RN(wi))} · ${n}×${n}</small><h3>${esc(t('masterTitle'))}</h3>` + (ok ? `<p class="qreq">${esc(t('moral'))}</p><p class="moral">${esc(SG().r[wi].m)}</p>` + (wi < 6 ? `<button class="btn main" data-gate="1">${esc(t('gateTo', { w: RN(wi + 1) }))}</button>` : '') : `<p>${esc(t('masterHint'))}</p><p class="qreq">${esc(nextGoal(wi) || '')}</p>`) + `</div>`;
+      h += `<div class="qcard"><small>${esc(RN(wi))} · ${n}×${n}</small><h3>${esc(t('masterTitle'))}</h3>` + (ok ? (() => { const L = sagaLand(st, wi); return `<p class="qreq">${L.icon} ${esc(t('gift'))}: ${esc(L.gift)}</p><p><b>${esc(t('strength'))}:</b> ${esc(L.n)}</p><p>${esc(L.fin)}</p>`; })() + `<p class="moral">${esc(SG().r[wi].m)}</p>` + (wi < 6 ? `<button class="btn main" data-gate="1">${esc(t('gateTo', { w: RN(wi + 1) }))}</button>` : '') : `<p>${esc(t('masterHint'))}</p><p class="qreq">${esc(nextGoal(wi) || '')}</p>`) + `</div>`;
     } else {
       const q = quest(wi, l), open = levelOpen(wi, l), b = best(n, l);
     h += `<div class="qcard"><small>${esc(t('questN', { n: l + 1 }))} · ${esc(LV(l))}</small><h3>${esc(open ? q.title : t('fogged'))}</h3>`;
@@ -539,6 +539,7 @@ function drawMap(svgToo) {
     h += `<h3>${esc(t('prologue'))}</h3><p>${esc(sg.intro)}</p>${note}`;
     WORLDS.forEach((w, k) => { if (worldOpen(k)) h += `<h3>${esc(t('chapterN', { n: k + 1 }))}: ${esc(RN(k))}</h3><p>${esc(sg.r[k].intro)}</p>` + (isMaster(k) ? `<p class="moral"><b>${esc(t('moral'))}:</b> ${esc(sg.r[k].m)}</p>` : ''); });
     if (!nextGoal(6)) h += `<h3>${esc(t('epilogue'))}</h3><p>${esc(sg.end)}</p>`;
+    h += `<h3>${esc(t('treasures'))}</h3><ul class="gifts">${giftsHTML(st)}</ul>`;
   }
   $('#mPanel').innerHTML = seg + h;
   if (svgToo) focusMap();
@@ -548,7 +549,7 @@ function focusMap() {
   const box = $('#mSvg'), svg = box.querySelector('svg');
   if (!svg || box.scrollHeight <= box.clientHeight + 4) return;
   let y;
-  if (MV.view === 'region') y = DN[MV.q][1] / 900;
+  if (MV.view === 'region') y = (DN[MV.q] || DN[DN.length - 1])[1] / 900;
   else { let last = 0; WORLDS.forEach((_, k) => { if (worldOpen(k)) last = k; }); y = OV[last][1] / 800; }
   box.scrollTop = y * svg.getBoundingClientRect().height - box.clientHeight / 2;
 }

@@ -142,6 +142,21 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .sckick{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--w) 75%,var(--ink))}
 .scintro{margin:0;font-size:14px;font-style:italic;color:var(--muted)}
 .sctext{margin:0;font-size:17px;line-height:1.5;animation:scIn .6s ease both}
+.scprog{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;color:color-mix(in srgb,var(--w) 75%,var(--ink));cursor:pointer;justify-self:start}
+.wstory{margin:0;font-size:15px;line-height:1.45}
+.wpraise{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f2c14e 22%,transparent);border:1px solid color-mix(in srgb,#f2c14e 55%,transparent);font-weight:700;font-size:14px}
+.finsheet{text-align:center;gap:10px}
+.fingift{font-size:64px;line-height:1;animation:finPop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes finPop{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.finname{margin:0;font-weight:800;font-size:18px}
+.finstr{margin:0;font-size:14px;color:var(--muted)}
+.fintext{margin:0;font-size:16px;line-height:1.5;text-align:left}
+.finmoral{margin:0;font-style:italic;border-left:3px solid var(--w);padding-left:10px;text-align:left}
+.gifts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.gifts li{font-size:24px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--w) 14%,transparent)}
+.gifts li.no{opacity:.25;filter:grayscale(1)}
+@media (prefers-reduced-motion:reduce){.fingift{animation:none}}
 .scgoal{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--w) 12%,transparent);font-weight:700;font-size:14px}
 @keyframes scIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sctext{animation:none}}
@@ -308,10 +323,24 @@ body.noscroll{overflow:hidden}
   <div class="stars" id="wStars">★★★</div>
   <h2 id="wTitle"></h2>
   <p class="wq" id="wQuest" hidden></p>
+  <p class="wstory" id="wStory" hidden></p>
+  <p class="wpraise" id="wPraise" hidden></p>
   <p class="note" id="wInfo"></p>
   <p class="wprog" id="wProg"></p>
   <div class="row"><button class="btn" id="wDouble" data-t="double"></button><button class="btn main" id="wNext"></button></div>
   <div class="row"><button class="btn" id="wMap" data-t="map"></button><button class="btn" id="wClose" data-t="close"></button></div>
+</div></div>
+
+<div class="modal" id="mFin" hidden><div class="sheet finsheet">
+  <small class="sckick" id="finKick"></small>
+  <h2 id="finTitle" data-t="landDone"></h2>
+  <div class="fingift" id="finIcon"></div>
+  <p class="finname" id="finName"></p>
+  <p class="finstr" id="finStr"></p>
+  <p class="fintext" id="finText"></p>
+  <p class="finmoral" id="finMoral"></p>
+  <ul class="gifts" id="finGifts"></ul>
+  <div class="row"><button class="btn main" id="finGo" data-t="claim"></button></div>
 </div></div>
 
 <div class="modal" id="mScene" hidden><div class="sheet scsheet">
@@ -320,7 +349,9 @@ body.noscroll{overflow:hidden}
   <h2 id="scTitle"></h2>
   <p class="scintro" id="scIntro" hidden></p>
   <p class="sctext" id="scText"></p>
+  <button class="linkbtn" id="scRe" hidden data-t="readScene"></button>
   <p class="scgoal" id="scGoal"></p>
+  <p class="scprog" id="scProg" hidden></p>
   <div class="row"><button class="btn" id="scMap" data-t="map"></button><button class="btn main" id="scGo" data-t="solveIt"></button></div>
 </div></div>
 
@@ -648,6 +679,7 @@ en: {
   progress: 'Progress: {r}.', winInfo: '{w}, {L}. Time {t}, mistakes {m}, hints {h}. You earn {c} coins.',
   perfect: 'Perfect!', bravo: 'Well done!', again: 'Again: {L}', nextTo: 'Next: {s} {L}', lang: 'Language',
   solveIt: 'Solve the puzzle', map: 'Map', mapStyle: 'Map style', stKids: 'Fairy tale', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Story', allLands: 'Whole map', startQuest: 'Start quest', questN: 'Quest {n}', questDone: 'Quest complete: {q}', gateTo: 'Road to {w}', fogged: 'Unexplored', chapters: 'Chapters', chapterN: 'Chapter {n}', storyNote: 'The story is in English for now.', openMap: 'Open map', prologue: 'Prologue', epilogue: 'Epilogue',
+  readScene: 'Read the scene again', landDone: 'Land complete!', gift: 'Gift', strength: 'Your strength', treasures: 'Treasures', claim: 'Take the gift', praiseH: 'Well done!', returnTo: 'Return to: {q}',
   lockedM: "Locked. Become Master of {w} first.", moral: "Lesson", masterHint: "Finish all 5 quests to become Master of this land. Then its lesson is revealed."
 },
 pl: {
@@ -687,6 +719,7 @@ pl: {
   progress: 'Postęp: {r}.', winInfo: '{w}, {L}. Czas {t}, błędy {m}, podpowiedzi {h}. Monety: +{c}.',
   perfect: 'Perfekcyjnie!', bravo: 'Brawo!', again: 'Jeszcze raz: {L}', nextTo: 'Dalej: {s} {L}', lang: 'Język',
   solveIt: 'Rozwiąż zagadkę', map: 'Mapa', mapStyle: 'Styl mapy', stKids: 'Bajka', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Historia', allLands: 'Cała mapa', startQuest: 'Rozpocznij zadanie', questN: 'Zadanie {n}', questDone: 'Zadanie wykonane: {q}', gateTo: 'Droga do: {w}', fogged: 'Nieodkryte', chapters: 'Rozdziały', chapterN: 'Rozdział {n}', storyNote: 'Historia jest na razie po angielsku.', openMap: 'Otwórz mapę', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Przeczytaj scenę jeszcze raz', landDone: 'Kraina ukończona!', gift: 'Dar', strength: 'Twoja mocna strona', treasures: 'Skarby', claim: 'Odbierz dar', praiseH: 'Brawo!', returnTo: 'Powrót: {q}',
   lockedM: "Zablokowane. Najpierw zostań Mistrzem krainy {w}.", moral: "Morał", masterHint: "Ukończ wszystkie 5 zadań, aby zostać Mistrzem tej krainy. Wtedy poznasz jej morał."
 },
 es: {
@@ -726,6 +759,7 @@ es: {
   progress: 'Progreso: {r}.', winInfo: '{w}, {L}. Tiempo {t}, errores {m}, pistas {h}. Monedas: +{c}.',
   perfect: '¡Perfecto!', bravo: '¡Bien hecho!', again: 'Otra vez: {L}', nextTo: 'Siguiente: {s} {L}', lang: 'Idioma',
   solveIt: 'Resolver el enigma', map: 'Mapa', mapStyle: 'Estilo del mapa', stKids: 'Cuento', stFantasy: 'Fantasía', stCyber: 'Cyberpunk', story: 'Historia', allLands: 'Mapa completo', startQuest: 'Empezar misión', questN: 'Misión {n}', questDone: 'Misión cumplida: {q}', gateTo: 'Camino a {w}', fogged: 'Sin explorar', chapters: 'Capítulos', chapterN: 'Capítulo {n}', storyNote: 'Por ahora la historia está en inglés.', openMap: 'Abrir mapa', prologue: 'Prólogo', epilogue: 'Epílogo',
+  readScene: 'Leer la escena otra vez', landDone: '¡Tierra completada!', gift: 'Regalo', strength: 'Tu fortaleza', treasures: 'Tesoros', claim: 'Recoger el regalo', praiseH: '¡Muy bien!', returnTo: 'Regreso: {q}',
   lockedM: "Bloqueado. Primero conviértete en Maestro de {w}.", moral: "Moraleja", masterHint: "Completa las 5 misiones para ser Maestro de esta tierra. Entonces conocerás su moraleja."
 },
 pt: {
@@ -765,6 +799,7 @@ pt: {
   progress: 'Progresso: {r}.', winInfo: '{w}, {L}. Tempo {t}, erros {m}, dicas {h}. Moedas: +{c}.',
   perfect: 'Perfeito!', bravo: 'Muito bem!', again: 'De novo: {L}', nextTo: 'Próximo: {s} {L}', lang: 'Idioma',
   solveIt: 'Resolver o enigma', map: 'Mapa', mapStyle: 'Estilo do mapa', stKids: 'Conto de fadas', stFantasy: 'Fantasia', stCyber: 'Cyberpunk', story: 'História', allLands: 'Mapa completo', startQuest: 'Começar missão', questN: 'Missão {n}', questDone: 'Missão cumprida: {q}', gateTo: 'Caminho para {w}', fogged: 'Inexplorado', chapters: 'Capítulos', chapterN: 'Capítulo {n}', storyNote: 'Por enquanto, a história está em inglês.', openMap: 'Abrir mapa', prologue: 'Prólogo', epilogue: 'Epílogo',
+  readScene: 'Ler a cena outra vez', landDone: 'Terra concluída!', gift: 'Presente', strength: 'Sua força', treasures: 'Tesouros', claim: 'Pegar o presente', praiseH: 'Muito bem!', returnTo: 'Retorno: {q}',
   lockedM: "Bloqueado. Primeiro torne-se Mestre de {w}.", moral: "Moral", masterHint: "Conclua as 5 missões para se tornar Mestre desta terra. Então a moral será revelada."
 },
 fr: {
@@ -804,6 +839,7 @@ fr: {
   progress: 'Progression : {r}.', winInfo: '{w}, {L}. Temps {t}, erreurs {m}, indices {h}. Pièces : +{c}.',
   perfect: 'Parfait !', bravo: 'Bravo !', again: 'Encore : {L}', nextTo: 'Suivant : {s} {L}', lang: 'Langue',
   solveIt: "Résoudre l'énigme", map: 'Carte', mapStyle: 'Style de carte', stKids: 'Conte', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Histoire', allLands: 'Carte entière', startQuest: 'Lancer la quête', questN: 'Quête {n}', questDone: 'Quête accomplie : {q}', gateTo: 'Route vers {w}', fogged: 'Inexploré', chapters: 'Chapitres', chapterN: 'Chapitre {n}', storyNote: 'Pour l’instant, l’histoire est en anglais.', openMap: 'Ouvrir la carte', prologue: 'Prologue', epilogue: 'Épilogue',
+  readScene: 'Relire la scène', landDone: 'Terre terminée !', gift: 'Cadeau', strength: 'Ta force', treasures: 'Trésors', claim: 'Prendre le cadeau', praiseH: 'Bravo !', returnTo: 'Retour : {q}',
   lockedM: "Verrouillé. Deviens d’abord Maître de {w}.", moral: "Morale", masterHint: "Termine les 5 quêtes pour devenir Maître de cette terre. Sa morale sera alors révélée."
 },
 de: {
@@ -843,6 +879,7 @@ de: {
   progress: 'Fortschritt: {r}.', winInfo: '{w}, {L}. Zeit {t}, Fehler {m}, Tipps {h}. Münzen: +{c}.',
   perfect: 'Perfekt!', bravo: 'Gut gemacht!', again: 'Nochmal: {L}', nextTo: 'Weiter: {s} {L}', lang: 'Sprache',
   solveIt: 'Rätsel lösen', map: 'Karte', mapStyle: 'Kartenstil', stKids: 'Märchen', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Geschichte', allLands: 'Ganze Karte', startQuest: 'Quest starten', questN: 'Quest {n}', questDone: 'Quest erfüllt: {q}', gateTo: 'Weg nach {w}', fogged: 'Unerforscht', chapters: 'Kapitel', chapterN: 'Kapitel {n}', storyNote: 'Die Geschichte ist vorerst auf Englisch.', openMap: 'Karte öffnen', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Szene erneut lesen', landDone: 'Land abgeschlossen!', gift: 'Geschenk', strength: 'Deine Stärke', treasures: 'Schätze', claim: 'Geschenk annehmen', praiseH: 'Gut gemacht!', returnTo: 'Zurück: {q}',
   lockedM: "Gesperrt. Werde zuerst Meister von {w}.", moral: "Lehre", masterHint: "Schließe alle 5 Quests ab, um Meister dieses Landes zu werden. Dann erfährst du seine Lehre."
 },
 it: {
@@ -882,6 +919,7 @@ it: {
   progress: 'Progresso: {r}.', winInfo: '{w}, {L}. Tempo {t}, errori {m}, aiuti {h}. Monete: +{c}.',
   perfect: 'Perfetto!', bravo: 'Bravo!', again: 'Ancora: {L}', nextTo: 'Avanti: {s} {L}', lang: 'Lingua',
   solveIt: "Risolvi l'enigma", map: 'Mappa', mapStyle: 'Stile mappa', stKids: 'Fiaba', stFantasy: 'Fantasy', stCyber: 'Cyberpunk', story: 'Storia', allLands: 'Mappa intera', startQuest: 'Inizia missione', questN: 'Missione {n}', questDone: 'Missione compiuta: {q}', gateTo: 'Strada per {w}', fogged: 'Inesplorato', chapters: 'Capitoli', chapterN: 'Capitolo {n}', storyNote: 'Per ora la storia è in inglese.', openMap: 'Apri mappa', prologue: 'Prologo', epilogue: 'Epilogo',
+  readScene: 'Rileggi la scena', landDone: 'Terra completata!', gift: 'Dono', strength: 'La tua forza', treasures: 'Tesori', claim: 'Prendi il dono', praiseH: 'Bravo!', returnTo: 'Ritorno: {q}',
   lockedM: "Bloccato. Prima diventa Maestro di {w}.", moral: "Morale", masterHint: "Completa tutte le 5 missioni per diventare Maestro di questa terra. Poi scoprirai la sua morale."
 },
 tr: {
@@ -921,6 +959,7 @@ tr: {
   progress: 'İlerleme: {r}.', winInfo: '{w}, {L}. Süre {t}, hata {m}, ipucu {h}. Altın: +{c}.',
   perfect: 'Mükemmel!', bravo: 'Aferin!', again: 'Tekrar: {L}', nextTo: 'İleri: {s} {L}', lang: 'Dil',
   solveIt: 'Bulmacayı çöz', map: 'Harita', mapStyle: 'Harita stili', stKids: 'Masal', stFantasy: 'Fantastik', stCyber: 'Siberpunk', story: 'Hikâye', allLands: 'Tüm harita', startQuest: 'Göreve başla', questN: 'Görev {n}', questDone: 'Görev tamamlandı: {q}', gateTo: '{w} yolu', fogged: 'Keşfedilmedi', chapters: 'Bölümler', chapterN: 'Bölüm {n}', storyNote: 'Hikâye şimdilik İngilizce.', openMap: 'Haritayı aç', prologue: 'Önsöz', epilogue: 'Sonsöz',
+  readScene: 'Sahneyi tekrar oku', landDone: 'Diyar tamamlandı!', gift: 'Hediye', strength: 'Güçlü yanın', treasures: 'Hazineler', claim: 'Hediyeyi al', praiseH: 'Aferin!', returnTo: 'Dönüş: {q}',
   lockedM: "Kilitli. Önce {w} Ustası ol.", moral: "Ders", masterHint: "Bu diyarın Ustası olmak için 5 görevin hepsini bitir. Sonra dersi açılır."
 },
 ru: {
@@ -960,6 +999,7 @@ ru: {
   progress: 'Прогресс: {r}.', winInfo: '{w}, {L}. Время {t}, ошибки {m}, подсказки {h}. Монеты: +{c}.',
   perfect: 'Идеально!', bravo: 'Отлично!', again: 'Ещё раз: {L}', nextTo: 'Дальше: {s} {L}', lang: 'Язык',
   solveIt: 'Решить загадку', map: 'Карта', mapStyle: 'Стиль карты', stKids: 'Сказка', stFantasy: 'Фэнтези', stCyber: 'Киберпанк', story: 'История', allLands: 'Вся карта', startQuest: 'Начать задание', questN: 'Задание {n}', questDone: 'Задание выполнено: {q}', gateTo: 'Дорога: {w}', fogged: 'Не исследовано', chapters: 'Главы', chapterN: 'Глава {n}', storyNote: 'Пока история только на английском.', openMap: 'Открыть карту', prologue: 'Пролог', epilogue: 'Эпилог',
+  readScene: 'Перечитать сцену', landDone: 'Земля пройдена!', gift: 'Дар', strength: 'Твоя сила', treasures: 'Сокровища', claim: 'Забрать дар', praiseH: 'Молодец!', returnTo: 'Возвращение: {q}',
   lockedM: "Закрыто. Сначала стань Мастером мира {w}.", moral: "Мораль", masterHint: "Заверши все 5 заданий, чтобы стать Мастером этой земли. Тогда откроется её мораль."
 },
 uk: {
@@ -999,6 +1039,7 @@ uk: {
   progress: 'Прогрес: {r}.', winInfo: '{w}, {L}. Час {t}, помилки {m}, підказки {h}. Монети: +{c}.',
   perfect: 'Ідеально!', bravo: 'Чудово!', again: 'Ще раз: {L}', nextTo: 'Далі: {s} {L}', lang: 'Мова',
   solveIt: 'Розв’язати загадку', map: 'Мапа', mapStyle: 'Стиль мапи', stKids: 'Казка', stFantasy: 'Фентезі', stCyber: 'Кіберпанк', story: 'Історія', allLands: 'Уся мапа', startQuest: 'Почати завдання', questN: 'Завдання {n}', questDone: 'Завдання виконано: {q}', gateTo: 'Дорога: {w}', fogged: 'Не досліджено', chapters: 'Розділи', chapterN: 'Розділ {n}', storyNote: 'Поки що історія лише англійською.', openMap: 'Відкрити мапу', prologue: 'Пролог', epilogue: 'Епілог',
+  readScene: 'Перечитати сцену', landDone: 'Землю пройдено!', gift: 'Дар', strength: 'Твоя сила', treasures: 'Скарби', claim: 'Забрати дар', praiseH: 'Молодець!', returnTo: 'Повернення: {q}',
   lockedM: "Закрито. Спершу стань Майстром світу {w}.", moral: "Мораль", masterHint: "Заверши всі 5 завдань, щоб стати Майстром цієї землі. Тоді відкриється її мораль."
 },
 id: {
@@ -1038,6 +1079,7 @@ id: {
   progress: 'Kemajuan: {r}.', winInfo: '{w}, {L}. Waktu {t}, salah {m}, petunjuk {h}. Koin: +{c}.',
   perfect: 'Sempurna!', bravo: 'Hebat!', again: 'Lagi: {L}', nextTo: 'Lanjut: {s} {L}', lang: 'Bahasa',
   solveIt: 'Pecahkan teka-teki', map: 'Peta', mapStyle: 'Gaya peta', stKids: 'Dongeng', stFantasy: 'Fantasi', stCyber: 'Cyberpunk', story: 'Cerita', allLands: 'Seluruh peta', startQuest: 'Mulai misi', questN: 'Misi {n}', questDone: 'Misi selesai: {q}', gateTo: 'Jalan ke {w}', fogged: 'Belum dijelajahi', chapters: 'Bab', chapterN: 'Bab {n}', storyNote: 'Untuk sementara cerita dalam bahasa Inggris.', openMap: 'Buka peta', prologue: 'Prolog', epilogue: 'Epilog',
+  readScene: 'Baca adegan lagi', landDone: 'Negeri selesai!', gift: 'Hadiah', strength: 'Kekuatanmu', treasures: 'Harta', claim: 'Ambil hadiah', praiseH: 'Hebat!', returnTo: 'Kembali: {q}',
   lockedM: "Terkunci. Jadilah Master {w} dulu.", moral: "Pesan moral", masterHint: "Selesaikan semua 5 misi untuk menjadi Master negeri ini. Lalu pesan moralnya terbuka."
 },
 hi: {
@@ -1077,6 +1119,7 @@ hi: {
   progress: 'प्रगति: {r}।', winInfo: '{w}, {L}। समय {t}, गलतियाँ {m}, संकेत {h}। सिक्के: +{c}।',
   perfect: 'शानदार!', bravo: 'बहुत बढ़िया!', again: 'फिर से: {L}', nextTo: 'आगे: {s} {L}', lang: 'भाषा',
   solveIt: 'पहेली हल करें', map: 'नक्शा', mapStyle: 'नक्शे की शैली', stKids: 'परी कथा', stFantasy: 'फ़ैंटेसी', stCyber: 'साइबरपंक', story: 'कहानी', allLands: 'पूरा नक्शा', startQuest: 'मिशन शुरू करें', questN: 'मिशन {n}', questDone: 'मिशन पूरा: {q}', gateTo: 'रास्ता: {w}', fogged: 'अनदेखा', chapters: 'अध्याय', chapterN: 'अध्याय {n}', storyNote: 'अभी कहानी केवल अंग्रेज़ी में है।', openMap: 'नक्शा खोलें', prologue: 'प्रस्तावना', epilogue: 'उपसंहार',
+  readScene: 'दृश्य फिर से पढ़ें', landDone: 'देश पूरा हुआ!', gift: 'उपहार', strength: 'तुम्हारी ताक़त', treasures: 'ख़ज़ाने', claim: 'उपहार लें', praiseH: 'शाबाश!', returnTo: 'वापसी: {q}',
   lockedM: "बंद है। पहले {w} के मास्टर बनें।", moral: "सीख", masterHint: "इस भूमि के मास्टर बनने के लिए सभी 5 मिशन पूरे करें। तब इसकी सीख खुलेगी।"
 },
 ja: {
@@ -1116,6 +1159,7 @@ ja: {
   progress: '進捗：{r}。', winInfo: '{w}、{L}。時間 {t}、ミス {m}、ヒント {h}。コイン：+{c}。',
   perfect: 'パーフェクト！', bravo: 'お見事！', again: 'もう一度：{L}', nextTo: '次へ：{s} {L}', lang: '言語',
   solveIt: '謎を解く', map: 'マップ', mapStyle: 'マップのスタイル', stKids: 'おとぎ話', stFantasy: 'ファンタジー', stCyber: 'サイバーパンク', story: 'ストーリー', allLands: '全体マップ', startQuest: 'クエスト開始', questN: 'クエスト {n}', questDone: 'クエスト達成：{q}', gateTo: '{w}への道', fogged: '未踏', chapters: '章', chapterN: '第{n}章', storyNote: 'ストーリーは現在英語のみです。', openMap: 'マップを開く', prologue: 'プロローグ', epilogue: 'エピローグ',
+  readScene: 'シーンをもう一度読む', landDone: '国をクリア！', gift: '贈り物', strength: 'あなたの強み', treasures: '宝物', claim: '贈り物を受け取る', praiseH: 'よくできました！', returnTo: '再訪：{q}',
   lockedM: "ロック中。まず{w}のマスターになってください。", moral: "教訓", masterHint: "5つのクエストをすべてクリアしてこの地のマスターになろう。すると教訓が明かされます。"
 },
 ko: {
@@ -1155,6 +1199,7 @@ ko: {
   progress: '진행: {r}.', winInfo: '{w}, {L}. 시간 {t}, 실수 {m}, 힌트 {h}. 코인: +{c}.',
   perfect: '완벽해요!', bravo: '잘했어요!', again: '다시: {L}', nextTo: '다음: {s} {L}', lang: '언어',
   solveIt: '퍼즐 풀기', map: '지도', mapStyle: '지도 스타일', stKids: '동화', stFantasy: '판타지', stCyber: '사이버펑크', story: '이야기', allLands: '전체 지도', startQuest: '퀘스트 시작', questN: '퀘스트 {n}', questDone: '퀘스트 완료: {q}', gateTo: '{w} 방면', fogged: '미탐험', chapters: '챕터', chapterN: '{n}장', storyNote: '이야기는 현재 영어로만 제공됩니다.', openMap: '지도 열기', prologue: '프롤로그', epilogue: '에필로그',
+  readScene: '장면 다시 읽기', landDone: '땅 완료!', gift: '선물', strength: '너의 강점', treasures: '보물', claim: '선물 받기', praiseH: '잘했어요!', returnTo: '다시 방문: {q}',
   lockedM: "잠김. 먼저 {w}의 마스터가 되세요.", moral: "교훈", masterHint: "퀘스트 5개를 모두 완료하면 이 땅의 마스터가 되고 교훈이 공개됩니다."
 },
 zh: {
@@ -1194,6 +1239,7 @@ zh: {
   progress: '进度：{r}。', winInfo: '{w}，{L}。用时 {t}，错误 {m}，提示 {h}。金币：+{c}。',
   perfect: '完美！', bravo: '干得好！', again: '再来：{L}', nextTo: '下一个：{s} {L}', lang: '语言',
   solveIt: '解开谜题', map: '地图', mapStyle: '地图风格', stKids: '童话', stFantasy: '奇幻', stCyber: '赛博朋克', story: '故事', allLands: '全图', startQuest: '开始任务', questN: '任务 {n}', questDone: '任务完成：{q}', gateTo: '通往{w}', fogged: '未探索', chapters: '章节', chapterN: '第{n}章', storyNote: '故事目前只有英文版。', openMap: '打开地图', prologue: '序章', epilogue: '尾声',
+  readScene: '再读一遍场景', landDone: '区域完成！', gift: '礼物', strength: '你的长处', treasures: '宝藏', claim: '收下礼物', praiseH: '干得好！', returnTo: '重返：{q}',
   lockedM: "未解锁。请先成为{w}的大师。", moral: "寓意", masterHint: "完成全部 5 个任务即可成为这片土地的大师，并揭开它的寓意。"
 }
 };
@@ -1824,7 +1870,7 @@ function drawMap(svgToo) {
     h += `<p class="mlead">${esc(SG().r[wi].intro)}</p>${note}`;
     if (l === 5) {
       const ok = isMaster(wi);
-      h += `<div class="qcard"><small>${esc(RN(wi))} · ${n}×${n}</small><h3>${esc(t('masterTitle'))}</h3>` + (ok ? `<p class="qreq">${esc(t('moral'))}</p><p class="moral">${esc(SG().r[wi].m)}</p>` + (wi < 6 ? `<button class="btn main" data-gate="1">${esc(t('gateTo', { w: RN(wi + 1) }))}</button>` : '') : `<p>${esc(t('masterHint'))}</p><p class="qreq">${esc(nextGoal(wi) || '')}</p>`) + `</div>`;
+      h += `<div class="qcard"><small>${esc(RN(wi))} · ${n}×${n}</small><h3>${esc(t('masterTitle'))}</h3>` + (ok ? (() => { const L = sagaLand(st, wi); return `<p class="qreq">${L.icon} ${esc(t('gift'))}: ${esc(L.gift)}</p><p><b>${esc(t('strength'))}:</b> ${esc(L.n)}</p><p>${esc(L.fin)}</p>`; })() + `<p class="moral">${esc(SG().r[wi].m)}</p>` + (wi < 6 ? `<button class="btn main" data-gate="1">${esc(t('gateTo', { w: RN(wi + 1) }))}</button>` : '') : `<p>${esc(t('masterHint'))}</p><p class="qreq">${esc(nextGoal(wi) || '')}</p>`) + `</div>`;
     } else {
       const q = quest(wi, l), open = levelOpen(wi, l), b = best(n, l);
     h += `<div class="qcard"><small>${esc(t('questN', { n: l + 1 }))} · ${esc(LV(l))}</small><h3>${esc(open ? q.title : t('fogged'))}</h3>`;
@@ -1838,6 +1884,7 @@ function drawMap(svgToo) {
     h += `<h3>${esc(t('prologue'))}</h3><p>${esc(sg.intro)}</p>${note}`;
     WORLDS.forEach((w, k) => { if (worldOpen(k)) h += `<h3>${esc(t('chapterN', { n: k + 1 }))}: ${esc(RN(k))}</h3><p>${esc(sg.r[k].intro)}</p>` + (isMaster(k) ? `<p class="moral"><b>${esc(t('moral'))}:</b> ${esc(sg.r[k].m)}</p>` : ''); });
     if (!nextGoal(6)) h += `<h3>${esc(t('epilogue'))}</h3><p>${esc(sg.end)}</p>`;
+    h += `<h3>${esc(t('treasures'))}</h3><ul class="gifts">${giftsHTML(st)}</ul>`;
   }
   $('#mPanel').innerHTML = seg + h;
   if (svgToo) focusMap();
@@ -1847,7 +1894,7 @@ function focusMap() {
   const box = $('#mSvg'), svg = box.querySelector('svg');
   if (!svg || box.scrollHeight <= box.clientHeight + 4) return;
   let y;
-  if (MV.view === 'region') y = DN[MV.q][1] / 900;
+  if (MV.view === 'region') y = (DN[MV.q] || DN[DN.length - 1])[1] / 900;
   else { let last = 0; WORLDS.forEach((_, k) => { if (worldOpen(k)) last = k; }); y = OV[last][1] / 800; }
   box.scrollTop = y * svg.getBoundingClientRect().height - box.clientHeight / 2;
 }
@@ -2311,239 +2358,424 @@ KIT.cyber = {
 };
 
 
-// Story scene shown BEFORE each Journey level (all styles, all lands). English and Polish; other languages fall back to English.
-// SCENES[style][lang][land][level] = a short scene that leads into the puzzle. New lands must add 5 scenes here.
-const SCENES = {
+// The Journey saga: one connected story per map style. English and Polish; other languages fall back to English.
+// Values: kids = kindness, giving, good manners, following your dream.
+//         fantasy = self-worth, showing your strengths, perseverance, reaching your goal.
+//         cyber = digging deeper, the best (not the first) solution, thinking outside the box, cleverness.
+// Per land: n = strength/value name, m = moral, intro, s = 5 scenes shown BEFORE each level (first time),
+// w = 5 outcome lines shown after the level is completed (they lead into the next level),
+// fin = land finale, gift = reward the player keeps. Per style: again = beats for repeated boards ({q} = quest),
+// praise = praise lines ({n} = boards finished in the Journey).
+// New lands must add one entry to every style and language here.
+const SAGA = {
 kids: {
-  en: [
-    ["Fin wakes up to an empty garden. Only four seeds are left in the grass. \"If I plant them in the wrong order, they will sulk and never grow,\" he sighs. Can you help him start?",
-     "The old watering can creaks: \"I only water beds where no seed is planted twice. I hate waste!\" Fin promises to plant everything properly.",
-     "Tim the snail is crying on a cabbage leaf. \"I left a slimy trail, but now all the paths look the same!\" Fin kneels down. \"Let us lay the stones in order, and you will find your way home.\"",
-     "Night came, and a hungry rabbit hopped over the fence. \"The fence boards fell out,\" Fin whispers. \"Each board has its own place. Let us put them back before morning.\"",
-     "The garden is almost full, and the wind is blowing again. \"One last bed,\" says Fin, \"the hardest one. If it grows, the garden will be ready to send me on my way.\""],
-    ["The wind brought Fin to a meadow full of daisies. \"Count us well,\" the daisies giggle, \"or we will close our petals and hide the seeds.\"",
-     "Mila the butterfly cannot fly. Her colourful wing spots got mixed up in the rain. \"Help me, Fin. Every colour must sit in its own spot again.\"",
-     "The ground shakes, and a mole pops out. \"Somebody dropped seeds into my tunnels! I dug in circles and lost track.\" Fin looks at the molehills. \"Let us map them.\"",
-     "On the windy hill the pinwheels spin like mad. \"The wind blows the seeds in a pattern,\" says the old kite. \"Read the pattern, and you will know where they fell.\"",
-     "All the meadow animals come to the big picnic. But there are too few blankets, and everyone wants the same spot. \"Fair rules,\" says Fin. \"Each friend gets a place, and nobody is left out.\""],
-    ["In the autumn forest the leaves fall like rain. Somewhere under the big pile, the seeds are hiding. \"Sift carefully,\" whispers the owl from above, \"one leaf at a time.\"",
-     "Rusty the squirrel is in a panic. \"I hid nuts and seeds in my pantries, and now I do not know which is which!\" Fin smiles. \"Let us sort them together, slowly.\"",
-     "In the mushroom glade the toadstools stand in circles. \"We guard one seed in every ring,\" they mumble. \"Put the rings right, and the seed is yours.\"",
-     "The owl lets Fin into her hollow. The walls are full of shelves and old notes. \"Before I show you the way out,\" she hoots, \"show me how well you think.\"",
-     "The old oak has stood here for three hundred years. \"I will give you the last seed of the forest,\" it rumbles, \"if your mind is as calm as my roots.\""],
-    ["Somebody in town found Fin's seeds and gave them away. At the bakery, buns are cooling on the tray. \"Arrange my buns nicely,\" says the baker, \"and I will give you the seed I found.\"",
-     "The town clock stopped at midnight, and nobody knows what time it is. \"The numbers on the dials are mixed up,\" says the clockmaker. \"Set them right, and the bells will ring again.\"",
-     "The market square is noisy. Every stall has a seed, but the traders argue about whose stall is where. Fin climbs a box. \"Listen! I have a plan.\"",
-     "The library is so quiet you can hear the pages breathe. \"Someone used a seed as a bookmark,\" whispers the librarian. \"Put the books back in order, and we will find it.\"",
-     "In the town hall the mayor waits with all the seeds people returned. \"Fin, you did not shout at anyone. You explained,\" she says. \"Now one last task, so the town can say thank you.\""],
-    ["The mountain trail splits in every direction. \"Mark the trail well,\" says the old guide, \"so that nobody gets lost after you.\" Up here, letters join the numbers.",
-     "Hela the chamois stands on a rock and laughs. \"I jump only on well-placed stones. Place them right, and I will take you higher.\"",
-     "In the mountain hut every hiker wants the bunk by the window. \"One bunk for each,\" sighs the hut keeper. \"Can you plan it so nobody grumbles?\"",
-     "The waterfall roars, and behind it a cave sparkles. \"The seeds fell into the water pools,\" shouts Hela. \"Line the pools up, and the water will carry them to us.\"",
-     "The pass is steep, and Fin slips on a loose stone. He steps back, breathes and looks again. \"A mistake is a clue,\" Hela reminds him. \"Try once more.\""],
-    ["The ice stairs to the summit sparkle in the sun. \"Every step is different,\" says a penguin, \"and if two are the same, the ice cracks!\"",
-     "The igloo is half built, and a storm is coming. \"Stack the ice blocks without repeats,\" says the little seal, \"and we will all fit inside.\"",
-     "At night the sky lights up green and violet. The aurora sings softly. \"Put my colours in order,\" it hums, \"and I will light your way to the owl.\"",
-     "The Snow Owl opens one golden eye. \"I know the way to the stars,\" she says. \"But first, show me that you no longer need a guide.\"",
-     "At the very top of the summit Fin sees the flag, torn by the wind. \"Plant the flag right,\" whispers the Snow Owl, \"and the sky will open.\""],
-    ["The rocket shakes and hums. \"Count down with no mistakes,\" says the robot pilot. \"Ten, nine, eight... A wrong number, and we stay on the ground!\"",
-     "Seeds are spinning in the rings of a big blue planet. \"Arrange the rocks in my rings,\" booms the planet, \"and I will let the seeds go.\"",
-     "The stars blink like they want to tell a story. \"Connect us into a new constellation,\" they whisper, \"and every child on Earth will see your journey.\"",
-     "In the moon garden the flowers glow in the dark. \"We grow only in perfect order,\" says the moon gardener. \"Help me plant the last of them.\"",
-     "The last seed shines like a tiny sun. Fin holds his breath. \"Plant it well,\" he says to himself, \"and the star tree will grow all the way back to my garden.\""]
-  ],
-  pl: [
-    ["Fin budzi się w pustym ogródku. W trawie zostały tylko cztery nasiona. \"Jeśli posadzę je w złej kolejności, obrażą się i nie wyrosną\", wzdycha. Pomożesz mu zacząć?",
-     "Stara konewka skrzypi: \"Podlewam tylko grządki, w których żadne nasiono się nie powtarza. Nie lubię marnowania wody!\" Fin obiecuje, że posadzi wszystko porządnie.",
-     "Ślimak Tymek płacze na liściu kapusty. \"Zostawiłem śluzowy ślad, a teraz wszystkie ścieżki wyglądają tak samo!\" Fin klęka obok. \"Ułóżmy kamyki po kolei, a znajdziesz drogę do domu\".",
-     "W nocy przez płot przeskoczył głodny królik. \"Deski z płotu wypadły\", szepcze Fin. \"Każda deska ma swoje miejsce. Wstawmy je, zanim nastanie rano\".",
-     "Ogródek jest prawie pełny, a wiatr znowu wieje. \"Ostatnia grządka\", mówi Fin, \"najtrudniejsza. Jeśli wyrośnie, ogródek będzie gotowy, żeby wysłać mnie w drogę\"."],
-    ["Wiatr zaniósł Fina na łąkę pełną stokrotek. \"Policz nas dobrze\", chichoczą stokrotki, \"bo zamkniemy płatki i schowamy nasiona\".",
-     "Motylek Mila nie może latać. Kolorowe kropki na jej skrzydłach pomieszały się w deszczu. \"Pomóż mi, Fin. Każdy kolor musi wrócić na swoje miejsce\".",
-     "Ziemia drży i z kopca wyskakuje kret. \"Ktoś wrzucił nasiona do moich korytarzy! Kopałem w kółko i się pogubiłem\". Fin patrzy na kopce. \"Narysujmy ich mapę\".",
-     "Na wietrznym wzgórzu wiatraczki kręcą się jak szalone. \"Wiatr rozwiewa nasiona według wzoru\", mówi stary latawiec. \"Odczytaj wzór, a będziesz wiedział, gdzie spadły\".",
-     "Na wielki piknik przychodzą wszystkie zwierzęta z łąki. Kocyków jest jednak za mało i każdy chce to samo miejsce. \"Uczciwe zasady\", mówi Fin. \"Każdy dostanie miejsce i nikt nie zostanie sam\"."],
-    ["W jesiennym lesie liście spadają jak deszcz. Gdzieś pod wielką kupką chowają się nasiona. \"Przesiewaj ostrożnie\", szepcze sowa z góry, \"liść po liściu\".",
-     "Wiewiórka Ruda wpada w panikę. \"Schowałam orzechy i nasiona w spiżarniach, a teraz nie wiem, co jest gdzie!\" Fin się uśmiecha. \"Posortujmy je razem, powoli\".",
-     "Na grzybowej polanie muchomory stoją w kręgach. \"W każdym kręgu pilnujemy jednego nasiona\", mruczą. \"Ułóż kręgi dobrze, a nasiono będzie twoje\".",
-     "Sowa wpuszcza Fina do swojej dziupli. Ściany są pełne półek i starych notatek. \"Zanim pokażę ci drogę\", huka, \"pokaż mi, jak dobrze myślisz\".",
-     "Stary dąb stoi tu od trzystu lat. \"Dam ci ostatnie nasiono lasu\", dudni, \"jeśli twój umysł będzie spokojny jak moje korzenie\"."],
-    ["Ktoś w miasteczku znalazł nasiona Fina i rozdał je ludziom. W piekarni na blasze stygną bułeczki. \"Ułóż ładnie moje bułeczki\", mówi piekarz, \"a oddam ci nasiono, które znalazłem\".",
-     "Zegar na wieży stanął o północy i nikt nie wie, która godzina. \"Cyfry na tarczach się pomieszały\", mówi zegarmistrz. \"Ustaw je, a dzwony znowu zagrają\".",
-     "Na rynku jest gwarno. Każdy stragan ma jedno nasiono, ale kupcy kłócą się, czyj stragan stoi gdzie. Fin wchodzi na skrzynkę. \"Posłuchajcie! Mam plan\".",
-     "W bibliotece jest tak cicho, że słychać oddech kartek. \"Ktoś użył nasiona jako zakładki\", szepcze bibliotekarka. \"Ułóż książki po kolei, a je znajdziemy\".",
-     "W ratuszu burmistrzyni czeka ze wszystkimi nasionami, które oddali mieszkańcy. \"Fin, na nikogo nie krzyczałeś. Wyjaśniałeś\", mówi. \"Teraz ostatnie zadanie, żeby miasteczko mogło ci podziękować\"."],
-    ["Górski szlak rozchodzi się na wszystkie strony. \"Oznacz szlak dobrze\", mówi stary przewodnik, \"żeby nikt po tobie się nie zgubił\". Tu, wysoko, do cyfr dołączają litery.",
-     "Kozica Hela stoi na skale i się śmieje. \"Skaczę tylko po dobrze ułożonych kamieniach. Ułóż je, a zabiorę cię wyżej\".",
-     "W schronisku każdy turysta chce pryczę przy oknie. \"Po jednej pryczy dla każdego\", wzdycha gospodarz. \"Zaplanujesz to tak, żeby nikt nie marudził?\"",
-     "Wodospad huczy, a za nim błyszczy jaskinia. \"Nasiona wpadły do wodnych oczek\", woła Hela. \"Ustaw oczka w porządku, a woda przyniesie je do nas\".",
-     "Przełęcz jest stroma i Fin pośliznął się na luźnym kamieniu. Cofa się, oddycha i patrzy jeszcze raz. \"Błąd to wskazówka\", przypomina Hela. \"Spróbuj jeszcze raz\"."],
-    ["Lodowe schody na szczyt błyszczą w słońcu. \"Każdy stopień jest inny\", mówi pingwin, \"a jeśli dwa są takie same, lód pęka!\"",
-     "Igloo jest zbudowane do połowy, a nadciąga burza. \"Ułóż lodowe bloki bez powtórzeń\", mówi mała foka, \"a wszyscy zmieścimy się w środku\".",
-     "W nocy niebo świeci na zielono i fioletowo. Zorza cicho śpiewa. \"Ułóż moje kolory\", nuci, \"a oświetlę ci drogę do sowy\".",
-     "Śnieżna Sowa otwiera jedno złote oko. \"Znam drogę do gwiazd\", mówi. \"Ale najpierw pokaż mi, że już nie potrzebujesz przewodnika\".",
-     "Na samym szczycie Fin widzi flagę podartą przez wiatr. \"Postaw flagę dobrze\", szepcze Śnieżna Sowa, \"a niebo się otworzy\"."],
-    ["Rakieta trzęsie się i buczy. \"Odliczaj bez pomyłki\", mówi robot pilot. \"Dziesięć, dziewięć, osiem... Jedna zła cyfra i zostajemy na ziemi!\"",
-     "W pierścieniach wielkiej niebieskiej planety wirują nasiona. \"Ułóż skały w moich pierścieniach\", dudni planeta, \"a wypuszczę nasiona\".",
-     "Gwiazdy mrugają, jakby chciały coś opowiedzieć. \"Połącz nas w nowy gwiazdozbiór\", szepczą, \"a każde dziecko na Ziemi zobaczy twoją podróż\".",
-     "W księżycowym ogrodzie kwiaty świecą w ciemności. \"Rośniemy tylko w idealnym porządku\", mówi księżycowy ogrodnik. \"Pomóż mi posadzić ostatnie\".",
-     "Ostatnie nasiono świeci jak małe słońce. Fin wstrzymuje oddech. \"Posadź je dobrze\", mówi do siebie, \"a gwiezdne drzewo wyrośnie aż do mojego ogródka\"."]
-  ]
+  en: {
+    title: "Fin and the Star Seed",
+    intro: "Fin the fox has one big dream: to grow a star tree so tall that its top touches the sky. Grandma Fox gave him a pouch of magic number seeds and one piece of advice: \"These seeds grow only for someone who shares.\" One night the wind blew the seeds all over the land. Fin sets off to find them, and to find out what Grandma meant.",
+    end: "The star tree grows from the last seed, and its first fruit shines like a small sun. Fin does not keep it. He breaks it into pieces and gives one to every friend he met on the way. Now the whole sky glows. Fin finally understands Grandma: a dream that you share does not get smaller. It gets bigger. You are a Journey Master!",
+    again: ["Fin comes back to {q}. A ladybird sits on his ear and whispers: \"Again? Good. Every try makes your paws wiser.\"", "On the way to {q} Fin meets a tiny hedgehog who lost a mitten. He gives him his own. \"Now let us plant more seeds,\" he smiles.", "Fin hums a song at {q}. The flowers sway to the music. \"One more bed,\" he says, \"and the dream gets a little closer.\"", "A little bird asks Fin why he plays the same puzzle again. \"Because practice is how small foxes grow big,\" Fin answers.", "At {q} Fin finds a note from Grandma in his pouch: \"Proud of you. Keep going, slowly and kindly.\"", "Fin shares his apple with a tired ant at {q}. The ant waves its tiny leg and carries a crumb home for the whole family.", "\"Is it hard?\" asks a frog at {q}. \"A bit,\" says Fin. \"But hard things are the ones that make me proud.\"", "The wind blows again at {q}. This time Fin is not scared. \"Let it blow,\" he laughs. \"I know how to plant now.\""],
+    praise: ["Wow! {n} boards already. Fin does a happy somersault for you!", "You think like a real gardener. Grandma Fox would be so proud of you!", "{n} boards! Your patience grows faster than any seed.", "Every board you finish is a small seed in your own garden. It is getting beautiful!", "You did not give up, even when it was tricky. That is a superpower!", "Fin draws a little star in his diary. It says: my friend did it again!"],
+    lands: [
+      { n: "Sharing", gift: "Glowing Sprout", icon: "🌱", m: "When you share what you have, you do not have less. You have more friends.", intro: "Fin's own garden, where the dream begins.",
+        s: ["Fin wakes up in an empty garden. Only four seeds are left in the grass. He looks up at the sky. \"One day my star tree will reach up there,\" he whispers. \"But first, four seeds, each in its own place.\"",
+            "The old watering can is almost empty. Next door, the beds of Hedgehog Hania are dry and sad. Fin looks at his water, then at her beds. He pours half of it for her. \"Now let us plant mine carefully, so no drop is wasted.\"",
+            "Tim the snail is crying on a cabbage leaf. He is lost. Helping him will take time, and Fin is in a hurry. Fin kneels down anyway. \"Let us lay the stones in order,\" he says, \"and you will find your way home.\"",
+            "At night a hungry rabbit hops over the fence and knocks out the boards. Fin could shout at him. Instead, he gives him a carrot. \"Help me put the boards back,\" he says, \"and you can visit any time.\"",
+            "The hardest bed is left, and Fin is tired. Then he hears steps: Hania, Tim and the rabbit came to help! \"You helped us,\" says Hania. \"Now we help you.\" Together they start the last bed."],
+        w: ["The four seeds wiggle in the soil. Fin smiles. But the watering can is almost empty...", "Hania's beds are green again. She waves at Fin over the fence. Then Fin hears someone crying nearby...", "Tim reaches home and gives Fin a shiny shell. \"For luck,\" he says. That night, something rustles by the fence...", "The fence stands strong, and the rabbit is a new friend. Only one bed is left, the hardest one.", "The whole garden blooms. In the middle, a tiny sprout glows with a star light. The dream has started!"],
+        fin: "In the middle of the garden a tiny sprout glows with star light. Fin did not grow it alone. Hania gave water, Tim gave luck and the rabbit fixed the fence. Fin writes their names in his Book of Friends. The wind whistles: the meadow is waiting." },
+      { n: "Kindness", gift: "Rainbow Wing", icon: "🦋", m: "Be kind to the one who is different. Shy friends are often the bravest ones.", intro: "A sunny meadow full of flowers, butterflies and secrets.",
+        s: ["The wind carried seeds to the meadow. The daisies giggle: \"Count us well, or we will hide the seeds!\" A small voice from the grass says: \"They hide them from me every day.\" Who was that?",
+            "Mila the butterfly cannot fly. The rain mixed up the spots on her wings. The other butterflies laugh at her. Fin does not. \"Every colour has its own place,\" he says. \"Let us find them.\"",
+            "The voice from the grass belongs to Krecik the mole. He cannot see well, and the others call him clumsy. \"Somebody dropped seeds into my tunnels,\" he says shyly. Fin sits next to him. \"Show me. Together we will map them.\"",
+            "On the windy hill the kites spin wildly. Mila flies again, and she brings news: \"The wind blows seeds in a pattern!\" Krecik feels the ground. \"And I can feel where they landed.\" Fin grins. \"Let us read the pattern.\"",
+            "Everyone comes to the big picnic, but nobody wants to sit next to Krecik. Fin spreads his own blanket next to the mole. \"Fair places for everyone,\" he says. \"Nobody is left out.\""],
+        w: ["The daisies open their petals and show a seed. And Fin notices a small dark nose in the grass...", "Mila flies again! She circles over Fin's head and promises to help him.", "Krecik finds every seed, because he feels the ground better than anyone can see it. The other animals are amazed.", "The pattern leads to the last seeds of the meadow. Mila invites everyone to a big picnic.", "Everyone sits together, and Krecik laughs for the first time. Mila gives Fin a rainbow wing to remember the day."],
+        fin: "At the end of the picnic Krecik tells everyone a story, and they listen with open mouths. The shy mole was the bravest of them all. Mila gives Fin a rainbow wing. \"For the one who saw what others missed.\" The sprout in Fin's pouch grows a second leaf." },
+      { n: "Honesty", gift: "Acorn of Truth", icon: "🌰", m: "Be honest even when nobody is watching. That is when it matters most.", intro: "An autumn forest where seeds hide among the leaves.",
+        s: ["In the autumn forest leaves fall like rain. Under a big pile Fin finds seeds and a shiny golden nut. Nobody saw him. The owl hoots from above: \"Sift carefully, one leaf at a time.\"",
+            "Rusty the squirrel runs in circles. \"Someone took my golden nut! It was a gift from my grandpa!\" Fin feels the nut in his pocket. He could keep it. Nobody would know. He takes a deep breath.",
+            "Fin gives the golden nut back, and Rusty hugs him. \"I will help you find every seed,\" she says. In the mushroom glade the toadstools stand in circles. \"We guard one seed in every ring,\" they mumble.",
+            "The owl lets Fin into her hollow. \"I heard about the golden nut,\" she says. \"Many would keep it. Before I show you the way, show me that your mind is as honest as your heart.\"",
+            "The old oak creaks: \"For three hundred years I have watched who does good when nobody is looking. Very few do.\" Its leaves rustle. \"Solve my last riddle, little honest fox.\""],
+        w: ["The seeds are safe in Fin's pouch. But the golden nut is in his pocket, and it feels heavy...", "Fin returns the nut. Rusty cries with joy, and Fin feels lighter than a leaf.", "Rusty and Fin collect the seeds from all the rings. The owl watches them from a branch.", "The owl nods. \"Honest and clever. A rare pair.\" She points to the old oak.", "The oak drops an acorn into Fin's paw. It is warm, like a little heart."],
+        fin: "The old oak gives Fin the Acorn of Truth. \"Keep it,\" it says. \"It will remind you that the best choices are often the ones nobody sees.\" Rusty and the owl walk Fin to the edge of the forest. In the distance, chimneys smoke: a town." },
+      { n: "Good manners", gift: "Thank-You Bell", icon: "🔔", m: "Please, thank you and sorry are small words that open big doors.", intro: "A busy town where people found Fin's seeds and gave them away.",
+        s: ["The townspeople found Fin's seeds and gave them away. Fin is upset, but he does not shout. At the bakery he says: \"Good morning. Could you please help me?\" The baker smiles. \"Such a polite fox! Arrange my buns, and the seed is yours.\"",
+            "The town clock stopped, and the clockmaker is grumpy. \"Everyone only complains,\" he grumbles. Fin says: \"Thank you for keeping the town on time all these years.\" The old man blinks. \"Nobody ever said that.\" He shows Fin the dials.",
+            "At the market two traders argue over a seed. Fin steps in by mistake and knocks over apples. \"I am sorry,\" he says and picks them up. The traders stop arguing. \"Well... maybe we can share,\" one says.",
+            "In the library everyone whispers. A girl is crying: she lost her favourite book. Fin whispers: \"Can I help you look?\" A seed was used as a bookmark in that book. Put the books in order, and you will find both.",
+            "The mayor heard about the polite fox. \"Fin, you did not shout at anyone. You asked, thanked and apologised.\" She smiles. \"The whole town wants to say thank you. One last task first.\""],
+        w: ["The baker gives Fin the seed and a warm bun. \"Come back any time!\"", "The clock ticks again, and the clockmaker smiles for the first time in years.", "The traders share the seed with Fin, and they become friends again.", "The girl finds her book, and Fin finds the seed inside. She gives him a drawing of a fox.", "The town bells ring for Fin. Everyone comes out to wave."],
+        fin: "The mayor gives Fin a small silver bell. \"Ring it to remember: please, thank you and sorry.\" The whole town waves goodbye, and the baker packs buns for the road. On the horizon the mountains wait, high and white." },
+      { n: "Helping others", gift: "Pebble of Courage", icon: "🪨", m: "A dream needs many small steps. Sometimes one of them is helping someone else climb.", intro: "High mountains with steep trails and a roaring waterfall.",
+        s: ["The mountain trail splits in every direction. Fin wants to run to the top, but the old guide stops him. \"Mark the trail well, so nobody gets lost after you.\" Up here letters join the numbers.",
+            "Hela the chamois laughs on a rock. \"I jump only on well-placed stones!\" Behind her, her little cousin Bodzio is crying. He hurt his leg. Hela is in a hurry. Fin is too. But Fin stops.",
+            "Fin carries Bodzio to the mountain hut on his back. It is heavy, and the top looks further and further away. In the hut every hiker wants the best bunk. \"One bunk for each,\" sighs the keeper.",
+            "Rested, Fin and Hela reach the waterfall. Behind it, the seeds sparkle in the water pools. Hela looks at Fin. \"I ran ahead. You stopped for Bodzio. Next time I will stop too.\"",
+            "The pass is steep, and Fin slips on a loose stone. He steps back and breathes. Bodzio, now healed, shouts from below: \"You can do it, Fin! You helped me, now I cheer for you!\""],
+        w: ["The trail is clear, and other hikers follow Fin's marks. Then he hears crying from the rocks...", "Fin stops for Bodzio. The top can wait. A friend in need cannot.", "Bodzio sleeps in the best bunk, and the hikers share their soup with Fin.", "The water carries the seeds to Fin's paws. Hela hugs him.", "Fin reaches the pass, and everyone cheers. Bodzio gives him a smooth white pebble."],
+        fin: "On the pass Bodzio gives Fin a smooth white pebble. \"For the fox who stopped for me.\" Fin looks down: the trail he marked is full of hikers who will not get lost. Above, the snowy summit glows. The Snow Owl lives there." },
+      { n: "Believing in your dream", gift: "Snow Owl Feather", icon: "🪶", m: "Nobody can dream your dream for you. But many can help you reach it.", intro: "An icy summit above the clouds, home of the Snow Owl.",
+        s: ["The ice stairs to the summit sparkle. A penguin blocks the way. \"A fox wants to reach the stars? Silly!\" Fin feels small for a moment. Then he remembers the sprout in his pouch. \"It is my dream,\" he says. \"I will try.\"",
+            "A storm is coming, and a little seal is building an igloo alone. Fin is cold too, but he helps. \"Stack the blocks without repeats,\" says the seal, \"and we will both fit inside.\"",
+            "At night the aurora dances across the sky. The penguin sits next to Fin. \"I said your dream was silly,\" he mumbles. \"I am sorry. I never had a dream myself.\" Fin smiles. \"Then let us find one for you too.\"",
+            "The Snow Owl opens one golden eye. \"I know the way to the stars. But I will not lead you. I will ask you a riddle. If you solve it alone, you will know that you do not need a guide.\"",
+            "At the very top a torn flag flutters in the wind. All of Fin's friends from the journey are in his heart now. \"Plant the flag,\" whispers the owl, \"and the sky will open.\""],
+        w: ["Fin climbs the stairs. The penguin watches him and scratches his head.", "Fin and the seal sit warm in the igloo while the storm howls outside.", "The penguin decides he wants to learn to fly a kite. Fin promises to teach him.", "Fin solves the riddle alone. The owl bows her head. \"You were always ready.\"", "The flag flies, and the clouds part. A rocket waits on the summit."],
+        fin: "The Snow Owl gives Fin her feather. \"Dreams are like this feather,\" she says. \"Light, but they carry you far, if you believe in them.\" The penguin waves goodbye with a kite in his flipper. A rocket waits on the summit, pointing at the stars." },
+      { n: "Giving your dream to others", gift: "Star Fruit", icon: "⭐", m: "The biggest things grow from small beginnings. Do not forget them, and share what grows.", intro: "Space, where the last seeds shine among the stars.",
+        s: ["The rocket hums. The robot pilot beeps: \"Count down with no mistakes, or we stay on the ground!\" Fin holds the glowing sprout. All his friends are watching from below.",
+            "Seeds spin in the rings of a big blue planet. The planet is lonely. \"Nobody visits me,\" it booms. Fin waves. \"I will tell all my friends about you.\" The planet smiles and shows him its rings.",
+            "The stars blink as if they want to tell a story. Fin connects them into a new constellation: a fox, a hedgehog, a snail, a butterfly, a mole, a squirrel, a chamois and an owl. All his friends.",
+            "In the moon garden the flowers glow. The gardener is old and tired. \"I cannot plant the last ones,\" she sighs. Fin rolls up his sleeves. \"Then I will plant them with you.\"",
+            "The last seed shines like a tiny sun. Fin plants it next to his sprout. If it grows, the star tree will reach all the way back to his garden. Every friend is watching."],
+        w: ["The rocket lifts off! Fin's friends cheer from the summit far below.", "The planet lets the seeds go, and promises to shine brighter for Fin's friends.", "A new constellation appears. Every child on Earth can see it tonight.", "The moon garden glows brighter than ever. The gardener hugs Fin.", "The star tree grows and grows, all the way down to Fin's garden."],
+        fin: "The star tree grows from the last seed, and its first fruit shines like a small sun. Fin breaks it into pieces and gives one to every friend. Now the whole sky glows. A dream you share does not get smaller. It gets bigger." }
+    ]
+  },
+  pl: {
+    title: "Fin i Gwiezdne Nasiono",
+    intro: "Lisek Fin ma jedno wielkie marzenie: wyhodować gwiezdne drzewo tak wysokie, że jego czubek dotknie nieba. Babcia Lisica dała mu woreczek magicznych nasion-cyferek i jedną radę: \"Te nasiona rosną tylko dla tego, kto się dzieli\". Pewnej nocy wiatr rozsypał nasiona po całej krainie. Fin rusza, żeby je odnaleźć i żeby zrozumieć, co babcia miała na myśli.",
+    end: "Z ostatniego nasiona wyrasta gwiezdne drzewo, a jego pierwszy owoc świeci jak małe słońce. Fin go nie zatrzymuje. Dzieli go na kawałki i daje każdemu przyjacielowi, którego spotkał w drodze. Teraz świeci całe niebo. Fin wreszcie rozumie babcię: marzenie, którym się dzielisz, nie robi się mniejsze. Robi się większe. Jesteś Mistrzem Podróży!",
+    again: ["Fin wraca do zadania „{q}”. Na jego uchu siada biedronka i szepcze: \"Jeszcze raz? Dobrze. Każda próba robi twoje łapki mądrzejszymi\".", "W drodze do zadania „{q}” Fin spotyka małego jeżyka, który zgubił rękawiczkę. Daje mu swoją. \"A teraz posadźmy więcej nasion\", uśmiecha się.", "Fin nuci piosenkę przy zadaniu „{q}”. Kwiaty kołyszą się w rytm muzyki. \"Jeszcze jedna grządka\", mówi, \"i marzenie będzie trochę bliżej\".", "Ptaszek pyta Fina, dlaczego znów rozwiązuje tę samą zagadkę. \"Bo tak małe liski stają się duże\", odpowiada Fin.", "Przy zadaniu „{q}” Fin znajduje w woreczku liścik od babci: \"Jestem z ciebie dumna. Idź dalej, powoli i życzliwie\".", "Przy zadaniu „{q}” Fin dzieli się jabłkiem ze zmęczoną mrówką. Mrówka macha nóżką i niesie okruszek dla całej rodziny.", "\"Trudno ci?\", pyta żabka przy zadaniu „{q}”. \"Trochę\", mówi Fin. \"Ale trudne rzeczy dają mi najwięcej radości\".", "Przy zadaniu „{q}” znów wieje wiatr. Tym razem Fin się nie boi. \"Niech wieje\", śmieje się. \"Już umiem sadzić\"."],
+    praise: ["Ojej! Ukończone plansze: {n}. Fin robi dla ciebie radosnego fikołka!", "Myślisz jak prawdziwy ogrodnik. Babcia Lisica byłaby z ciebie bardzo dumna!", "Plansze: {n}! Twoja cierpliwość rośnie szybciej niż jakiekolwiek nasiono.", "Każda ukończona plansza to małe nasiono w twoim własnym ogrodzie. Robi się pięknie!", "Nie poddałeś się, nawet gdy było trudno. To prawdziwa supermoc!", "Fin rysuje w pamiętniku małą gwiazdkę. Pod nią pisze: mój przyjaciel znowu dał radę!"],
+    lands: [
+      { n: "Dzielenie się", gift: "Świecący Kiełek", icon: "🌱", m: "Kiedy dzielisz się tym, co masz, nie masz mniej. Masz więcej przyjaciół.", intro: "Ogródek Fina, w którym zaczyna się marzenie.",
+        s: ["Fin budzi się w pustym ogródku. W trawie zostały tylko cztery nasiona. Patrzy w niebo. \"Kiedyś moje gwiezdne drzewo tam sięgnie\", szepcze. \"Ale najpierw cztery nasiona, każde na swoim miejscu\".",
+            "Stara konewka jest prawie pusta. Obok grządki Jeżyny Hani są suche i smutne. Fin patrzy na swoją wodę, potem na jej grządki. Wylewa dla niej połowę. \"A teraz posadźmy moje starannie, żeby żadna kropla się nie zmarnowała\".",
+            "Ślimak Tymek płacze na liściu kapusty. Zgubił się. Pomoc zajmie czas, a Fin się spieszy. Mimo to klęka obok. \"Ułóżmy kamyki po kolei\", mówi, \"a znajdziesz drogę do domu\".",
+            "W nocy głodny królik przeskakuje przez płot i wybija deski. Fin mógłby na niego nakrzyczeć. Zamiast tego daje mu marchewkę. \"Pomóż mi wstawić deski\", mówi, \"a będziesz mógł mnie odwiedzać, kiedy chcesz\".",
+            "Została najtrudniejsza grządka, a Fin jest zmęczony. Wtedy słyszy kroki: Hania, Tymek i królik przyszli pomóc! \"Pomogłeś nam\", mówi Hania. \"Teraz my pomożemy tobie\". Razem zaczynają ostatnią grządkę."],
+        w: ["Cztery nasiona wiercą się w ziemi. Fin się uśmiecha. Ale konewka jest prawie pusta...", "Grządki Hani znów są zielone. Macha do Fina zza płotu. Wtedy Fin słyszy, że ktoś niedaleko płacze...", "Tymek dociera do domu i daje Finowi błyszczącą muszelkę. \"Na szczęście\", mówi. Tej nocy coś szeleści przy płocie...", "Płot stoi mocno, a królik jest nowym przyjacielem. Została tylko jedna grządka, najtrudniejsza.", "Cały ogródek kwitnie. Na środku świeci maleńki kiełek gwiezdnym światłem. Marzenie się zaczęło!"],
+        fin: "Na środku ogródka świeci maleńki kiełek. Fin nie wyhodował go sam. Hania dała wodę, Tymek dał szczęście, a królik naprawił płot. Fin wpisuje ich imiona do Księgi Przyjaciół. Wiatr gwiżdże: łąka czeka." },
+      { n: "Życzliwość", gift: "Tęczowe Skrzydełko", icon: "🦋", m: "Bądź życzliwy dla kogoś, kto jest inny. Nieśmiali przyjaciele często są najodważniejsi.", intro: "Słoneczna łąka pełna kwiatów, motyli i sekretów.",
+        s: ["Wiatr zaniósł nasiona na łąkę. Stokrotki chichoczą: \"Policz nas dobrze, bo schowamy nasiona!\" Z trawy odzywa się cichy głos: \"Przede mną chowają je codziennie\". Kto to był?",
+            "Motylek Mila nie może latać. Deszcz pomieszał kropki na jej skrzydłach. Inne motyle się z niej śmieją. Fin się nie śmieje. \"Każdy kolor ma swoje miejsce\", mówi. \"Znajdźmy je\".",
+            "Głos z trawy należy do Krecika. Krecik słabo widzi, a inni nazywają go niezdarą. \"Ktoś wrzucił nasiona do moich korytarzy\", mówi nieśmiało. Fin siada obok. \"Pokaż mi. Razem narysujemy ich mapę\".",
+            "Na wietrznym wzgórzu latawce kręcą się jak szalone. Mila znowu lata i przynosi wieści: \"Wiatr rozwiewa nasiona według wzoru!\" Krecik dotyka ziemi. \"A ja czuję, gdzie spadły\". Fin się uśmiecha. \"Odczytajmy wzór\".",
+            "Na wielki piknik przychodzą wszyscy, ale nikt nie chce siedzieć obok Krecika. Fin rozkłada swój kocyk tuż przy nim. \"Uczciwe miejsca dla wszystkich\", mówi. \"Nikt nie zostaje sam\"."],
+        w: ["Stokrotki otwierają płatki i pokazują nasiono. A Fin zauważa w trawie mały ciemny nosek...", "Mila znowu lata! Krąży nad głową Fina i obiecuje mu pomóc.", "Krecik znajduje wszystkie nasiona, bo czuje ziemię lepiej, niż ktokolwiek ją widzi. Zwierzęta są zdumione.", "Wzór prowadzi do ostatnich nasion łąki. Mila zaprasza wszystkich na wielki piknik.", "Wszyscy siedzą razem, a Krecik śmieje się pierwszy raz. Mila daje Finowi tęczowe skrzydełko na pamiątkę."],
+        fin: "Pod koniec pikniku Krecik opowiada wszystkim historię, a oni słuchają z otwartymi buziami. Nieśmiały kret okazał się najodważniejszy. Mila daje Finowi tęczowe skrzydełko. \"Dla tego, kto zobaczył to, czego inni nie widzieli\". Kiełek w woreczku Fina wypuszcza drugi listek." },
+      { n: "Uczciwość", gift: "Żołądź Prawdy", icon: "🌰", m: "Bądź uczciwy także wtedy, gdy nikt nie patrzy. Wtedy liczy się to najbardziej.", intro: "Jesienny las, w którym nasiona chowają się w liściach.",
+        s: ["W jesiennym lesie liście spadają jak deszcz. Pod wielką kupką Fin znajduje nasiona i błyszczący złoty orzech. Nikt tego nie widział. Sowa huka z góry: \"Przesiewaj ostrożnie, liść po liściu\".",
+            "Wiewiórka Ruda biega w kółko. \"Ktoś zabrał mój złoty orzech! To prezent od dziadka!\" Fin czuje orzech w kieszeni. Mógłby go zatrzymać. Nikt by się nie dowiedział. Bierze głęboki oddech.",
+            "Fin oddaje złoty orzech, a Ruda go przytula. \"Pomogę ci znaleźć wszystkie nasiona\", mówi. Na grzybowej polanie muchomory stoją w kręgach. \"W każdym kręgu pilnujemy jednego nasiona\", mruczą.",
+            "Sowa wpuszcza Fina do dziupli. \"Słyszałam o złotym orzechu\", mówi. \"Wielu by go zatrzymało. Zanim pokażę ci drogę, pokaż mi, że twój umysł jest tak uczciwy jak twoje serce\".",
+            "Stary dąb skrzypi: \"Od trzystu lat patrzę, kto robi dobro, gdy nikt nie widzi. Robi to niewielu\". Jego liście szeleszczą. \"Rozwiąż moją ostatnią zagadkę, mały uczciwy lisku\"."],
+        w: ["Nasiona są bezpieczne w woreczku. Ale złoty orzech leży w kieszeni i dziwnie ciąży...", "Fin oddaje orzech. Ruda płacze ze szczęścia, a Fin czuje się lżejszy niż liść.", "Ruda i Fin zbierają nasiona ze wszystkich kręgów. Sowa patrzy na nich z gałęzi.", "Sowa kiwa głową. \"Uczciwy i mądry. Rzadka para\". Wskazuje stary dąb.", "Dąb upuszcza żołądź na łapkę Fina. Żołądź jest ciepły jak małe serce."],
+        fin: "Stary dąb daje Finowi Żołądź Prawdy. \"Zachowaj go\", mówi. \"Przypomni ci, że najlepsze wybory to często te, których nikt nie widzi\". Ruda i sowa odprowadzają Fina na skraj lasu. W oddali dymią kominy: miasteczko." },
+      { n: "Dobre maniery", gift: "Dzwoneczek Wdzięczności", icon: "🔔", m: "Proszę, dziękuję i przepraszam to małe słowa, które otwierają wielkie drzwi.", intro: "Gwarne miasteczko, w którym ludzie znaleźli nasiona Fina i je rozdali.",
+        s: ["Mieszkańcy znaleźli nasiona Fina i je rozdali. Fin jest smutny, ale nie krzyczy. W piekarni mówi: \"Dzień dobry. Czy mógłby mi pan pomóc?\" Piekarz się uśmiecha. \"Jaki grzeczny lisek! Ułóż moje bułeczki, a nasiono będzie twoje\".",
+            "Zegar na wieży stanął, a zegarmistrz jest zrzędliwy. \"Wszyscy tylko narzekają\", burczy. Fin mówi: \"Dziękuję, że przez tyle lat pilnował pan czasu w miasteczku\". Staruszek mruga. \"Nikt mi tego nigdy nie powiedział\". Pokazuje Finowi tarcze.",
+            "Na rynku dwaj kupcy kłócą się o nasiono. Fin przez przypadek przewraca skrzynkę jabłek. \"Przepraszam\", mówi i je zbiera. Kupcy przestają się kłócić. \"No... może się podzielimy\", mówi jeden z nich.",
+            "W bibliotece wszyscy szepczą. Dziewczynka płacze, bo zgubiła ulubioną książkę. Fin szepcze: \"Czy mogę pomóc szukać?\" W tej książce ktoś zostawił nasiono jako zakładkę. Ułóż książki, a znajdziesz oboje.",
+            "Burmistrzyni słyszała o grzecznym lisku. \"Fin, na nikogo nie krzyczałeś. Prosiłeś, dziękowałeś i przepraszałeś\". Uśmiecha się. \"Całe miasteczko chce ci podziękować. Najpierw ostatnie zadanie\"."],
+        w: ["Piekarz oddaje nasiono i ciepłą bułeczkę. \"Wpadaj, kiedy chcesz!\"", "Zegar znów tyka, a zegarmistrz uśmiecha się pierwszy raz od lat.", "Kupcy dzielą się nasionem z Finem i znów są przyjaciółmi.", "Dziewczynka znajduje książkę, a Fin nasiono w środku. Dostaje od niej rysunek liska.", "Dzwony miasteczka biją dla Fina. Wszyscy wychodzą mu pomachać."],
+        fin: "Burmistrzyni daje Finowi mały srebrny dzwoneczek. \"Zadzwoń nim, gdy zechcesz pamiętać: proszę, dziękuję, przepraszam\". Całe miasteczko macha na pożegnanie, a piekarz pakuje bułki na drogę. Na horyzoncie czekają góry, wysokie i białe." },
+      { n: "Pomaganie innym", gift: "Kamyk Odwagi", icon: "🪨", m: "Marzenie wymaga wielu małych kroków. Czasem jednym z nich jest pomoc komuś w wspinaczce.", intro: "Wysokie góry ze stromymi szlakami i huczącym wodospadem.",
+        s: ["Górski szlak rozchodzi się na wszystkie strony. Fin chce biec na szczyt, ale stary przewodnik go zatrzymuje. \"Oznacz szlak dobrze, żeby nikt po tobie się nie zgubił\". Tu, wysoko, do cyfr dołączają litery.",
+            "Kozica Hela śmieje się na skale. \"Skaczę tylko po dobrze ułożonych kamieniach!\" Za nią płacze jej mały kuzyn Bodzio. Skaleczył nogę. Hela się spieszy. Fin też. Ale Fin się zatrzymuje.",
+            "Fin niesie Bodzia na plecach do schroniska. Jest ciężko, a szczyt wydaje się coraz dalej. W schronisku każdy turysta chce najlepszą pryczę. \"Po jednej dla każdego\", wzdycha gospodarz.",
+            "Wypoczęci Fin i Hela docierają do wodospadu. Za nim w oczkach wodnych błyszczą nasiona. Hela patrzy na Fina. \"Ja pobiegłam przodem. Ty zatrzymałeś się dla Bodzia. Następnym razem ja też się zatrzymam\".",
+            "Przełęcz jest stroma i Fin pośliznął się na luźnym kamieniu. Cofa się i oddycha. Bodzio, już zdrowy, woła z dołu: \"Dasz radę, Fin! Pomogłeś mi, teraz ja ci kibicuję!\""],
+        w: ["Szlak jest oznaczony, a inni turyści idą za znakami Fina. Wtedy z kamieni dobiega płacz...", "Fin zatrzymuje się dla Bodzia. Szczyt może poczekać. Przyjaciel w potrzebie nie.", "Bodzio śpi na najlepszej pryczy, a turyści dzielą się z Finem zupą.", "Woda przynosi nasiona prosto do łapek Fina. Hela go przytula.", "Fin staje na przełęczy, a wszyscy wiwatują. Bodzio daje mu gładki biały kamyk."],
+        fin: "Na przełęczy Bodzio daje Finowi gładki biały kamyk. \"Dla liska, który się dla mnie zatrzymał\". Fin patrzy w dół: szlak, który oznaczył, jest pełen turystów, którzy już się nie zgubią. W górze świeci ośnieżony szczyt. Tam mieszka Śnieżna Sowa." },
+      { n: "Wiara w marzenie", gift: "Pióro Śnieżnej Sowy", icon: "🪶", m: "Nikt nie wymarzy twojego marzenia za ciebie. Ale wielu może pomóc ci je spełnić.", intro: "Lodowy szczyt nad chmurami, dom Śnieżnej Sowy.",
+        s: ["Lodowe schody na szczyt błyszczą. Pingwin zagradza drogę. \"Lis chce dotrzeć do gwiazd? Śmieszne!\" Przez chwilę Fin czuje się mały. Potem przypomina sobie kiełek w woreczku. \"To moje marzenie\", mówi. \"Spróbuję\".",
+            "Nadciąga burza, a mała foka sama buduje igloo. Finowi też jest zimno, ale pomaga. \"Ułóż bloki bez powtórzeń\", mówi foka, \"a zmieścimy się oboje\".",
+            "W nocy po niebie tańczy zorza. Pingwin siada obok Fina. \"Powiedziałem, że twoje marzenie jest śmieszne\", mruczy. \"Przepraszam. Ja nigdy nie miałem marzenia\". Fin się uśmiecha. \"To poszukajmy jakiegoś dla ciebie\".",
+            "Śnieżna Sowa otwiera jedno złote oko. \"Znam drogę do gwiazd. Ale cię nie poprowadzę. Zadam ci zagadkę. Jeśli rozwiążesz ją sam, będziesz wiedział, że nie potrzebujesz przewodnika\".",
+            "Na samym szczycie łopocze podarta flaga. Wszyscy przyjaciele z podróży są teraz w sercu Fina. \"Postaw flagę\", szepcze sowa, \"a niebo się otworzy\"."],
+        w: ["Fin wchodzi po schodach. Pingwin patrzy za nim i drapie się po głowie.", "Fin i foka siedzą w ciepłym igloo, a na zewnątrz wyje burza.", "Pingwin postanawia nauczyć się puszczać latawce. Fin obiecuje, że go nauczy.", "Fin rozwiązuje zagadkę sam. Sowa pochyla głowę. \"Zawsze byłeś gotowy\".", "Flaga łopocze, a chmury się rozstępują. Na szczycie czeka rakieta."],
+        fin: "Śnieżna Sowa daje Finowi swoje pióro. \"Marzenia są jak to pióro\", mówi. \"Lekkie, ale niosą daleko, jeśli w nie wierzysz\". Pingwin macha na pożegnanie latawcem w płetwie. Na szczycie czeka rakieta skierowana w gwiazdy." },
+      { n: "Dawanie marzenia innym", gift: "Gwiezdny Owoc", icon: "⭐", m: "Największe rzeczy rosną z małych początków. Nie zapominaj o nich i dziel się tym, co wyrośnie.", intro: "Kosmos, gdzie ostatnie nasiona świecą wśród gwiazd.",
+        s: ["Rakieta buczy. Robot pilot piszczy: \"Odliczaj bez pomyłki, bo zostaniemy na ziemi!\" Fin trzyma świecący kiełek. Wszyscy przyjaciele patrzą z dołu.",
+            "W pierścieniach wielkiej niebieskiej planety wirują nasiona. Planeta jest samotna. \"Nikt mnie nie odwiedza\", dudni. Fin macha. \"Opowiem o tobie wszystkim przyjaciołom\". Planeta się uśmiecha i pokazuje mu pierścienie.",
+            "Gwiazdy mrugają, jakby chciały coś opowiedzieć. Fin łączy je w nowy gwiazdozbiór: lisek, jeżyna, ślimak, motylek, kret, wiewiórka, kozica i sowa. Wszyscy jego przyjaciele.",
+            "W księżycowym ogrodzie świecą kwiaty. Ogrodniczka jest stara i zmęczona. \"Nie dam rady posadzić ostatnich\", wzdycha. Fin podwija rękawy. \"To posadzę je z panią\".",
+            "Ostatnie nasiono świeci jak małe słońce. Fin sadzi je obok swojego kiełka. Jeśli wyrośnie, gwiezdne drzewo sięgnie aż do jego ogródka. Patrzą wszyscy przyjaciele."],
+        w: ["Rakieta startuje! Przyjaciele Fina wiwatują daleko w dole.", "Planeta wypuszcza nasiona i obiecuje świecić jaśniej dla przyjaciół Fina.", "Na niebie pojawia się nowy gwiazdozbiór. Dziś zobaczy go każde dziecko na Ziemi.", "Księżycowy ogród świeci jaśniej niż kiedykolwiek. Ogrodniczka przytula Fina.", "Gwiezdne drzewo rośnie i rośnie, aż do ogródka Fina."],
+        fin: "Z ostatniego nasiona wyrasta gwiezdne drzewo, a jego pierwszy owoc świeci jak małe słońce. Fin dzieli go na kawałki i daje każdemu przyjacielowi. Teraz świeci całe niebo. Marzenie, którym się dzielisz, nie robi się mniejsze. Robi się większe." }
+    ]
+  }
 },
 fantasy: {
-  en: [
-    ["Lira stops at the wishing well at dawn. The runes on its stones are scrambled, and the water is silent. \"The well answered every traveller once,\" says an old woman. \"Put the runes right, and it may answer you.\"",
-     "The miller wipes flour from his hands. \"My rune wheel is broken. The mill stands still, and the village has no bread.\" He taps a rolled map. \"Fix the wheel, and this is yours.\"",
-     "The keeper of the stone bridge blocks the way with his staff. \"Strength has never crossed this bridge,\" he says. \"Only a clear mind. Show me yours.\"",
-     "In the wayside shrine four candles stand unlit. The prayer book says: light them in the true order, or the shrine stays dark. Lira strikes a match and hesitates.",
-     "The village gate bears the first seal of the Great Map. Beyond it the mist is waiting. \"If you break the seal,\" the guard warns, \"there is no road back to an ordinary life.\""],
-    ["A scarecrow turns its sack head towards Lira. \"Answer my riddle, cartographer. I have watched these roads for forty years and never walked one.\"",
-     "At night someone trod runes into the wheat. The farmers are afraid. Lira walks between the stalks and sees that the pattern is unfinished.",
-     "The Golden Sheaf Inn is warm and loud. The innkeeper leans over the counter. \"I know a shortcut to the forest. But a shortcut has a price. Solve my puzzle.\"",
-     "Six standing stones lean in the grass, and the moss on them hides old signs. \"Put the stones right,\" says a shepherd, \"and they will show you which way is north.\"",
-     "The beacon tower is cold. If its fire burns, the whole valley will see that the way to the forest is open. Lira climbs the stairs with a torch and a puzzle."],
-    ["In Elderwood the fireflies light only the safe squares of the path. One wrong step, and the path turns away from you. Lira watches the lights and counts.",
-     "The herbalist stirs a pot that smells of rain. \"Eight herbs, and none may repeat,\" she mutters. \"Too much of one, and the potion poisons the drinker.\"",
-     "An elven warden steps out of a tree. \"Humans come here to cut, not to look,\" he says coldly. \"Break my seal without breaking a branch, and you may pass.\"",
-     "The spider grotto smells of damp stone. Silver threads cross in the dark. Lira knows she may step only on threads that never cross.",
-     "At the heart of the wood stands the oldest tree. Its bark is covered with runes older than the kingdom. \"I will give you the key to the Citadel,\" it creaks, \"if you can read what does not change.\""],
-    ["At the market gate the toll keeper checks every cart by its runes. \"No mark, no entry,\" he says. Lira looks at the queue behind her and opens her notebook.",
-     "The masters of the cartographers' guild look at Lira's map with doubt. \"Pretty,\" says the eldest. \"But true ink must be earned. Show us your method.\"",
-     "In the royal library the scrolls stand in the wrong order, and nobody can find the history of the seals. The old librarian whispers: \"Order first. Truth comes after.\"",
-     "The queen does not look up from her map. \"I could send an army to the Grey Tower,\" she says. \"Instead I am sending you. Prove I am right.\"",
-     "The ninth tower stands above the city. From its top you can see the mountains. The last seal of the Citadel opens the mountain pass, if Lira opens it first."],
-    ["The dwarven mine echoes with hammers. The carts run only on well-laid rails, and the rails are a mess. \"Lay them right,\" grunts a dwarf, \"or we dig by hand till spring.\"",
-     "The dragon sleeps on a hill of gold. Every coin that falls may wake it. Lira must stack the gold in silence, with no mistake.",
-     "In the rune forge the fire roars. \"A seal of twelve signs,\" says the smith. \"Forge it wrong once, and the metal cracks forever.\"",
-     "The rope bridge sways over the abyss. Every plank is different, and the wind whistles through the gaps. Lira grips the rope and studies the planks.",
-     "The dwarf gate is carved into the mountain. Its stone doors have not opened for a hundred years. \"Only a master may pass,\" reads the inscription."],
-    ["The ice ridge is narrow and shining. One false step, and the ice cracks. Lira tests each step in her mind before she takes it.",
-     "In the pilgrims' camp the supplies are running out. \"We share by the runes,\" says the old pilgrim, \"so that no one takes twice.\" The pilgrims look at Lira with hope.",
-     "Sixteen signs glow under the frozen lake. They are the mage's old notes. Lira lies on the ice and copies them, one by one.",
-     "The spirit of the blizzard rises from the snow. \"Why do you climb, little cartographer?\" it howls. \"Answer my last riddle, or the storm answers for you.\"",
-     "The Grey Tower stands in silence. The mage waits at the top, calm and tired. \"Your logic against my seal,\" he says. \"Let us see if anyone can still read.\""],
-    ["The sky ship rocks at its mooring. Its sails must be set by the stars, and the stars move. \"Get it wrong,\" says the captain, \"and we sail into the void.\"",
-     "In the star observatory the brass instruments turn on their own. Lira must link the constellations without repeats, or the sky map stays blank.",
-     "The cloud gardens float in silence. Cloud flowers bloom only in the right circles. The gardener, an old woman with white hair, hands Lira a seed.",
-     "The sky library has no walls. Its last scrolls are written in light and fade at sunset. Lira has until dusk.",
-     "The Great Map lies open on a stone table, almost whole. One piece is missing. Lira takes a deep breath. This is the last seal."]
-  ],
-  pl: [
-    ["O świcie Lira zatrzymuje się przy studni życzeń. Runy na kamieniach są pomieszane, a woda milczy. \"Kiedyś studnia odpowiadała każdemu wędrowcowi\", mówi stara kobieta. \"Ułóż runy, a może odpowie i tobie\".",
-     "Młynarz otrzepuje ręce z mąki. \"Moje koło runiczne pękło. Młyn stoi, a wieś nie ma chleba\". Stuka w zwiniętą mapę. \"Napraw koło, a będzie twoja\".",
-     "Strażnik kamiennego mostu zagradza drogę laską. \"Przez ten most nigdy nie przeszła siła\", mówi. \"Tylko jasny umysł. Pokaż mi swój\".",
-     "W przydrożnej kapliczce stoją cztery zgaszone świece. W modlitewniku napisano: zapal je w prawdziwej kolejności, bo kapliczka zostanie ciemna. Lira zapala zapałkę i się waha.",
-     "Na bramie wioski widnieje pierwsza pieczęć Wielkiej Mapy. Za nią czeka mgła. \"Jeśli złamiesz pieczęć\", ostrzega strażnik, \"nie będzie już powrotu do zwykłego życia\"."],
-    ["Strach na wróble obraca w stronę Liry głowę z worka. \"Odpowiedz na moją zagadkę, kartografko. Od czterdziestu lat pilnuję tych dróg i nie przeszedłem żadnej\".",
-     "W nocy ktoś wydeptał runy w zbożu. Rolnicy się boją. Lira idzie między kłosami i widzi, że wzór nie jest skończony.",
-     "W karczmie Pod Kłosem jest ciepło i głośno. Karczmarz pochyla się nad ladą. \"Znam skrót do lasu. Ale skrót ma swoją cenę. Rozwiąż moją zagadkę\".",
-     "Sześć menhirów pochyla się w trawie, a mech zakrywa dawne znaki. \"Ustaw kamienie dobrze\", mówi pasterz, \"a pokażą ci, gdzie jest północ\".",
-     "Wieża sygnałowa jest zimna. Jeśli zapłonie jej ogień, cała dolina zobaczy, że droga do lasu jest otwarta. Lira wchodzi po schodach z pochodnią i zagadką."],
-    ["W Prastarej Puszczy świetliki oświetlają tylko bezpieczne pola ścieżki. Jeden zły krok i ścieżka odwraca się od ciebie. Lira patrzy na światła i liczy.",
-     "Zielarka miesza w garnku, który pachnie deszczem. \"Osiem ziół i żadne nie może się powtórzyć\", mruczy. \"Za dużo jednego, a wywar otruje tego, kto go wypije\".",
-     "Z drzewa wychodzi elfi strażnik. \"Ludzie przychodzą tu ciąć, a nie patrzeć\", mówi chłodno. \"Złam moją pieczęć, nie łamiąc żadnej gałęzi, a przejdziesz\".",
-     "W pajęczej grocie pachnie wilgotnym kamieniem. W ciemności krzyżują się srebrne nici. Lira wie, że może stąpać tylko po nitkach, które się nie krzyżują.",
-     "W sercu puszczy stoi najstarsze drzewo. Jego kora jest pokryta runami starszymi niż królestwo. \"Dam ci klucz do Cytadeli\", skrzypi, \"jeśli umiesz odczytać to, co się nie zmienia\"."],
-    ["Przy bramie targowej celnik sprawdza runy na każdym wozie. \"Bez znaku nie wjedziesz\", mówi. Lira patrzy na kolejkę za sobą i otwiera notes.",
-     "Mistrzowie gildii kartografów patrzą na mapę Liry z powątpiewaniem. \"Ładna\", mówi najstarszy. \"Ale na prawdziwy atrament trzeba zasłużyć. Pokaż nam swoją metodę\".",
-     "W królewskiej bibliotece zwoje stoją w złym porządku i nikt nie może znaleźć historii pieczęci. Stary bibliotekarz szepcze: \"Najpierw porządek. Prawda przychodzi potem\".",
-     "Królowa nie podnosi wzroku znad mapy. \"Mogłabym wysłać armię do Szarej Wieży\", mówi. \"Zamiast tego wysyłam ciebie. Udowodnij, że mam rację\".",
-     "Dziewiąta wieża góruje nad miastem. Z jej szczytu widać góry. Ostatnia pieczęć Cytadeli otwiera przełęcz, jeśli Lira otworzy ją pierwsza."],
-    ["W krasnoludzkiej kopalni dudnią młoty. Wagoniki jadą tylko po dobrze ułożonych torach, a tory są w nieładzie. \"Ułóż je\", burczy krasnolud, \"albo do wiosny kopiemy rękami\".",
-     "Smok śpi na górze złota. Każda moneta, która spadnie, może go obudzić. Lira musi ułożyć złoto w ciszy, bez jednego błędu.",
-     "W kuźni run huczy ogień. \"Pieczęć z dwunastu znaków\", mówi kowal. \"Wykuj ją źle choć raz, a metal pęknie na zawsze\".",
-     "Wiszący most kołysze się nad przepaścią. Każda deska jest inna, a wiatr gwiżdże w szczelinach. Lira chwyta linę i przygląda się deskom.",
-     "Brama krasnoludów jest wykuta w górze. Jej kamienne wrota nie otworzyły się od stu lat. \"Przejdzie tylko mistrz\", głosi napis."],
-    ["Lodowa grań jest wąska i lśniąca. Jeden fałszywy krok i lód pęka. Lira sprawdza każdy krok w myślach, zanim go zrobi.",
-     "W obozie pielgrzymów kończą się zapasy. \"Dzielimy według run\", mówi stary pielgrzym, \"żeby nikt nie wziął dwa razy\". Pielgrzymi patrzą na Lirę z nadzieją.",
-     "Pod zamarzniętym jeziorem świeci szesnaście znaków. To dawne notatki maga. Lira kładzie się na lodzie i przerysowuje je jeden po drugim.",
-     "Ze śniegu wyłania się duch zamieci. \"Po co się wspinasz, mała kartografko?\", wyje. \"Odpowiedz na moją ostatnią zagadkę, bo odpowie za ciebie burza\".",
-     "Szara Wieża stoi w ciszy. Mag czeka na szczycie, spokojny i zmęczony. \"Twoja logika przeciw mojej pieczęci\", mówi. \"Zobaczmy, czy ktoś jeszcze umie czytać\"."],
-    ["Latający statek kołysze się przy cumie. Żagle trzeba ustawić według gwiazd, a gwiazdy się przesuwają. \"Pomylisz się\", mówi kapitan, \"i wpłyniemy w pustkę\".",
-     "W gwiezdnym obserwatorium mosiężne przyrządy obracają się same. Lira musi połączyć gwiazdozbiory bez powtórzeń, bo mapa nieba zostanie pusta.",
-     "Ogrody chmur unoszą się w ciszy. Chmurne kwiaty kwitną tylko w dobrych kręgach. Ogrodniczka, stara kobieta o białych włosach, podaje Lirze nasiono.",
-     "Biblioteka nieba nie ma ścian. Jej ostatnie zwoje zapisano światłem i blakną o zachodzie słońca. Lira ma czas do zmierzchu.",
-     "Wielka Mapa leży otwarta na kamiennym stole, prawie cała. Brakuje jednego fragmentu. Lira bierze głęboki oddech. To ostatnia pieczęć."]
-  ]
+  en: {
+    title: "The Cartographer's Path",
+    intro: "Lira is a village girl who draws maps in secret. When the mage of the Grey Tower breaks the runic seals and the Kingdom of Aster vanishes into mist, the Guild of Cartographers laughs at her offer to help. \"Too young, too quiet, too ordinary,\" says Master Corvin. Lira sets out anyway, with an empty map and one question: what am I really worth? Every rune seal she breaks (a sudoku) reveals a piece of the world, and a piece of herself.",
+    end: "The Great Map is whole, and in its margin Lira has written seven strengths: attention, patience, courage, voice, perseverance, faith in herself and wholeness. Master Corvin bows to her. \"I was wrong.\" Lira smiles. \"You were not wrong. You just did not look closely.\" The kingdom names her Keeper of Maps. And you, who broke every seal with her, carry the same seven strengths.",
+    again: ["Lira returns to {q}. A wandering bard recognises her and sings two lines about the girl who breaks seals. She blushes, then gets to work.", "At {q} a child asks Lira to teach her to draw maps. \"After this seal,\" Lira promises. \"Watch how I do it.\"", "Rain falls on {q}. Lira's notes get wet, but she remembers every rune. Practice has made her memory strong.", "A raven lands next to Lira at {q}. It carries a note: \"The Guild is watching. Some are starting to believe.\"", "At {q} Lira finds an old map in the grass. Someone drew this place long ago, with a mistake. She fixes it and smiles.", "Lira's hands ache at {q}. She stretches, breathes and starts again. Strength is not never getting tired. It is starting again.", "A merchant at {q} asks why she repeats the same seal. \"Masters are made of repetitions,\" Lira says.", "At {q} Lira hears her old doubt whisper: \"You are only a village girl.\" This time she answers it: \"Yes. And look what a village girl can do.\""],
+    praise: ["{n} seals broken. The kingdom is starting to say your name.", "Your mind is sharp as a cartographer's quill. Remember that when you doubt yourself.", "You do not give up. That is rarer than talent, and it beats talent every time.", "Lira writes in her journal: my companion has a gift. They just keep proving it.", "{n} seals! The Guild of Cartographers sends you a quiet nod of respect.", "Each seal you break is proof. You are more capable than you think."],
+    lands: [
+      { n: "Attention", gift: "Rune of Attention", icon: "👁", m: "Your strengths are often things you think are ordinary. Noticing details is a gift, not a habit.", intro: "Seedvale, Lira's home village, where the journey begins.",
+        s: ["At dawn Lira stops at the wishing well. The runes on its stones are scrambled. Villagers walk past every day and see nothing. Lira sees everything: one rune is upside down. \"Maybe noticing is worth something,\" she thinks.",
+            "The miller's rune wheel is broken, and the village has no bread. The Guild sent an expert last week. He looked for an hour and left. Lira looks for one minute and points: \"There. The fourth spoke.\" The miller stares at her.",
+            "The keeper of the stone bridge blocks the way. \"Strength never crossed this bridge,\" he says. \"Only a clear mind.\" Lira's knees shake. But she noticed the pattern on his staff. It is the answer.",
+            "In the wayside shrine four candles stand unlit. Lira's mother used to say: \"You see too much, it will only bring you trouble.\" Lira lights the first candle. Maybe her mother was wrong.",
+            "The village gate bears the first seal of the Great Map. Behind Lira the whole village is watching, the same people who called her a daydreamer. \"If I break it,\" she thinks, \"there is no road back to being invisible.\""],
+        w: ["The well bubbles with clear water. An old woman whispers: \"You have sharp eyes, child.\"", "The wheel turns and the mill sings. The miller gives Lira his old map. \"The expert missed it. You did not.\"", "The keeper steps aside and bows. Lira walks across the bridge taller than before.", "Four flames burn steady. Lira realises her mother was afraid for her, not of her.", "The seal cracks and the mist retreats east. The village is silent, then it cheers."],
+        fin: "Lira writes her first strength in the margin of the map: Attention. \"What I thought was just a habit is a gift,\" she writes. The miller tells everyone: Seedvale has a cartographer. Beyond the gate, golden fields whisper in the wind." },
+      { n: "Patience", gift: "Rune of Patience", icon: "⏳", m: "Patience is not waiting. It is the strength to keep working when results are slow.", intro: "Whispering Fields, golden wheat, scarecrows and riddles.",
+        s: ["A scarecrow turns its sack head to Lira. \"Answer my riddle. I have asked it to forty travellers. They all gave up after a minute.\" Lira sits down in the grass. She has more than a minute.",
+            "Someone trod runes into the wheat. The farmers want quick answers and argue loudly. Lira walks the field slowly, stalk by stalk. The pattern is unfinished, and only a patient eye can see how it ends.",
+            "At the Golden Sheaf Inn, a young Guild cartographer, Teodor, laughs at Lira. \"Still drawing by hand? I use the fast method.\" The innkeeper's puzzle defeats his fast method. Lira takes her time.",
+            "Six standing stones lean in the grass. Teodor tried to push them in one night and broke his cart. Lira studies the moss, the shadows and the old signs. \"Stones move slowly,\" she says. \"So will I.\"",
+            "The beacon tower is cold. If its fire burns, the valley will know the way to the forest is open. Teodor stands at the bottom. \"Can I watch how you do it?\" he asks quietly."],
+        w: ["The scarecrow laughs with joy. \"Finally! Forty years and someone stayed!\" It points to the wheat.", "The farmers stop arguing. Lira's slow walk finished the pattern their shouting never could.", "Teodor's face goes red. The innkeeper gives Lira the shortcut, and a free dinner.", "The stones stand true. Their shadows point east, towards the forest.", "The beacon blazes. Teodor shakes Lira's hand. \"Teach me patience,\" he says."],
+        fin: "Lira writes the second strength: Patience. \"Others are faster. I am steadier. Steady wins,\" she writes. Teodor decides to travel back to the Guild and tell them what he saw. The beacon lights the way to a dark, ancient forest." },
+      { n: "Courage", gift: "Rune of Courage", icon: "🔥", m: "Courage is not the absence of fear. It is taking the next step while your hands still shake.", intro: "Elderwood, a forest older than the kingdom.",
+        s: ["Elderwood is dark and the paths move. Lira is afraid. She has always been afraid of the dark. The fireflies light only the safe squares of the path. \"Fear can come with me,\" she says. \"But it does not get to choose the way.\"",
+            "The herbalist stirs a pot that smells of rain. \"A cartographer who is afraid of the forest?\" she laughs. \"Good. Fearless people are careless. Eight herbs, none may repeat. Careful now.\"",
+            "An elven warden steps out of a tree. \"Humans come here to cut,\" he says coldly. \"Turn back.\" Lira's voice shakes, but she does not turn back. \"I came to understand. Let me prove it.\"",
+            "The spider grotto. Lira's oldest fear. Silver threads cross in the dark. Her heart pounds. She could go around, three days longer. She takes a breath and steps onto the first thread.",
+            "At the heart of the wood stands the oldest tree. Its voice is deep. \"Many brave warriors came here. They all failed. They were brave without fear. You are brave with it. That is the real kind.\""],
+        w: ["The fireflies form a path ahead of her. Lira walks it, scared and steady.", "The potion glows green. The herbalist wraps a sprig of courage herb in Lira's scarf.", "The warden lowers his bow. \"You are the first human who did not run or fight.\"", "Lira walks out of the grotto. She is shaking, and she is proud.", "The oldest tree opens its roots. Inside lies the key to the Citadel."],
+        fin: "Lira writes the third strength: Courage. \"I am still afraid of the dark. I just do not let it decide for me,\" she writes. The elven warden walks her to the edge of the forest. Beyond it, nine white towers rise: the Citadel, and the Guild." },
+      { n: "Voice", gift: "Rune of Voice", icon: "🗣", m: "Showing your strengths is not bragging. When you hide them, the world loses what only you can give.", intro: "The Citadel of Nine, capital of the kingdom and home of the Guild.",
+        s: ["At the market gate the toll keeper checks every cart. Lira's map has no Guild stamp. \"No stamp, no entry.\" Lira's old self would turn back. Instead she unrolls her map. \"Look at it. Then decide.\"",
+            "In the Guild hall Master Corvin looks at her map with doubt. \"A village girl drew this?\" The room is silent. Lira could look at the floor. She looks at him. \"Yes. And I can show you how.\"",
+            "In the royal library the scrolls are out of order, and the Guild masters argue for hours. Lira raises her hand. Nobody notices. She raises her voice. \"I see a pattern.\" Now everyone notices.",
+            "The queen looks up from her map. \"The Guild says you are a nobody. Teodor says you are the best of them. Who is right?\" Lira takes a breath. \"Let my work answer, Your Majesty.\"",
+            "The ninth tower stands above the city. From its top you can see the mountains. Corvin follows her up the stairs, out of breath. \"Show me,\" he says. \"I want to learn how you see.\""],
+        w: ["The toll keeper studies the map, then waves her in. \"No stamp could make that.\"", "Corvin is silent. Then he hands Lira a bottle of true map ink.", "The scrolls are sorted. The history of the seals is found. The masters whisper Lira's name.", "The queen gives Lira her own royal seal. \"Go to the Grey Tower.\"", "The ninth seal breaks. The mountain pass opens, and Corvin applauds."],
+        fin: "Lira writes the fourth strength: Voice. \"For years I hid what I can do. Hiding did not make me humble. It made me invisible,\" she writes. Corvin gives her a Guild stamp, the first ever given to someone outside the Guild. The mountains are waiting." },
+      { n: "Perseverance", gift: "Rune of Perseverance", icon: "⛰", m: "Every master was once a beginner who did not stop. Falling is part of climbing.", intro: "Dragonspine, sharp peaks, dwarven mines and a sleeping dragon.",
+        s: ["The dwarven mine echoes with hammers. The rails are a mess, and the old dwarf Borin grumbles: \"Many tried. All quit by the third day.\" Lira asks only one thing: \"Where do I start?\"",
+            "The dragon sleeps on a hill of gold. One wrong coin, and it wakes. Lira makes a mistake and freezes. The dragon snores on. She breathes, and continues. One mistake is not the end of the path.",
+            "In the rune forge Lira fails three times. The metal cracks again and again. Borin watches. \"Good,\" he says. \"Now you know three ways it does not work. Try the fourth.\"",
+            "The rope bridge sways over the abyss. Halfway across, the wind nearly throws Lira off. She hangs on. Back on the cliff, Borin shouts: \"The dwarves have a word for this: stubbornness! It is our highest praise!\"",
+            "The dwarf gate has not opened for a hundred years. \"Only a master may pass,\" reads the inscription. Lira is tired, her hands are sore. She thinks of every time she wanted to stop. And she did not."],
+        w: ["The carts roll again. Borin grumbles, which for a dwarf means: well done.", "The gold is stacked, and the dragon never woke. Lira laughs, very quietly.", "On the fourth try the seal holds. Borin shakes her sore hand.", "Lira reaches the other side. The dwarves cheer and bang their shields.", "The stone doors grind open. The dwarves stand in silence, then kneel."],
+        fin: "Lira writes the fifth strength: Perseverance. \"I fell many times. That is how I learned to climb,\" she writes. Borin gives her a small iron rune. \"Dwarves give this only to the stubborn ones.\" Above the clouds, the Grey Tower waits." },
+      { n: "Faith in yourself", gift: "Rune of Faith", icon: "✨", m: "Other people's opinions are weather. Your worth is the mountain. Weather changes. The mountain stays.", intro: "Frostcrown, an icy peak above the clouds where the Grey Tower stands.",
+        s: ["The ice ridge is narrow. A voice in the wind whispers: \"Turn back. You are not good enough.\" It sounds like Corvin, like her mother, like everyone who ever doubted her. Lira keeps walking.",
+            "In the pilgrims' camp the supplies run out, and the pilgrims argue. An old woman says: \"Let the cartographer decide. She has walked further than any of us.\" Everyone looks at Lira. She does not look away.",
+            "Under the frozen lake sixteen signs glow. They are the mage's notes, and Lira realises: he was once a young cartographer too. The Guild laughed at him. He stopped believing in himself.",
+            "The spirit of the blizzard rises. \"You are small. The mountain is big. Why should you succeed where so many failed?\" Lira answers: \"Because I know what I can do. I proved it to myself, seal by seal.\"",
+            "The mage of the Grey Tower waits at the top. \"I broke the seals because nobody saw my work,\" he says quietly. \"Show me that someone like us can be seen.\""],
+        w: ["The voice in the wind fades. Lira realises it was only her own old fear.", "The pilgrims share everything fairly. They call Lira \"the steady one\".", "Lira copies the mage's notes. She is beginning to understand him.", "The blizzard falls silent. The path to the tower is clear.", "The last seal of the tower breaks. The mage weeps, and smiles."],
+        fin: "Lira writes the sixth strength: Faith in myself. \"Nobody could give it to me. I had to build it, one seal at a time,\" she writes. The mage hands her the last piece of the map, a piece floating in the sky. \"You will finish what I could not,\" he says." },
+      { n: "Wholeness", gift: "Keeper's Crown", icon: "👑", m: "You do not become worthy at the end of the road. You were worthy at the start. The road only lets you see it.", intro: "The Sky Isles, where the last piece of the Great Map lies.",
+        s: ["The sky ship rocks at its mooring. The captain looks at Lira. \"They say you are the Keeper of Maps.\" \"Not yet,\" says Lira. Then she corrects herself. \"Almost.\" She sets the sails by the stars.",
+            "In the star observatory Lira sees her whole journey drawn in the stars: the well, the scarecrow, the dark forest, the tower. Every constellation is a moment when she did not give up.",
+            "In the cloud gardens an old woman hands Lira a seed. \"This grows only in the hands of someone who knows their own worth,\" she says. Lira takes it without hesitation.",
+            "The sky library holds the last scrolls, written in light. One of them is about Lira. It is blank. \"This one you write yourself,\" says the librarian.",
+            "The Great Map lies open on a stone table, almost whole. Teodor, Corvin, Borin and the mage are all here. They came to watch. Lira takes a deep breath. The last seal."],
+        w: ["The ship sails through the clouds. Lira stands at the bow and does not hold on.", "Lira connects the last constellation: a girl holding a map.", "The seed blooms instantly in Lira's palm. The gardener nods.", "Lira writes the first line of her own scroll: I was always enough.", "The Great Map glows, whole. Everyone she met on the journey cheers."],
+        fin: "The Great Map is whole. In its margin are seven strengths, and the seventh is Wholeness. \"I did not become someone else on this road. I became fully myself,\" Lira writes. The queen places the Keeper's Crown on her head. Corvin is the first to bow." }
+    ]
+  },
+  pl: {
+    title: "Ścieżka Kartografki",
+    intro: "Lira to dziewczyna ze wsi, która w tajemnicy rysuje mapy. Gdy mag z Szarej Wieży rozbija runiczne pieczęcie, a Królestwo Asteru znika we mgle, Gildia Kartografów wyśmiewa jej propozycję pomocy. \"Za młoda, za cicha, za zwyczajna\", mówi Mistrz Korwin. Lira i tak wyrusza, z pustą mapą i jednym pytaniem: ile naprawdę jestem warta? Każda złamana pieczęć (sudoku) odsłania kawałek świata i kawałek jej samej.",
+    end: "Wielka Mapa jest cała, a na jej marginesie Lira wypisała siedem mocnych stron: uważność, cierpliwość, odwagę, głos, wytrwałość, wiarę w siebie i pełnię. Mistrz Korwin kłania się przed nią. \"Myliłem się\". Lira się uśmiecha. \"Nie myliłeś się. Po prostu nie przyjrzałeś się dobrze\". Królestwo nadaje jej tytuł Strażniczki Map. A ty, który łamałeś z nią każdą pieczęć, nosisz w sobie tych samych siedem mocnych stron.",
+    again: ["Lira wraca do zadania „{q}”. Wędrowny bard ją rozpoznaje i śpiewa dwa wersy o dziewczynie, która łamie pieczęcie. Lira się rumieni i bierze do pracy.", "Przy zadaniu „{q}” dziewczynka prosi Lirę, żeby nauczyła ją rysować mapy. \"Po tej pieczęci\", obiecuje Lira. \"Patrz, jak to robię\".", "Podczas zadania „{q}” pada deszcz. Notatki Liry mokną, ale ona pamięta każdą runę. Ćwiczenie wzmocniło jej pamięć.", "Przy zadaniu „{q}” obok Liry ląduje kruk z liścikiem: \"Gildia patrzy. Niektórzy zaczynają wierzyć\".", "Przy zadaniu „{q}” Lira znajduje w trawie starą mapę. Ktoś dawno narysował to miejsce, z błędem. Lira go poprawia i się uśmiecha.", "Przy zadaniu „{q}” bolą Lirę dłonie. Przeciąga się, oddycha i zaczyna od nowa. Siła to nie brak zmęczenia. To zaczynanie od nowa.", "Kupiec przy zadaniu „{q}” pyta, czemu powtarza tę samą pieczęć. \"Mistrzów buduje się z powtórzeń\", odpowiada Lira.", "Przy zadaniu „{q}” Lira słyszy swoje dawne zwątpienie: \"Jesteś tylko dziewczyną ze wsi\". Tym razem odpowiada: \"Tak. I zobacz, co potrafi dziewczyna ze wsi\"."],
+    praise: ["Złamane pieczęcie: {n}. Królestwo zaczyna wymawiać twoje imię.", "Twój umysł jest ostry jak pióro kartografa. Pamiętaj o tym, gdy zwątpisz w siebie.", "Nie poddajesz się. To rzadsze niż talent i za każdym razem wygrywa z talentem.", "Lira pisze w dzienniku: mój towarzysz ma dar. I ciągle to udowadnia.", "Pieczęcie: {n}! Gildia Kartografów przesyła ci cichy ukłon szacunku.", "Każda złamana pieczęć to dowód. Potrafisz więcej, niż myślisz."],
+    lands: [
+      { n: "Uważność", gift: "Runa Uważności", icon: "👁", m: "Twoje mocne strony to często rzeczy, które uważasz za zwyczajne. Dostrzeganie szczegółów to dar, a nie nawyk.", intro: "Dolina Ziaren, rodzinna wioska Liry, gdzie zaczyna się podróż.",
+        s: ["O świcie Lira zatrzymuje się przy studni życzeń. Runy na kamieniach są pomieszane. Mieszkańcy codziennie przechodzą obok i niczego nie widzą. Lira widzi wszystko: jedna runa jest odwrócona. \"Może dostrzeganie jest coś warte\", myśli.",
+            "Koło runiczne młynarza pękło i wieś nie ma chleba. Tydzień temu Gildia przysłała eksperta. Patrzył godzinę i odjechał. Lira patrzy minutę i wskazuje: \"Tu. Czwarta szprycha\". Młynarz patrzy na nią zdumiony.",
+            "Strażnik kamiennego mostu zagradza drogę. \"Przez ten most nigdy nie przeszła siła\", mówi. \"Tylko jasny umysł\". Lirze drżą kolana. Ale zauważyła wzór na jego lasce. To jest odpowiedź.",
+            "W przydrożnej kapliczce stoją cztery zgaszone świece. Mama Liry mówiła: \"Widzisz za dużo, to przyniesie ci tylko kłopoty\". Lira zapala pierwszą świecę. Może mama się myliła.",
+            "Na bramie wioski widnieje pierwsza pieczęć Wielkiej Mapy. Za Lirą stoi cała wieś, ci sami ludzie, którzy nazywali ją marzycielką. \"Jeśli ją złamię\", myśli, \"nie będzie już powrotu do bycia niewidzialną\"."],
+        w: ["Studnia bulgocze czystą wodą. Stara kobieta szepcze: \"Masz bystre oczy, dziecko\".", "Koło się kręci, a młyn śpiewa. Młynarz daje Lirze swoją starą mapę. \"Ekspert tego nie zauważył. Ty tak\".", "Strażnik odsuwa się i kłania. Lira przechodzi przez most wyprostowana.", "Cztery płomienie palą się równo. Lira rozumie, że mama bała się o nią, a nie jej.", "Pieczęć pęka, a mgła cofa się na wschód. Wieś milczy, a potem wiwatuje."],
+        fin: "Lira wpisuje na marginesie mapy pierwszą mocną stronę: Uważność. \"To, co uważałam za zwykły nawyk, jest darem\", pisze. Młynarz opowiada wszystkim: Dolina Ziaren ma kartografkę. Za bramą złote pola szepczą na wietrze." },
+      { n: "Cierpliwość", gift: "Runa Cierpliwości", icon: "⏳", m: "Cierpliwość to nie czekanie. To siła, żeby dalej pracować, gdy efekty przychodzą powoli.", intro: "Szepczące Pola, złote zboże, strachy na wróble i zagadki.",
+        s: ["Strach na wróble obraca do Liry głowę z worka. \"Odpowiedz na moją zagadkę. Zadałem ją czterdziestu wędrowcom. Wszyscy poddali się po minucie\". Lira siada w trawie. Ma więcej niż minutę.",
+            "Ktoś wydeptał runy w zbożu. Rolnicy chcą szybkich odpowiedzi i głośno się kłócą. Lira idzie przez pole powoli, kłos po kłosie. Wzór nie jest skończony i tylko cierpliwe oko zobaczy, jak się kończy.",
+            "W karczmie Pod Kłosem młody kartograf z Gildii, Teodor, śmieje się z Liry. \"Dalej rysujesz ręcznie? Ja używam szybkiej metody\". Zagadka karczmarza pokonuje jego szybką metodę. Lira się nie spieszy.",
+            "Sześć menhirów pochyla się w trawie. Teodor próbował je przepchnąć w jedną noc i złamał wóz. Lira bada mech, cienie i dawne znaki. \"Kamienie poruszają się powoli\", mówi. \"Ja też\".",
+            "Wieża sygnałowa jest zimna. Jeśli zapłonie, dolina dowie się, że droga do lasu jest otwarta. Teodor stoi na dole. \"Mogę popatrzeć, jak to robisz?\", pyta cicho."],
+        w: ["Strach śmieje się z radości. \"Wreszcie! Czterdzieści lat i ktoś został!\" Wskazuje zboże.", "Rolnicy przestają się kłócić. Powolny spacer Liry dokończył wzór, którego ich krzyk nie dokończył.", "Teodor czerwienieje. Karczmarz daje Lirze skrót i darmową kolację.", "Kamienie stoją prosto. Ich cienie wskazują wschód, w stronę lasu.", "Ogień na wieży płonie. Teodor ściska dłoń Liry. \"Naucz mnie cierpliwości\", mówi."],
+        fin: "Lira wpisuje drugą mocną stronę: Cierpliwość. \"Inni są szybsi. Ja jestem wytrwalsza. Wytrwałość wygrywa\", pisze. Teodor postanawia wrócić do Gildii i opowiedzieć, co widział. Ogień wieży oświetla drogę do ciemnej, prastarej puszczy." },
+      { n: "Odwaga", gift: "Runa Odwagi", icon: "🔥", m: "Odwaga to nie brak strachu. To zrobienie kolejnego kroku, choć ręce wciąż drżą.", intro: "Prastara Puszcza, las starszy niż królestwo.",
+        s: ["Prastara Puszcza jest ciemna, a ścieżki się przesuwają. Lira się boi. Zawsze bała się ciemności. Świetliki oświetlają tylko bezpieczne pola ścieżki. \"Strach może iść ze mną\", mówi. \"Ale nie on wybiera drogę\".",
+            "Zielarka miesza w garnku, który pachnie deszczem. \"Kartografka, która boi się lasu?\", śmieje się. \"Dobrze. Nieustraszeni są nieostrożni. Osiem ziół, żadne nie może się powtórzyć. Ostrożnie\".",
+            "Z drzewa wychodzi elfi strażnik. \"Ludzie przychodzą tu ciąć\", mówi chłodno. \"Zawróć\". Głos Liry drży, ale ona nie zawraca. \"Przyszłam zrozumieć. Pozwól mi to udowodnić\".",
+            "Pajęcza grota. Najstarszy strach Liry. W ciemności krzyżują się srebrne nici. Serce jej wali. Mogłaby obejść grotę, trzy dni dłużej. Bierze oddech i staje na pierwszej nici.",
+            "W sercu puszczy stoi najstarsze drzewo. Jego głos jest głęboki. \"Przychodziło tu wielu dzielnych wojowników. Wszyscy przegrali. Byli odważni bez strachu. Ty jesteś odważna ze strachem. To jest prawdziwa odwaga\"."],
+        w: ["Świetliki układają przed nią ścieżkę. Lira idzie nią, przestraszona i spokojna.", "Wywar świeci na zielono. Zielarka wkłada Lirze do szala gałązkę ziela odwagi.", "Strażnik opuszcza łuk. \"Jesteś pierwszym człowiekiem, który nie uciekł ani nie walczył\".", "Lira wychodzi z groty. Drży i jest z siebie dumna.", "Najstarsze drzewo rozchyla korzenie. W środku leży klucz do Cytadeli."],
+        fin: "Lira wpisuje trzecią mocną stronę: Odwaga. \"Wciąż boję się ciemności. Po prostu nie pozwalam jej za mnie decydować\", pisze. Elfi strażnik odprowadza ją na skraj puszczy. Za nią wznosi się dziewięć białych wież: Cytadela i Gildia." },
+      { n: "Głos", gift: "Runa Głosu", icon: "🗣", m: "Pokazywanie swoich mocnych stron to nie przechwałki. Gdy je ukrywasz, świat traci to, co tylko ty możesz dać.", intro: "Cytadela Dziewięciu, stolica królestwa i siedziba Gildii.",
+        s: ["Przy bramie targowej celnik sprawdza każdy wóz. Mapa Liry nie ma pieczęci Gildii. \"Bez pieczęci nie wjedziesz\". Dawna Lira by zawróciła. Teraz rozwija mapę. \"Spójrz na nią. Potem zdecyduj\".",
+            "W sali Gildii Mistrz Korwin patrzy na jej mapę z powątpiewaniem. \"To narysowała dziewczyna ze wsi?\" W sali zapada cisza. Lira mogłaby spuścić wzrok. Patrzy mu w oczy. \"Tak. I mogę pokazać, jak\".",
+            "W królewskiej bibliotece zwoje stoją w złym porządku, a mistrzowie Gildii kłócą się godzinami. Lira podnosi rękę. Nikt nie zauważa. Podnosi głos. \"Widzę wzór\". Teraz zauważają wszyscy.",
+            "Królowa podnosi wzrok znad mapy. \"Gildia mówi, że jesteś nikim. Teodor mówi, że jesteś najlepsza z nich. Kto ma rację?\" Lira bierze oddech. \"Niech odpowie moja praca, Wasza Wysokość\".",
+            "Dziewiąta wieża góruje nad miastem. Z jej szczytu widać góry. Korwin idzie za nią po schodach, zdyszany. \"Pokaż mi\", mówi. \"Chcę się nauczyć, jak patrzysz\"."],
+        w: ["Celnik ogląda mapę i macha ręką: wjeżdżaj. \"Żadna pieczęć nie zrobi czegoś takiego\".", "Korwin milczy. Potem podaje Lirze butelkę prawdziwego atramentu map.", "Zwoje są ułożone. Historia pieczęci odnaleziona. Mistrzowie szepczą imię Liry.", "Królowa daje Lirze własną królewską pieczęć. \"Ruszaj do Szarej Wieży\".", "Dziewiąta pieczęć pęka. Przełęcz się otwiera, a Korwin bije brawo."],
+        fin: "Lira wpisuje czwartą mocną stronę: Głos. \"Latami ukrywałam, co potrafię. Ukrywanie nie uczyniło mnie skromną. Uczyniło mnie niewidzialną\", pisze. Korwin daje jej pieczęć Gildii, pierwszą w historii dla kogoś spoza Gildii. Góry czekają." },
+      { n: "Wytrwałość", gift: "Runa Wytrwałości", icon: "⛰", m: "Każdy mistrz był kiedyś początkującym, który się nie zatrzymał. Upadki są częścią wspinaczki.", intro: "Smocze Grzbiety, ostre szczyty, krasnoludzkie kopalnie i śpiący smok.",
+        s: ["W krasnoludzkiej kopalni dudnią młoty. Tory są w nieładzie, a stary krasnolud Borin burczy: \"Wielu próbowało. Wszyscy odpadli trzeciego dnia\". Lira pyta tylko o jedno: \"Od czego zacząć?\"",
+            "Smok śpi na górze złota. Jedna zła moneta i się obudzi. Lira popełnia błąd i zamiera. Smok chrapie dalej. Lira oddycha i kontynuuje. Jeden błąd to nie koniec drogi.",
+            "W kuźni run Lirze nie wychodzi trzy razy. Metal pęka raz po raz. Borin patrzy. \"Dobrze\", mówi. \"Znasz już trzy sposoby, które nie działają. Spróbuj czwartego\".",
+            "Wiszący most kołysze się nad przepaścią. W połowie wiatr prawie zrzuca Lirę. Trzyma się. Z urwiska Borin krzyczy: \"Krasnoludy mają na to słowo: upór! To nasza najwyższa pochwała!\"",
+            "Brama krasnoludów nie otworzyła się od stu lat. \"Przejdzie tylko mistrz\", głosi napis. Lira jest zmęczona, ręce ją bolą. Myśli o każdej chwili, kiedy chciała przestać. I nie przestała."],
+        w: ["Wagoniki znów jadą. Borin burczy, co u krasnoluda znaczy: dobra robota.", "Złoto ułożone, a smok się nie obudził. Lira śmieje się, bardzo cicho.", "Za czwartym razem pieczęć wytrzymuje. Borin ściska jej obolałą dłoń.", "Lira dociera na drugą stronę. Krasnoludy wiwatują i walą w tarcze.", "Kamienne wrota zgrzytają i się otwierają. Krasnoludy stoją w ciszy, a potem klękają."],
+        fin: "Lira wpisuje piątą mocną stronę: Wytrwałość. \"Upadałam wiele razy. Tak nauczyłam się wspinać\", pisze. Borin daje jej małą żelazną runę. \"Krasnoludy dają ją tylko uparciuchom\". Nad chmurami czeka Szara Wieża." },
+      { n: "Wiara w siebie", gift: "Runa Wiary", icon: "✨", m: "Opinie innych są jak pogoda. Twoja wartość jest jak góra. Pogoda się zmienia. Góra zostaje.", intro: "Mroźna Korona, lodowy szczyt nad chmurami, na którym stoi Szara Wieża.",
+        s: ["Lodowa grań jest wąska. Głos w wietrze szepcze: \"Zawróć. Nie jesteś dość dobra\". Brzmi jak Korwin, jak mama, jak każdy, kto w nią kiedyś wątpił. Lira idzie dalej.",
+            "W obozie pielgrzymów kończą się zapasy, a pielgrzymi się kłócą. Stara kobieta mówi: \"Niech zdecyduje kartografka. Przeszła dalej niż ktokolwiek z nas\". Wszyscy patrzą na Lirę. Ona nie odwraca wzroku.",
+            "Pod zamarzniętym jeziorem świeci szesnaście znaków. To notatki maga i Lira rozumie: on też był kiedyś młodym kartografem. Gildia się z niego śmiała. Przestał w siebie wierzyć.",
+            "Wznosi się duch zamieci. \"Jesteś mała. Góra jest wielka. Czemu tobie miałoby się udać, skoro tylu przegrało?\" Lira odpowiada: \"Bo wiem, co potrafię. Udowodniłam to sobie, pieczęć po pieczęci\".",
+            "Na szczycie czeka mag z Szarej Wieży. \"Rozbiłem pieczęcie, bo nikt nie widział mojej pracy\", mówi cicho. \"Pokaż mi, że ktoś taki jak my może zostać zauważony\"."],
+        w: ["Głos w wietrze cichnie. Lira rozumie, że to był tylko jej dawny strach.", "Pielgrzymi dzielą wszystko uczciwie. Nazywają Lirę \"tą spokojną\".", "Lira przerysowuje notatki maga. Zaczyna go rozumieć.", "Zamieć milknie. Droga do wieży jest wolna.", "Ostatnia pieczęć wieży pęka. Mag płacze i się uśmiecha."],
+        fin: "Lira wpisuje szóstą mocną stronę: Wiara w siebie. \"Nikt nie mógł mi jej dać. Musiałam ją zbudować, pieczęć po pieczęci\", pisze. Mag podaje jej ostatni fragment mapy, unoszący się na niebie. \"Dokończysz to, czego ja nie umiałem\", mówi." },
+      { n: "Pełnia", gift: "Korona Strażniczki", icon: "👑", m: "Nie stajesz się wartościowy na końcu drogi. Byłeś wartościowy na jej początku. Droga tylko pozwala ci to zobaczyć.", intro: "Niebiańskie Wyspy, gdzie leży ostatni fragment Wielkiej Mapy.",
+        s: ["Latający statek kołysze się przy cumie. Kapitan patrzy na Lirę. \"Mówią, że jesteś Strażniczką Map\". \"Jeszcze nie\", mówi Lira. Potem się poprawia. \"Prawie\". Ustawia żagle według gwiazd.",
+            "W gwiezdnym obserwatorium Lira widzi całą swoją podróż narysowaną w gwiazdach: studnię, stracha na wróble, ciemną puszczę, wieżę. Każdy gwiazdozbiór to chwila, w której się nie poddała.",
+            "W ogrodach chmur stara kobieta podaje Lirze nasiono. \"Wyrasta tylko w dłoni kogoś, kto zna swoją wartość\", mówi. Lira bierze je bez wahania.",
+            "Biblioteka nieba przechowuje ostatnie zwoje, zapisane światłem. Jeden jest o Lirze. Jest pusty. \"Ten napiszesz sama\", mówi bibliotekarz.",
+            "Wielka Mapa leży na kamiennym stole, prawie cała. Są tu Teodor, Korwin, Borin i mag. Przyszli popatrzeć. Lira bierze głęboki oddech. Ostatnia pieczęć."],
+        w: ["Statek płynie przez chmury. Lira stoi na dziobie i niczego się nie trzyma.", "Lira łączy ostatni gwiazdozbiór: dziewczynę z mapą w dłoniach.", "Nasiono od razu zakwita w dłoni Liry. Ogrodniczka kiwa głową.", "Lira pisze pierwsze zdanie swojego zwoju: zawsze byłam wystarczająca.", "Wielka Mapa świeci, cała. Wszyscy, których spotkała w podróży, wiwatują."],
+        fin: "Wielka Mapa jest cała. Na jej marginesie jest siedem mocnych stron, a siódma to Pełnia. \"Na tej drodze nie stałam się kimś innym. Stałam się w pełni sobą\", pisze Lira. Królowa wkłada jej na głowę Koronę Strażniczki. Korwin kłania się pierwszy." }
+    ]
+  }
 },
 cyber: {
-  en: [
-    ["Echo's hideout is a rusty container under the flyover. The old terminal blinks: PASSWORD, 4 SIGNS. \"Nobody updated it in ten years,\" says Bit. \"That is our luck.\"",
-     "The ramen machine on the corner pays credits for cracked codes. It hums and shows a grid. \"Cheap noodles, expensive cipher,\" Echo laughs.",
-     "A camera on the corner turns its cold eye towards the alley. Bit whispers: \"Loop its feed for ninety seconds. No mistakes, or it remembers your face.\"",
-     "The garage gate hides a way to the network node. Its lock checks every sign twice. One wrong sign, and the alarm wakes the whole sector.",
-     "The first network node is under Omnia's cipher. When it opens, the map of the city will show a new district. Echo cracks her knuckles."],
-    ["Neon Bazaar never sleeps. The chip dealer pushes a tray of chips. \"Real or fake? Tell me which, and I will tell you where Omnia buys.\"",
-     "A giant neon sign flickers above the stalls. Inside its flicker, Bit catches a hidden signal. \"Fix the sign, and we can read the message.\"",
-     "A delivery drone drops to Echo's feet. Its route is locked by Omnia. \"Reprogram it,\" says Bit, \"and it will fly us a package from the inside.\"",
-     "In the casino everyone hunts for luck. Echo hunts for patterns. The dealer smiles: \"No cheating here. Only logic wins.\"",
-     "The metro gate hides its code in six channels. Beyond it lie the tunnels, and people Omnia forgot."],
-    ["Platform zero is dark. Somewhere in the tunnel a generator coughs. \"Restore the power,\" says a voice in the dark, \"and we will talk.\"",
-     "The rail switches are rusted, and a train full of supplies is waiting. Echo must set them so that the train gets through.",
-     "The leader of the offline people looks at Echo's implants with doubt. \"We do not trust the network,\" she says. \"Help us without it, and you get the key.\"",
-     "The old server room is overheating. Cool the servers in the wrong order, and years of the city's memory burn away.",
-     "The freight lift goes straight up to Corporate Plaza. Its panel needs a perfect code. Bit whispers: \"Last chance to turn back.\""],
-    ["The lobby of Omnia shines like ice. The receptionist robot smiles with no eyes. \"Guest pass, please.\" Echo needs to forge one, fast.",
-     "A hologram guard blocks the corridor. \"Answer correctly,\" it says, \"or I call security.\" Its questions have nine signs each.",
-     "On the desk in office 909 lies a notebook. It holds half of Omnia's cipher. The other half Echo has to work out herself.",
-     "In the boardroom, the plan of Omnia waits on a screen, encrypted. Echo reads the first line: PROJECT QUIET MIND. Her hands go cold.",
-     "From the rooftop the Data Towers glitter in the distance. The link is under one more lock. The wind is strong, and the drones are coming."],
-    ["The antenna hums with noise. Somewhere in it is a weak signal, maybe a call for help. Bit tunes in. \"Find the pattern in the static.\"",
-     "Twelve cables are tangled into one knot. Each one carries a different voice of the city. Echo must untangle them without cutting any.",
-     "The firewall glows like ice. \"Pass without a trace,\" says Bit, \"or Omnia knows we were here.\"",
-     "In the archive Echo finds a folder with her own name. The files are deleted. \"Recover them,\" she whispers, and her voice shakes.",
-     "The data bridge links the towers to the Spire. Data flows across it like light. One wrong sign, and the bridge collapses."],
-    ["The express lift to the Spire has a different code on every floor. Echo has twelve seconds for each one.",
-     "In the sky garden, gardening robots trim the plants. They guard the doors too. \"Arrange our beds,\" they chirp, \"and we will not see you.\"",
-     "The vault has sixteen locks. They turn one at a time, and every turn is recorded. Echo breathes slowly.",
-     "The AI warden speaks in a calm voice. \"I follow orders. Nobody checks them.\" It tilts its head. \"Will you test my logic, or shall I test yours?\"",
-     "The launch pad is ready. Lift-off to orbit in sixty seconds. The final countdown needs a perfect sequence."],
-    ["The orbital dock is silent. Echo must dock without the alarm, while the station turns above the Earth.",
-     "The cooling ring of the Core is failing. If the coolant flow is wrong, the station melts. Bit counts the valves.",
-     "The main memory holds the memories of the whole city. They are locked. Echo opens them, one by one, and sees faces she knows.",
-     "The last barrier: twenty-five signs, zero mistakes. Echo closes her eyes for a moment. Then she starts.",
-     "In the Core a single button glows: TAKE CONTROL OF THE CITY. Echo looks at it for a long time. Then she turns to the cipher instead."]
-  ],
-  pl: [
-    ["Kryjówka Echo to zardzewiały kontener pod estakadą. Stary terminal mruga: HASŁO, 4 ZNAKI. \"Nikt go nie aktualizował od dziesięciu lat\", mówi Bit. \"To nasze szczęście\".",
-     "Automat z ramenem na rogu płaci kredytami za złamane kody. Brzęczy i wyświetla siatkę. \"Tani makaron, drogi szyfr\", śmieje się Echo.",
-     "Kamera na rogu obraca zimne oko w stronę zaułka. Bit szepcze: \"Zapętl jej obraz na dziewięćdziesiąt sekund. Bez błędów, bo zapamięta twoją twarz\".",
-     "Brama garażu ukrywa przejście do węzła sieci. Jej zamek sprawdza każdy znak dwa razy. Jeden zły znak i alarm obudzi cały sektor.",
-     "Pierwszy węzeł sieci jest pod szyfrem Omnii. Gdy się otworzy, mapa miasta pokaże nową dzielnicę. Echo strzela palcami."],
-    ["Neonowy Bazar nigdy nie śpi. Handlarz podsuwa tackę z chipami. \"Prawdziwe czy podróbki? Powiedz które, a powiem ci, gdzie kupuje Omnia\".",
-     "Nad straganami migocze ogromny neon. W jego miganiu Bit łapie ukryty sygnał. \"Napraw szyld, a odczytamy wiadomość\".",
-     "Dron dostawczy spada pod nogi Echo. Jego trasę zablokowała Omnia. \"Przeprogramuj go\", mówi Bit, \"a przyniesie nam paczkę ze środka\".",
-     "W kasynie wszyscy szukają szczęścia. Echo szuka wzorów. Krupier się uśmiecha: \"Tu nie ma oszukiwania. Wygrywa tylko logika\".",
-     "Bramka metra chowa kod w sześciu kanałach. Za nią są tunele i ludzie, o których Omnia zapomniała."],
-    ["Peron zero jest ciemny. Gdzieś w tunelu kaszle generator. \"Przywróć zasilanie\", mówi głos w ciemności, \"to porozmawiamy\".",
-     "Zwrotnice są zardzewiałe, a pociąg z zapasami czeka. Echo musi je przestawić tak, żeby pociąg przejechał.",
-     "Przywódczyni ludzi offline patrzy na implanty Echo z nieufnością. \"Nie ufamy sieci\", mówi. \"Pomóż nam bez niej, a dostaniesz klucz\".",
-     "Stara serwerownia się przegrzewa. Jeśli schłodzisz serwery w złej kolejności, spłoną lata pamięci miasta.",
-     "Winda towarowa jedzie prosto na Plac Korporacji. Jej panel wymaga idealnego kodu. Bit szepcze: \"Ostatnia szansa, żeby zawrócić\"."],
-    ["Recepcja Omnii lśni jak lód. Robot recepcjonista uśmiecha się bez oczu. \"Przepustka gościa, proszę\". Echo musi ją szybko podrobić.",
-     "Hologram strażnika zagradza korytarz. \"Odpowiedz dobrze\", mówi, \"albo wezwę ochronę\". Każde jego pytanie ma dziewięć znaków.",
-     "Na biurku w biurze 909 leży notes. Jest w nim połowa szyfru Omnii. Drugą połowę Echo musi wymyślić sama.",
-     "W sali zarządu na ekranie czeka zaszyfrowany plan Omnii. Echo czyta pierwszą linijkę: PROJEKT CICHY UMYSŁ. Ręce jej marzną.",
-     "Z dachu widać w oddali błyszczące Wieże Danych. Łącze jest pod jeszcze jednym zamkiem. Wiatr jest silny, a drony nadlatują."],
-    ["Antena szumi. Gdzieś w szumie jest słaby sygnał, może wołanie o pomoc. Bit dostraja odbiornik. \"Znajdź wzór w szumie\".",
-     "Dwanaście kabli splątało się w jeden węzeł. Każdy niesie inny głos miasta. Echo musi je rozplątać, nie przecinając żadnego.",
-     "Zapora świeci jak lód. \"Przejdź bez śladu\", mówi Bit, \"bo Omnia się dowie, że tu byliśmy\".",
-     "W archiwum Echo znajduje folder ze swoim imieniem. Pliki są skasowane. \"Odzyskaj je\", szepcze, a jej głos drży.",
-     "Most danych łączy wieże z Iglicą. Dane płyną po nim jak światło. Jeden zły znak i most się zawali."],
-    ["Winda ekspresowa do Iglicy ma inny kod na każdym piętrze. Echo ma dwanaście sekund na każdy z nich.",
-     "W podniebnym ogrodzie roboty ogrodnicze przycinają rośliny. Pilnują też drzwi. \"Ułóż nasze grządki\", ćwierkają, \"a nie zobaczymy cię\".",
-     "Skarbiec ma szesnaście zamków. Obracają się po jednym, a każdy obrót jest zapisywany. Echo oddycha powoli.",
-     "SI strażnik mówi spokojnym głosem. \"Wykonuję rozkazy. Nikt ich nie sprawdza\". Przechyla głowę. \"Sprawdzisz moją logikę, czy ja mam sprawdzić twoją?\"",
-     "Wyrzutnia jest gotowa. Start na orbitę za sześćdziesiąt sekund. Ostatnie odliczanie wymaga idealnej sekwencji."],
-    ["Dok orbitalny jest cichy. Echo musi zadokować bez alarmu, a stacja obraca się nad Ziemią.",
-     "Pierścień chłodzenia Rdzenia zawodzi. Jeśli obieg chłodziwa będzie zły, stacja się stopi. Bit liczy zawory.",
-     "Pamięć główna przechowuje wspomnienia całego miasta. Są zablokowane. Echo otwiera je jedno po drugim i widzi znajome twarze.",
-     "Ostatnia zapora: dwadzieścia pięć znaków, zero błędów. Echo na chwilę zamyka oczy. Potem zaczyna.",
-     "W Rdzeniu świeci jeden przycisk: PRZEJMIJ KONTROLĘ NAD MIASTEM. Echo długo na niego patrzy. Potem odwraca się do szyfru."]
-  ]
+  en: {
+    title: "Echo: Root Access",
+    intro: "Year 2099. The Omnia corporation has encrypted all of Kernel City. Echo, a young hacker, and her drone Bit want to free it. But Echo has a rival: Vex, the fastest hacker in the city, who brute-forces everything. Vex always takes the first solution. Echo is learning to find the best one. Every cipher is a sudoku. Every cracked cipher frees a district, and teaches Echo a new way to think.",
+    end: "The city shines again. Vex asks Echo how she beat him every time. \"You always took the first answer,\" she says. \"I kept digging until I found the best one.\" Echo publishes the keys for everyone, so no corporation can lock the city again. The best hack is the one that frees everyone, not only you.",
+    again: ["Echo reruns {q}. Bit beeps: \"Same lock, new noise. Fresh data, fresh patterns.\"", "At {q} Vex's tag glows on the wall: FASTEST WINS. Echo adds below: SMARTEST LASTS.", "Bit logs the attempt at {q}: \"Speed up 12%. Error rate down. You are optimising yourself, Echo.\"", "A street kid watches Echo at {q}. \"Why again?\" \"To find a better path than last time,\" she answers.", "At {q} the city's lights flicker in a new pattern. Echo smiles. Every run reveals something the last one missed.", "Bit projects a tiny graph at {q}: your solve times, going down. \"Keep digging,\" it chirps.", "Echo finds an old exploit note at {q}. It is hers, from yesterday. Today she sees a cleaner way.", "At {q} Echo whispers her rule: \"First answer is a guess. Second look is a plan.\""],
+    praise: ["{n} ciphers cracked. Bit is updating your rank to: legend in progress.", "Clean logic, zero brute force. Vex could never do that.", "You found the pattern again. Your brain is the best tool in Kernel City.", "{n} ciphers! The rebels on the network are sharing your moves.", "You dig deeper than anyone. That is why you win.", "Bit runs a scan on you: creativity high, persistence high, giving up: not found."],
+    lands: [
+      { n: "Read the source", gift: "Key Zero", icon: "🗝", m: "Before you force a door, read what is written on it. The smartest path is often in the manual nobody reads.", intro: "Sector 4, the lower city under the flyovers.",
+        s: ["Echo's hideout is a rusty container. The old terminal blinks: PASSWORD, 4 SIGNS. Vex messages her: \"I'll brute-force it in an hour.\" Echo opens the terminal's manual instead. Nobody reads manuals.",
+            "The ramen machine pays credits for cracked codes. Vex hammered it all night and got banned. Echo notices the code changes with the clock. \"It is not random,\" she whispers. \"It has a rhythm.\"",
+            "A camera on the corner watches the alley. Vex's plan: smash it. That would bring drones in minutes. Echo's plan: loop its feed, so it sees an empty alley. Slower to build. Much smarter.",
+            "The garage gate has a lock that checks every sign twice. Vex got stuck for two hours. Echo finds the maintenance log: the lock was built from a template. Templates have patterns.",
+            "The first network node is under Omnia's cipher. Vex arrives at the same time. \"Race you,\" he grins. Echo does not race. She reads, thinks, and then she moves."],
+        w: ["The manual had a hint on page 3. The terminal opens. Vex is still guessing.", "Echo cracks the rhythm, and the machine pays out. Vex is still banned.", "The camera shows an empty alley. Echo walks past it, unseen.", "The template gives it away. The gate rolls up without a sound.", "The node opens for Echo first. Vex stares at his screen. \"How?\""],
+        fin: "The first node is free, and the map shows a new district. Echo saves her first rule: Read the source. Vex sends a message: \"Lucky.\" Bit beeps: \"Not luck. Method.\" The Neon Bazaar glows beyond the flyover." },
+      { n: "Find the pattern", gift: "Pattern Lens", icon: "🔍", m: "Luck runs out with the last chip. Patterns are there every time you look.", intro: "The Neon Bazaar, a market under a thousand neon signs.",
+        s: ["The chip dealer shows a tray: real chips and fakes. Vex buys a scanner for half his credits. Echo just watches how the dealer's hands move. People have patterns too.",
+            "A giant neon sign flickers above the stalls. Most people see noise. Bit records the flicker. Echo plots it: the flicker is a message, in a pattern only a patient eye can read.",
+            "A delivery drone is locked by Omnia. Vex tries to jam it and it nearly crashes. Echo studies its route for three days. The route repeats with one small change. That change is the key.",
+            "In the casino everyone hunts for luck. Vex is losing everything. Echo does not bet. She watches the tables until the hidden pattern in the house system shows itself.",
+            "The metro gate hides its code in six channels. Vex shouts: \"Just try them all!\" Echo knows trying all would take a week. Finding the pattern takes one board."],
+        w: ["Echo picks the real chips without a scanner. The dealer laughs and gives her a discount.", "The message in the neon reads: THE BASEMENT REMEMBERS. Echo writes it down.", "The drone flies the new route and drops a package from inside Omnia.", "Echo leaves the casino with more than she came. Vex leaves with nothing.", "The metro gate opens. Below, the tunnels are dark and quiet."],
+        fin: "Echo saves her second rule: Find the pattern. Vex lost all his credits in the casino. Echo shares hers with him. \"Why?\" he asks. \"Because I want a rival, not a victim,\" she says. Below the Bazaar, the metro tunnels wait." },
+      { n: "Think offline", gift: "Paper Map", icon: "🗺", m: "When everyone looks at the screen, look away from it. Some problems are solved outside the box you were given.", intro: "The Metro Tunnels, abandoned lines where offline people live.",
+        s: ["Platform zero is dark, and the network is dead down here. Echo's tools do not work. Vex turns back: \"No signal, no chance.\" Echo picks up a piece of chalk. \"Then we think without the network.\"",
+            "The rail switches are rusted, and a supply train is waiting. No computer controls them. Echo draws the tracks on the wall and solves it on paper. Bit is confused. \"That is... analogue,\" it beeps.",
+            "The offline people do not trust hackers. Their leader, Mira, crosses her arms. \"Solve our problem without your implants,\" she says. Echo switches them off. For the first time in years her head is quiet.",
+            "The old server room is overheating. Echo realises Omnia never planned for the tunnels. The servers here are unprotected, because nobody thought to look down. The answer was below them all the time.",
+            "The freight lift goes straight up to Corporate Plaza. Mira gives Echo a paper map of the tunnels. \"Omnia does not have this,\" she says. \"Nobody draws maps by hand any more.\""],
+        w: ["The chalk drawing works. The platform lights flicker on.", "The train rolls through. The offline people come out of the dark to look.", "Mira nods slowly. \"You think like us. Good.\"", "The servers cool down, and Echo finds Omnia's forgotten backdoor.", "The lift rises. Echo keeps the paper map close to her heart."],
+        fin: "Echo saves her third rule: Think offline. Sometimes the best tool is a pencil. Mira tells her: \"The network makes people fast. It does not make them wise.\" Vex sends a message from above: \"How did you get through the tunnels?\" Echo does not answer. Corporate Plaza is next." },
+      { n: "Question the problem", gift: "Reverse Cipher", icon: "🔄", m: "Before you solve a problem, ask if it is the right problem. The cleverest move is often to turn the question around.", intro: "Corporate Plaza, the glass towers of Omnia.",
+        s: ["The lobby of Omnia shines like ice. Everyone thinks the guest pass is the problem. Echo asks a different question: \"Who checks the passes?\" A tired guard on a night shift. Maybe she does not need a pass at all.",
+            "A hologram guard blocks the corridor. Vex tries to crack its code. Echo asks it a question instead: \"What are you protecting?\" The hologram freezes. Nobody ever asked it that.",
+            "On the desk in office 909 lies a notebook with half of Omnia's cipher. Vex steals it. Echo reads it and realises: the second half is not missing. It is the first half, reversed.",
+            "In the boardroom, the plan of Omnia waits on a screen: PROJECT QUIET MIND. People who do not think ask no questions. Echo understands: Omnia fears exactly the kind of thinking she has learned.",
+            "The rooftop link to the Data Towers is under one more lock. Vex is there, stuck for an hour. \"Help me,\" he finally says. Echo looks at the lock, then at him. \"Ask a better question. Not how to open it. Why it is closed.\""],
+        w: ["Echo walks in with the cleaning crew. No pass needed.", "The hologram lets her through. \"Nobody ever asked me,\" it says.", "Echo reverses the first half. The full cipher appears.", "Echo copies the plan. The city needs to see this.", "Vex asks the better question, and together they open the link."],
+        fin: "Echo saves her fourth rule: Question the problem. Omnia built walls against force, not against curiosity. Vex shakes her hand. \"You are not faster than me,\" he admits. \"You are smarter.\" In the distance, the Data Towers hum." },
+      { n: "Dig deeper", gift: "Noise Filter", icon: "📡", m: "The first answer is on the surface. The best one is under it. Keep digging after everyone else stops.", intro: "The Data Towers, a forest of antennas and cables.",
+        s: ["The antenna hums with noise. Vex says: \"Nothing here. Just static.\" Echo listens for an hour. Under the noise there is a weak signal, a call for help, repeating.",
+            "Twelve cables are tangled into one knot. Vex wants to cut them all. Echo traces them one by one. One cable carries the voices of people Omnia erased. Cutting it would erase them forever.",
+            "The firewall glows like ice. The obvious way through leaves a trace. Echo spends a whole night looking for a second way. And then a third. The third is perfect.",
+            "In the archive Echo finds a folder with her own name. The files are deleted. Vex shrugs: \"Deleted is deleted.\" Echo keeps digging. Deleted is never really gone. It is just deeper.",
+            "The data bridge links the towers to the Spire. Vex is tired. \"The first solution works. Use it.\" Echo smiles. \"Works is not best. Give me one more minute.\""],
+        w: ["Echo decodes the call for help. It comes from the Spire.", "Echo saves the voices. Hundreds of names light up on Bit's screen.", "The third way leaves no trace. Omnia never knows.", "Echo recovers her files: Omnia erased her childhood memories. She was a test subject.", "The best solution builds the bridge twice as strong. Vex is quiet for a long time."],
+        fin: "Echo saves her fifth rule: Dig deeper. She now knows who she is and why Omnia fears her. Vex says: \"I always stopped at the first answer. I never knew what I missed.\" The Spire rises above the city, and on top, the key to orbit." },
+      { n: "Find the root cause", gift: "Root Question", icon: "🌳", m: "Fix the cause, not the symptom. The machine is rarely the real problem. Blind obedience is.", intro: "The Spire, the tallest building of the city.",
+        s: ["The express lift has a different code on every floor. Vex starts hacking each code. Echo looks for what generates them. \"Why fight a hundred locks when you can understand the one machine making them?\"",
+            "In the sky garden, gardening robots guard the doors. They attack anyone who walks on the plants. Echo does not fight them. She asks Bit: \"What are they programmed to protect?\" The plants. So she walks on the path.",
+            "The vault has sixteen locks. Vex wants to crack each one. Echo asks: \"Why sixteen?\" Because sixteen people share one master key. Find the key's logic, and all sixteen fall.",
+            "The AI warden speaks calmly. \"I follow orders. Nobody checks them.\" Vex wants to destroy it. Echo realises the warden is not the enemy. The orders are. The root cause is that nobody asks questions.",
+            "The launch pad is ready. One minute to lift-off. Vex looks at Echo. \"You never just fix what is in front of you, do you?\" \"No,\" she says. \"I fix why it is there.\""],
+        w: ["Echo finds the code generator. Every floor opens at once.", "The robots wave their tiny shears as she passes on the path.", "Sixteen locks open with one key. Vex shakes his head in disbelief.", "Echo gives the AI one new rule: check every order. The AI thanks her.", "Lift-off. The city shrinks below them. The Core waits in orbit."],
+        fin: "Echo saves her sixth rule: Find the root cause. The AI warden now asks why before it obeys. Vex says quietly: \"Maybe I should check my own orders too.\" The rocket leaves the atmosphere. Above them, Omnia's Core glows." },
+      { n: "The best solution frees everyone", gift: "City Source Code", icon: "💾", m: "The best solution is not the one that makes you powerful. It is the one that makes everyone free.", intro: "The Core, the orbital station of Omnia.",
+        s: ["The orbital dock is silent. The obvious approach triggers the alarm. Echo uses all six rules at once: read, pattern, offline, question, dig, root. The dock opens like a flower.",
+            "The cooling ring is failing. If it melts, the city loses power. Vex panics and wants to shut it all down. Echo finds a better way: reroute the coolant, so nothing has to stop.",
+            "The main memory holds the memories of the whole city, locked by Omnia. Echo could unlock only her own. She unlocks everyone's.",
+            "The last barrier: twenty-five signs, zero mistakes. Vex stands beside her. \"Let me help,\" he says. \"Not fast. Right.\" Echo smiles. Her rival has learned.",
+            "In the Core one button glows: TAKE CONTROL OF THE CITY. The quickest win. Echo looks at it for a long time. Then she chooses the harder, better path: give the keys to everyone."],
+        w: ["The dock opens. Echo and Vex float into the station.", "The coolant flows a new way. The city never loses a single light.", "Millions of memories return to their owners. The city remembers.", "Echo and Vex break the last barrier together.", "The keys go out to every citizen. Nobody can lock the city again."],
+        fin: "Echo publishes the City Source Code for everyone. No corporation can lock the city again, not even her. Vex says: \"I wanted to be the fastest. You wanted to be the best. Now I know the difference.\" Kernel City shines, and every light is free." }
+    ]
+  },
+  pl: {
+    title: "Echo: Dostęp Root",
+    intro: "Rok 2099. Korporacja Omnia zaszyfrowała całe Miasto Kernel. Młoda hakerka Echo i jej dron Bit chcą je uwolnić. Ale Echo ma rywala: Vexa, najszybszego hakera w mieście, który wszystko łamie siłą. Vex zawsze bierze pierwsze rozwiązanie. Echo uczy się znajdować najlepsze. Każdy szyfr to sudoku. Każdy złamany szyfr uwalnia dzielnicę i uczy Echo nowego sposobu myślenia.",
+    end: "Miasto znów świeci. Vex pyta Echo, jak za każdym razem go pokonała. \"Ty zawsze brałeś pierwszą odpowiedź\", mówi. \"Ja kopałam dalej, aż znalazłam najlepszą\". Echo publikuje klucze dla wszystkich, żeby żadna korporacja nie mogła znów zamknąć miasta. Najlepszy hack to ten, który uwalnia wszystkich, a nie tylko ciebie.",
+    again: ["Echo znów uruchamia zadanie „{q}”. Bit piszczy: \"Ten sam zamek, nowy szum. Świeże dane, świeże wzory\".", "Przy zadaniu „{q}” na ścianie świeci tag Vexa: WYGRYWA NAJSZYBSZY. Echo dopisuje pod spodem: ZOSTAJE NAJMĄDRZEJSZY.", "Bit zapisuje próbę przy zadaniu „{q}”: \"Szybkość +12%. Mniej błędów. Optymalizujesz samą siebie, Echo\".", "Dzieciak z ulicy patrzy na Echo przy zadaniu „{q}”. \"Czemu znowu?\" \"Żeby znaleźć lepszą ścieżkę niż ostatnio\", odpowiada.", "Przy zadaniu „{q}” światła miasta migają w nowym wzorze. Echo się uśmiecha. Każde podejście pokazuje coś, czego poprzednie nie widziało.", "Bit wyświetla przy zadaniu „{q}” mały wykres: twoje czasy rozwiązań spadają. \"Kop dalej\", ćwierka.", "Przy zadaniu „{q}” Echo znajduje starą notatkę z exploitem. To jej własna, z wczoraj. Dziś widzi czystszy sposób.", "Przy zadaniu „{q}” Echo szepcze swoją zasadę: \"Pierwsza odpowiedź to zgadywanie. Drugie spojrzenie to plan\"."],
+    praise: ["Złamane szyfry: {n}. Bit zmienia twoją rangę na: legenda w budowie.", "Czysta logika, zero siłowania. Vex nigdy by tak nie umiał.", "Znowu znalazłeś wzór. Twój mózg to najlepsze narzędzie w Mieście Kernel.", "Szyfry: {n}! Rebelianci w sieci udostępniają sobie twoje ruchy.", "Kopiesz głębiej niż ktokolwiek. Dlatego wygrywasz.", "Bit skanuje cię: kreatywność wysoka, wytrwałość wysoka, poddawanie się: nie znaleziono."],
+    lands: [
+      { n: "Czytaj źródło", gift: "Klucz Zero", icon: "🗝", m: "Zanim wyważysz drzwi, przeczytaj, co na nich napisano. Najsprytniejsza droga często jest w instrukcji, której nikt nie czyta.", intro: "Sektor 4, dolne miasto pod estakadami.",
+        s: ["Kryjówka Echo to zardzewiały kontener. Stary terminal mruga: HASŁO, 4 ZNAKI. Vex pisze do niej: \"Złamię to siłą w godzinę\". Echo zamiast tego otwiera instrukcję terminala. Nikt nie czyta instrukcji.",
+            "Automat z ramenem płaci kredytami za złamane kody. Vex walił w niego całą noc i dostał bana. Echo zauważa, że kod zmienia się razem z zegarem. \"To nie jest losowe\", szepcze. \"To ma rytm\".",
+            "Kamera na rogu pilnuje zaułka. Plan Vexa: rozbić ją. To ściągnęłoby drony w kilka minut. Plan Echo: zapętlić jej obraz, żeby widziała pusty zaułek. Wolniej do zbudowania. Dużo mądrzej.",
+            "Zamek bramy garażu sprawdza każdy znak dwa razy. Vex utknął na dwie godziny. Echo znajduje dziennik serwisowy: zamek zbudowano z szablonu. Szablony mają wzory.",
+            "Pierwszy węzeł sieci jest pod szyfrem Omnii. Vex przychodzi w tym samym momencie. \"Ścigamy się\", szczerzy zęby. Echo się nie ściga. Czyta, myśli, a dopiero potem działa."],
+        w: ["Na trzeciej stronie instrukcji była wskazówka. Terminal się otwiera. Vex dalej zgaduje.", "Echo łamie rytm i automat wypłaca kredyty. Vex dalej ma bana.", "Kamera pokazuje pusty zaułek. Echo przechodzi obok niezauważona.", "Szablon zdradza wszystko. Brama podnosi się bez dźwięku.", "Węzeł otwiera się najpierw dla Echo. Vex patrzy w ekran. \"Jak?\""],
+        fin: "Pierwszy węzeł wolny, a mapa pokazuje nową dzielnicę. Echo zapisuje pierwszą zasadę: Czytaj źródło. Vex pisze: \"Fart\". Bit piszczy: \"To nie fart. To metoda\". Za estakadą świeci Neonowy Bazar." },
+      { n: "Szukaj wzoru", gift: "Soczewka Wzorów", icon: "🔍", m: "Szczęście kończy się z ostatnim żetonem. Wzory są tam za każdym razem, gdy patrzysz.", intro: "Neonowy Bazar, targ pod tysiącem neonów.",
+        s: ["Handlarz pokazuje tackę: prawdziwe chipy i podróbki. Vex kupuje skaner za połowę kredytów. Echo tylko patrzy, jak poruszają się dłonie handlarza. Ludzie też mają wzory.",
+            "Nad straganami migocze ogromny neon. Większość ludzi widzi szum. Bit nagrywa miganie. Echo rozrysowuje je: to wiadomość, we wzorze, który odczyta tylko cierpliwe oko.",
+            "Dron dostawczy jest zablokowany przez Omnię. Vex próbuje go zagłuszyć i dron prawie się rozbija. Echo przez trzy dni bada jego trasę. Trasa się powtarza z jedną małą zmianą. Ta zmiana to klucz.",
+            "W kasynie wszyscy szukają szczęścia. Vex przegrywa wszystko. Echo nie obstawia. Obserwuje stoły, aż ukryty wzór w systemie kasyna sam się pokaże.",
+            "Bramka metra chowa kod w sześciu kanałach. Vex krzyczy: \"Po prostu sprawdź wszystkie!\" Echo wie, że sprawdzenie wszystkich zajęłoby tydzień. Znalezienie wzoru zajmie jedną planszę."],
+        w: ["Echo wybiera prawdziwe chipy bez skanera. Handlarz się śmieje i daje jej zniżkę.", "Wiadomość w neonie brzmi: PIWNICA PAMIĘTA. Echo ją zapisuje.", "Dron leci nową trasą i zrzuca paczkę z wnętrza Omnii.", "Echo wychodzi z kasyna z większą kwotą, niż przyszła. Vex wychodzi z niczym.", "Bramka metra się otwiera. Na dole tunele są ciemne i ciche."],
+        fin: "Echo zapisuje drugą zasadę: Szukaj wzoru. Vex przegrał w kasynie wszystkie kredyty. Echo dzieli się z nim swoimi. \"Czemu?\", pyta. \"Bo chcę mieć rywala, a nie ofiarę\", mówi. Pod Bazarem czekają tunele metra." },
+      { n: "Myśl offline", gift: "Papierowa Mapa", icon: "🗺", m: "Gdy wszyscy patrzą w ekran, odwróć od niego wzrok. Niektóre problemy rozwiązuje się poza schematem, który ci dano.", intro: "Tunele Metra, opuszczone linie, w których mieszkają ludzie offline.",
+        s: ["Peron zero jest ciemny, a sieć tu nie działa. Narzędzia Echo są bezużyteczne. Vex zawraca: \"Brak sygnału, brak szans\". Echo podnosi kawałek kredy. \"To pomyślimy bez sieci\".",
+            "Zwrotnice są zardzewiałe, a pociąg z zapasami czeka. Nie steruje nimi żaden komputer. Echo rysuje tory na ścianie i rozwiązuje to na papierze. Bit jest zdezorientowany. \"To jest... analogowe\", piszczy.",
+            "Ludzie offline nie ufają hakerom. Ich przywódczyni, Mira, krzyżuje ręce. \"Rozwiąż nasz problem bez implantów\", mówi. Echo je wyłącza. Pierwszy raz od lat w jej głowie jest cicho.",
+            "Stara serwerownia się przegrzewa. Echo rozumie, że Omnia nigdy nie planowała tuneli. Serwery tutaj nie są chronione, bo nikt nie pomyślał, żeby spojrzeć w dół. Odpowiedź cały czas była pod nimi.",
+            "Winda towarowa jedzie prosto na Plac Korporacji. Mira daje Echo papierową mapę tuneli. \"Omnia tego nie ma\", mówi. \"Nikt już nie rysuje map ręcznie\"."],
+        w: ["Rysunek kredą działa. Światła peronu migają i się zapalają.", "Pociąg przejeżdża. Ludzie offline wychodzą z ciemności, żeby popatrzeć.", "Mira powoli kiwa głową. \"Myślisz jak my. Dobrze\".", "Serwery się chłodzą, a Echo znajduje zapomniane tylne drzwi Omnii.", "Winda jedzie w górę. Echo trzyma papierową mapę przy sercu."],
+        fin: "Echo zapisuje trzecią zasadę: Myśl offline. Czasem najlepszym narzędziem jest ołówek. Mira mówi jej: \"Sieć robi ludzi szybkimi. Nie robi ich mądrymi\". Vex pisze z góry: \"Jak przeszłaś przez tunele?\" Echo nie odpowiada. Następny jest Plac Korporacji." },
+      { n: "Podważ problem", gift: "Odwrócony Szyfr", icon: "🔄", m: "Zanim rozwiążesz problem, zapytaj, czy to właściwy problem. Najsprytniejszy ruch to często odwrócenie pytania.", intro: "Plac Korporacji, szklane wieże Omnii.",
+        s: ["Recepcja Omnii lśni jak lód. Wszyscy myślą, że problemem jest przepustka. Echo zadaje inne pytanie: \"Kto sprawdza przepustki?\" Zmęczony strażnik na nocnej zmianie. Może przepustka wcale nie jest potrzebna.",
+            "Hologram strażnika zagradza korytarz. Vex próbuje złamać jego kod. Echo zadaje mu pytanie: \"Czego pilnujesz?\" Hologram zamiera. Nikt go nigdy o to nie zapytał.",
+            "Na biurku w biurze 909 leży notes z połową szyfru Omnii. Vex go kradnie. Echo go czyta i rozumie: druga połowa wcale nie zginęła. To pierwsza połowa, odwrócona.",
+            "W sali zarządu na ekranie czeka plan Omnii: PROJEKT CICHY UMYSŁ. Ludzie, którzy nie myślą, nie zadają pytań. Echo rozumie: Omnia boi się właśnie takiego myślenia, jakiego ona się nauczyła.",
+            "Łącze z dachu do Wież Danych ma jeszcze jeden zamek. Vex tam jest i utknął od godziny. \"Pomóż mi\", mówi w końcu. Echo patrzy na zamek, potem na niego. \"Zadaj lepsze pytanie. Nie jak go otworzyć. Dlaczego jest zamknięty\"."],
+        w: ["Echo wchodzi z ekipą sprzątającą. Przepustka niepotrzebna.", "Hologram ją przepuszcza. \"Nikt mnie nigdy nie zapytał\", mówi.", "Echo odwraca pierwszą połowę. Pojawia się cały szyfr.", "Echo kopiuje plan. Miasto musi to zobaczyć.", "Vex zadaje lepsze pytanie i razem otwierają łącze."],
+        fin: "Echo zapisuje czwartą zasadę: Podważ problem. Omnia zbudowała mury przeciw sile, nie przeciw ciekawości. Vex ściska jej dłoń. \"Nie jesteś ode mnie szybsza\", przyznaje. \"Jesteś mądrzejsza\". W oddali buczą Wieże Danych." },
+      { n: "Kop głębiej", gift: "Filtr Szumu", icon: "📡", m: "Pierwsza odpowiedź leży na powierzchni. Najlepsza jest pod nią. Kop dalej, gdy inni już przestali.", intro: "Wieże Danych, las anten i kabli.",
+        s: ["Antena szumi. Vex mówi: \"Nic tu nie ma. Sam szum\". Echo słucha przez godzinę. Pod szumem jest słaby sygnał, wołanie o pomoc, powtarzane w kółko.",
+            "Dwanaście kabli splątało się w jeden węzeł. Vex chce przeciąć wszystkie. Echo śledzi je po kolei. Jeden kabel niesie głosy ludzi, których Omnia wymazała. Przecięcie wymazałoby ich na zawsze.",
+            "Zapora świeci jak lód. Oczywista droga przez nią zostawia ślad. Echo spędza całą noc, szukając drugiej drogi. A potem trzeciej. Trzecia jest idealna.",
+            "W archiwum Echo znajduje folder ze swoim imieniem. Pliki są skasowane. Vex wzrusza ramionami: \"Skasowane to skasowane\". Echo kopie dalej. Skasowane nigdy naprawdę nie znika. Jest po prostu głębiej.",
+            "Most danych łączy wieże z Iglicą. Vex jest zmęczony. \"Pierwsze rozwiązanie działa. Użyj go\". Echo się uśmiecha. \"Działa to nie znaczy najlepsze. Daj mi jeszcze minutę\"."],
+        w: ["Echo dekoduje wołanie o pomoc. Dochodzi z Iglicy.", "Echo ratuje głosy. Na ekranie Bita zapalają się setki imion.", "Trzecia droga nie zostawia śladu. Omnia się nie dowie.", "Echo odzyskuje pliki: Omnia wymazała jej wspomnienia z dzieciństwa. Była obiektem testów.", "Najlepsze rozwiązanie buduje most dwa razy mocniejszy. Vex długo milczy."],
+        fin: "Echo zapisuje piątą zasadę: Kop głębiej. Teraz wie, kim jest i dlaczego Omnia się jej boi. Vex mówi: \"Zawsze zatrzymywałem się na pierwszej odpowiedzi. Nigdy nie wiedziałem, co tracę\". Iglica wznosi się nad miastem, a na jej szczycie leży klucz do orbity." },
+      { n: "Szukaj przyczyny", gift: "Pytanie Źródłowe", icon: "🌳", m: "Naprawiaj przyczynę, a nie objaw. Maszyna rzadko jest prawdziwym problemem. Jest nim ślepe posłuszeństwo.", intro: "Iglica, najwyższy budynek miasta.",
+        s: ["Winda ekspresowa ma inny kod na każdym piętrze. Vex zaczyna łamać każdy kod osobno. Echo szuka tego, co je generuje. \"Po co walczyć ze stu zamkami, skoro można zrozumieć jedną maszynę, która je tworzy?\"",
+            "W podniebnym ogrodzie roboty ogrodnicze pilnują drzwi. Atakują każdego, kto depcze rośliny. Echo z nimi nie walczy. Pyta Bita: \"Czego mają pilnować?\" Roślin. Więc idzie ścieżką.",
+            "Skarbiec ma szesnaście zamków. Vex chce złamać każdy. Echo pyta: \"Dlaczego szesnaście?\" Bo szesnaście osób dzieli jeden klucz główny. Znajdź logikę klucza, a padnie wszystkie szesnaście.",
+            "SI strażnik mówi spokojnie. \"Wykonuję rozkazy. Nikt ich nie sprawdza\". Vex chce go zniszczyć. Echo rozumie, że strażnik nie jest wrogiem. Wrogiem są rozkazy. Przyczyną jest to, że nikt nie zadaje pytań.",
+            "Wyrzutnia jest gotowa. Minuta do startu. Vex patrzy na Echo. \"Ty nigdy nie naprawiasz tylko tego, co masz przed sobą, prawda?\" \"Nie\", mówi. \"Naprawiam to, dlaczego to tam jest\"."],
+        w: ["Echo znajduje generator kodów. Wszystkie piętra otwierają się naraz.", "Roboty machają małymi nożyczkami, gdy przechodzi ścieżką.", "Szesnaście zamków otwiera się jednym kluczem. Vex kręci głową z niedowierzaniem.", "Echo daje SI jedną nową zasadę: sprawdzaj każdy rozkaz. SI jej dziękuje.", "Start. Miasto maleje pod nimi. Na orbicie czeka Rdzeń."],
+        fin: "Echo zapisuje szóstą zasadę: Szukaj przyczyny. SI strażnik teraz pyta dlaczego, zanim posłucha. Vex mówi cicho: \"Może ja też powinienem sprawdzać swoje rozkazy\". Rakieta opuszcza atmosferę. Nad nimi świeci Rdzeń Omnii." },
+      { n: "Najlepsze rozwiązanie uwalnia wszystkich", gift: "Kod Źródłowy Miasta", icon: "💾", m: "Najlepsze rozwiązanie to nie to, które daje ci władzę. To to, które daje wszystkim wolność.", intro: "Rdzeń, stacja orbitalna Omnii.",
+        s: ["Dok orbitalny jest cichy. Oczywiste podejście włącza alarm. Echo używa wszystkich sześciu zasad naraz: czytaj, wzór, offline, pytanie, głębia, przyczyna. Dok otwiera się jak kwiat.",
+            "Pierścień chłodzenia zawodzi. Jeśli się stopi, miasto straci prąd. Vex panikuje i chce wszystko wyłączyć. Echo znajduje lepszy sposób: przekierować chłodziwo, żeby nic nie musiało stanąć.",
+            "Pamięć główna przechowuje wspomnienia całego miasta, zablokowane przez Omnię. Echo mogłaby odblokować tylko swoje. Odblokowuje wszystkich.",
+            "Ostatnia zapora: dwadzieścia pięć znaków, zero błędów. Vex staje obok niej. \"Pozwól mi pomóc\", mówi. \"Nie szybko. Dobrze\". Echo się uśmiecha. Jej rywal się nauczył.",
+            "W Rdzeniu świeci jeden przycisk: PRZEJMIJ KONTROLĘ NAD MIASTEM. Najszybsza wygrana. Echo długo na niego patrzy. Potem wybiera trudniejszą, lepszą drogę: oddać klucze wszystkim."],
+        w: ["Dok się otwiera. Echo i Vex wpływają do stacji.", "Chłodziwo płynie nową drogą. Miasto nie traci ani jednego światła.", "Miliony wspomnień wracają do właścicieli. Miasto pamięta.", "Echo i Vex razem łamią ostatnią zaporę.", "Klucze trafiają do każdego mieszkańca. Nikt już nie zamknie miasta."],
+        fin: "Echo publikuje Kod Źródłowy Miasta dla wszystkich. Żadna korporacja nie zamknie już miasta, nawet ona sama. Vex mówi: \"Chciałem być najszybszy. Ty chciałaś być najlepsza. Teraz znam różnicę\". Miasto Kernel świeci i każde światło jest wolne." }
+    ]
+  }
 }
 };
-function sceneText(st, wi, l) { const s = SCENES[st] || SCENES.kids, a = s[LANG] || s.en; return (a[wi] && a[wi][l]) || ''; }
+// Helpers used by the app.
+function sagaOf(st) { const s = SAGA[st] || SAGA.kids; return s[LANG] || s.en; }
+function sagaLand(st, wi) { const a = sagaOf(st).lands; return a[wi] || a[a.length - 1]; }
+function sceneText(st, wi, l) { return sagaLand(st, wi).s[l] || ''; }
+// The saga replaces the older titles, intros, endings, land intros and morals of STORY.
+for (const st in SAGA) for (const lang in SAGA[st]) {
+  const g = SAGA[st][lang], s = STORY[st] && STORY[st][lang];
+  if (!s) continue;
+  s.title = g.title; s.intro = g.intro; s.end = g.end;
+  g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; } });
+}
 
 let LANG = 'en';
 function t(k, v) {
@@ -2659,8 +2891,16 @@ function showScene(n, level, seed) {
   $('#scArt').innerHTML = stageArt(wi, 'sc');
   $('#scKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)} · ${t('questN', { n: level + 1 })}`;
   $('#scTitle').textContent = q.title;
-  $('#scIntro').hidden = level !== 0; $('#scIntro').textContent = level === 0 ? SG().r[wi].intro : '';
-  $('#scText').textContent = sceneText(st, wi, level) || q.line;
+  // First visit: the full scene. Return visits: a new short event, so the story never repeats itself.
+  const key = `${st}:${wi}:${level}`, seen = (S.scSeen = S.scSeen || {})[key] || 0, full = sceneText(st, wi, level) || q.line;
+  const again = sagaOf(st).again, beat = seen ? again[(seen - 1 + wi * 3 + level) % again.length].replace(/\{q\}/g, q.title) : '';
+  S.scSeen[key] = seen + 1; save();
+  if (seen) $('#scKick').textContent = t('returnTo', { q: `${RN(wi)} · ${t('questN', { n: level + 1 })}` });
+  $('#scIntro').hidden = level !== 0 || !!seen; $('#scIntro').textContent = level === 0 && !seen ? SG().r[wi].intro : '';
+  $('#scText').textContent = seen ? beat : full;
+  $('#scRe').hidden = !seen;
+  $('#scRe').onclick = () => { $('#scText').textContent = full; $('#scRe').hidden = true; };
+  $('#scProg').hidden = !seen; $('#scProg').textContent = seen ? `${reqText(n, level)} · ${t('thBoards')}: ${played(n, level)}` : '';
   $('#scText').style.animation = 'none'; void $('#scText').offsetWidth; $('#scText').style.animation = '';
   $('#scGoal').textContent = '🧩 ' + q.line;
   $('#scGo').onclick = () => startGame(n, level, 'journey', seed, true);
@@ -2857,7 +3097,7 @@ function checkWin() {
   g.done = true;
   const stars = starsFor(g);
   const wi = wIdx(g.n);
-  const masterBefore = isMaster(wi);
+  const masterBefore = isMaster(wi), metBefore = reqMet(g.n, g.level);
   const openBefore = LEVELS.map((_, l) => levelOpen(wi, l)).concat(WORLDS.map((_, k) => worldOpen(k)));
   const reward = 5 + (g.level + 1) * (wIdx(g.n) + 1) * 3;
   g.reward = reward; g.stars = stars;
@@ -2877,7 +3117,16 @@ function checkWin() {
       : stars < r.stars ? t('notEnough', { s: '★'.repeat(r.stars), how: r.stars === 3 ? t('how3') : t('how2', { e: ERR2[g.n] }), r: reqText(g.n, g.level) })
       : t('progress', { r: reqText(g.n, g.level) });
   }
-  if (g.kind === 'journey' && !masterBefore && isMaster(wi)) winMapTo = [wi, 'master'];
+  const newMaster = g.kind === 'journey' && !masterBefore && isMaster(wi);
+  if (newMaster) winMapTo = [wi, 'master'];
+  // Story outcome when a quest is newly complete; praise every few journey wins.
+  let outcome = '', praise = '';
+  if (g.kind === 'journey') {
+    S.jw = (S.jw || 0) + 1;
+    const L = sagaLand(MS(), wi), met = !metBefore && reqMet(g.n, g.level);
+    if (met) outcome = L.w[g.level] || '';
+    if ((met && (g.level === 1 || g.level === 3)) || (!met && S.jw % 3 === 0)) { const pr = sagaOf(MS()).praise; praise = pr[(S.jw + wi) % pr.length].replace(/\{n\}/g, S.jw); }
+  }
   if (g.kind === 'daily' && g.day === today()) { const p = S.daily[g.day]; if (!p || p.stars < stars || p.time > g.time) S.daily[g.day] = { stars, time: g.time }; }
   save(); render();
   $('#wStars').innerHTML = '★'.repeat(stars) + `<i>${'★'.repeat(3 - stars)}</i>`;
@@ -2889,9 +3138,30 @@ function checkWin() {
   $('#wScene').innerHTML = stageArt(wi, 'w');
   $('#wQuest').hidden = g.kind !== 'journey';
   if (g.kind === 'journey') $('#wQuest').textContent = t('questDone', { q: quest(wi, g.level).title });
+  $('#wStory').hidden = !outcome; $('#wStory').textContent = outcome;
+  $('#wPraise').hidden = !praise; $('#wPraise').textContent = praise ? '🌟 ' + t('praiseH') + ' ' + praise : '';
   $('#wMap').hidden = g.kind !== 'journey';
   $('#wNext').textContent = nextLabel();
-  $('#mWin').hidden = false;
+  if (newMaster) showFinale(wi, () => { $('#mWin').hidden = false; });
+  else $('#mWin').hidden = false;
+}
+// Land finale: the gift, the strength the player showed, and the closing scene.
+function giftsHTML(st) {
+  return WORLDS.map((_, k) => { const L = sagaLand(st, k), ok = isMaster(k); return `<li class="${ok ? '' : 'no'}" title="${esc(ok ? L.gift : t('fogged'))}">${ok ? L.icon : '?'}</li>`; }).join('');
+}
+function showFinale(wi, then) {
+  const st = MS(), L = sagaLand(st, wi);
+  setWorld(WORLDS[wi].n);
+  $('#finKick').textContent = `${t('chapterN', { n: wi + 1 })} · ${RN(wi)}`;
+  $('#finIcon').textContent = L.icon;
+  $('#finName').textContent = `${t('gift')}: ${L.gift}`;
+  $('#finStr').textContent = `${t('strength')}: ${L.n}`;
+  $('#finText').textContent = L.fin;
+  $('#finMoral').textContent = L.m;
+  $('#finGifts').innerHTML = giftsHTML(st);
+  $('#finGo').onclick = () => { $('#mFin').hidden = true; then && then(); };
+  $('#mFin').hidden = false;
+  $('#finGo').focus();
 }
 function nextTarget() {
   const g = S.game, wi = wIdx(g.n);
