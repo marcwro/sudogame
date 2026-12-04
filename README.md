@@ -7,7 +7,9 @@ Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy, tryb
 - `src/app.html` — interfejs gry (HTML, CSS, JS). Miejsce `/*ENGINE*/` wypełnia build.
 - `src/story.js` — nazwy krain i zadań we wszystkich językach.
 - `src/saga.js` — fabuła trzech stylów (Bajka, Fantasy, Cyberpunk): sceny przed zadaniem, skutki po zadaniu, nowe wydarzenia przy powtórkach, pochwały, finał krainy z darem.
-- `src/map.js`, `src/detail.js`, `src/art-*.js` — malowane mapy i szczegóły krain.
+- `src/map.js` — mapy podróży: trasa, węzły, podpisy (SVG) na malowanym tle.
+- `tools/paintmap.py` — maluje tła map (`www/maps/*.webp`) dla 3 stylów: `python3 tools/paintmap.py fantasy kids cyber` (numpy, pillow, scipy). Nowa kraina = nowy przepis w `fantasy_lands()`, `kids_lands()`, `cyber_lands()`.
+- `src/detail.js`, `src/art-*.js` — starsze wektorowe szczegóły (zapas, gdy brak obrazu).
 - `build.py` — buduje `www/index.html` (pełna aplikacja PWA) i `dist/sudokrok.html` (wersja do podglądu).
 - `www/` — gotowa aplikacja: `index.html`, `manifest.json`, `sw.js` (offline), `icon.svg`.
 

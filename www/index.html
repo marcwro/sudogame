@@ -1609,7 +1609,9 @@ function overviewSVG(st, u, mini) {
   const isl = islandPath(r);
   const avoid = OV.map(p => p).concat(route.filter((_, i) => i % 2 === 0));
   let s = '';
-  if (st === 'kids') {
+  const ras = hasRaster(st, 'over');
+  if (ras) s += `<image href="maps/${st}-over.webp" x="0" y="0" width="600" height="800" preserveAspectRatio="none"/>`;
+  else if (st === 'kids') {
     s += `<defs><linearGradient id="${u}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16206a"/><stop offset=".16" stop-color="#3a5bd9"/><stop offset=".3" stop-color="#9fdcff"/><stop offset="1" stop-color="#7cc8f0"/></linearGradient><clipPath id="${u}cl"><path d="${isl}"/></clipPath></defs>`;
     s += `<rect width="600" height="800" fill="url(#${u}sky)"/>` + dots(r, 60, [0, 0, 600, 140], '#fff', 1.4, 1);
     s += Array.from({ length: 34 }, () => { const x = r() * 580, y = 230 + r() * 560; return `<path d="M${f1(x)} ${f1(y)}q5 -4 10 0t10 0" stroke="#fff" stroke-opacity=".55" fill="none" stroke-width="2"/>`; }).join('');
@@ -1641,7 +1643,7 @@ function overviewSVG(st, u, mini) {
     for (let y = 194; y < 800; y += 34) for (let x = 14; x < 600; x += 34) if (r() < 0.7) s += `<rect x="${x}" y="${y}" width="${f1(10 + r() * 16)}" height="${f1(10 + r() * 16)}" fill="#0c1426" stroke="#1a2a48"/>`;
     s += OV.slice(0, 6).map(([x, y], wi) => { const a = ACC.cyber[wi]; return `<rect x="${x - 95}" y="${y - 62}" width="190" height="124" rx="18" fill="${a}" fill-opacity=".07" stroke="${a}" stroke-width="2"/><rect x="${x - 95}" y="${y - 62}" width="190" height="124" rx="18" fill="none" stroke="${a}" stroke-width="10" stroke-opacity=".12"/>`; }).join('');
   }
-  s = paintWrap(st, u, s, 600, 800, true);
+  if (!ras) s = paintWrap(st, u, s, 600, 800, true);
   // route
   const rs = { kids: ['#fff', 8, '2 14', '#f6e7bf', 12], fantasy: ['#e9dcb4', 3, '8 7', '#f3e6c4', 4], cyber: ['#00e5ff', 3, '', '#00e5ff', 3] }[st];
   s += `<path d="${dPath(route)}" fill="none" stroke="${rs[0]}" stroke-opacity=".45" stroke-width="${rs[1]}" stroke-linecap="round" stroke-dasharray="${rs[2] || '3 9'}"/>`;
@@ -1650,7 +1652,7 @@ function overviewSVG(st, u, mini) {
   const lift = [];
   OV.forEach(([x, y], wi) => {
     const fresh0 = !mini && open[wi] && !seen.includes(wi);
-    if (open[wi] || fresh0) s += LM[st][wi](x, y);
+    if ((open[wi] || fresh0) && !ras) s += LM[st][wi](x, y);
     const name = esc(RN(wi)), n = WORLDS[wi].n, a = ACC[st][wi], cls = { kids: 'k', fantasy: 'f', cyber: 'c' }[st];
     const lab = `<text class="mlab ${cls}" x="${x}" y="${y + 66}" text-anchor="middle" fill="${st === 'cyber' ? a : st === 'fantasy' ? '#f3e6c4' : '#1b1d3a'}">${open[wi] ? name : esc(t('fogged'))}</text><text class="msub ${cls}" x="${x}" y="${y + 86}" text-anchor="middle" fill="${st === 'cyber' ? '#9fb7d6' : st === 'fantasy' ? '#e9dcb4' : '#3a3d5c'}">${n}×${n}${open[wi] && !nextGoal(wi) ? ' ★' : ''}</text>`;
     const fresh = !mini && open[wi] && !seen.includes(wi);
@@ -1702,7 +1704,30 @@ function landBase(wi) {
   return { route, branch, avoid: route.concat(branch, DN, [CROWN, GATE], lab) };
 }
 
+// Painted raster backgrounds (tools/paintmap.py -> www/maps/<style>-<land>.webp).
+// SVG keeps the route, nodes and labels on top, so they stay crisp and clickable.
+const RASTER = { fantasy: [0, 1, 2, 3, 4, 5, 6, 'over'], kids: [0, 1, 2, 3, 4, 5, 6, 'over'], cyber: [0, 1, 2, 3, 4, 5, 6, 'over'] };
+const hasRaster = (st, wi) => (RASTER[st] || []).includes(wi);
+function rasterLand(st, wi, u, mini) {
+  const { route, branch } = landBase(wi), n = WORLDS[wi].n, ink = '#3b2f1e';
+  let s = `<image href="maps/${st}-${wi}.webp" x="0" y="0" width="600" height="900" preserveAspectRatio="none"/>`;
+  const road = pts => {
+    const d = dPath(pts);
+    if (st === 'fantasy') return `<path d="${d}" fill="none" stroke="#f1e2bb" stroke-opacity=".55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7a5a32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d9bf8a" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round"/>`;
+    if (st === 'kids') return `<path d="${d}" fill="none" stroke="#c9a76a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f6e7bf" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+    const a = ACC.cyber[wi];
+    return `<path d="${d}" fill="none" stroke="${a}" stroke-width="16" stroke-opacity=".18" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  };
+  s += road(route) + (branch.length ? road(branch) : '');
+  if (st === 'fantasy' && !mini) {
+    s += `<g><rect x="16" y="16" width="300" height="88" fill="#efe0b8" stroke="${ink}" stroke-width="2.4"/><rect x="22" y="22" width="288" height="76" fill="none" stroke="${ink}"/><text class="mcart" x="166" y="60" text-anchor="middle">${esc(RN(wi))}</text><text class="mcap" x="166" y="84" text-anchor="middle">${esc(t('chapterN', { n: wi + 1 }))} · ${n}×${n}</text></g>`;
+    s += at(540, 842, 0.85, F.compass('#f3e6c4', '#c9a227'));
+  }
+  return s;
+}
+
 function landSVG(st, wi, u, mini) {
+  if (hasRaster(st, wi)) return rasterLand(st, wi, u, mini);
   const r = rng(wi * 7919 + st.length * 131 + 3), { route, branch, avoid } = landBase(wi);
   const a = ACC[st][wi], n = WORLDS[wi].n;
   let s = '';
