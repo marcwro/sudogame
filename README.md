@@ -2,6 +2,8 @@
 
 Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy, tryb kolorów, wyzwanie dnia.
 
+**Zaczynasz nową rozmowę lub pracę z innym agentem? Najpierw przeczytaj [KONTEKST.md](KONTEKST.md).** Zawiera zasady, decyzje, stan gry i otwarte sprawy.
+
 ## Pliki
 - `src/engine.js` — generator plansz i solvery (bez DOM). Test: `node -e "require('./src/engine.js')"`.
 - `src/app.html` — znaczniki HTML interfejsu. Build wstawia tu style, logikę i moduły.
@@ -9,8 +11,8 @@ Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy, tryb
 - `src/app.js` — logika interfejsu: stan gry, plansza, sklep, mapa. Miejsca `/*ENGINE*/`, `/*I18N*/`, `/*STORY*/`, `/*MAP*/` wypełnia build.
 - `src/i18n.js` — teksty interfejsu w 15 językach.
 - `src/story.js` — nazwy krain i zadań we wszystkich językach.
-- `src/saga-cyber.js` — fabuła Cyberpunka z dialogami (obsada w `SAGA_CAST`).
-- `src/saga.js` — fabuła trzech stylów (Bajka, Fantasy, Cyberpunk): sceny przed zadaniem, skutki po zadaniu, nowe wydarzenia przy powtórkach, pochwały, finał krainy z darem.
+- `src/saga-kids.js`, `src/saga-fantasy.js`, `src/saga-cyber.js` — teksty fabuły trzech stylów z dialogami (obsada w `SAGA_CAST`).
+- `src/saga.js` — łączy fabułę z grą (bez tekstów).
 - `src/map.js` — mapy podróży: trasa, węzły, podpisy (SVG) na malowanym tle.
 - `tools/paintmap.py` — maluje tła map (`www/maps/*.webp`) dla 3 stylów: `python3 tools/paintmap.py fantasy kids cyber` (numpy, pillow, scipy). Nowa kraina = nowy przepis w `fantasy_lands()`, `kids_lands()`, `cyber_lands()`.
 - `src/detail.js`, `src/art-*.js` — starsze wektorowe szczegóły (zapas, gdy brak obrazu).
