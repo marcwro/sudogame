@@ -146,7 +146,7 @@ Po każdej zmianie sprawdź ręcznie lub w Playwright:
 - wszystkie trzy style, po polsku i w innym języku,
 - po zmianie silnika: jedno rozwiązanie dla wszystkich 35 kombinacji rozmiaru i poziomu.
 
-Wynik z 2026-12-22: `www/index.html` zgadza się ze źródłami. 35 z 35 plansz miało jedno rozwiązanie. Plansze były kwadratowe, bez przewijania i bez błędów na obu ekranach. Wersja sklepowa ukrywała przycisk Admin. Tego dnia nie sprawdzono wszystkich stylów ani aplikacji mobilnych.
+Wynik z 2026-12-22, na commicie `cc79231` (przed PR #3): `www/index.html` zgadza się ze źródłami. 35 z 35 plansz miało jedno rozwiązanie. Plansze były kwadratowe, bez przewijania i bez błędów na obu ekranach. Wersja sklepowa ukrywała przycisk Admin. Tego dnia nie sprawdzono wszystkich stylów ani aplikacji mobilnych.
 
 ### Nowa kraina
 Dodaj ją w: `WORLDS`, `MAX_NODES`, `THEMES`, `ERR2`, `scene()`, `LAYOUT`, każdym stylu i języku `saga-*.js`, `story.js`, nazwach `w` w `i18n.js`, przepisach w `paintmap.py` oraz `RASTER`. Potem wygeneruj tła.
@@ -169,7 +169,7 @@ Dodaj ją w: `WORLDS`, `MAX_NODES`, `THEMES`, `ERR2`, `scene()`, `LAYOUT`, każd
 1. Utwórz produkt `premium` (jednorazowy, niezużywalny) w Play Console i App Store Connect. Sprawdź prawdziwy zakup: licencja testowa w Google Play, Sandbox w App Store.
 2. Zbuduj aplikację na iOS (Mac z Xcode) i przetestuj obie aplikacje na prawdziwym telefonie.
 3. Sprawdź tłumaczenia z native speakerem (także nowe teksty sklepu).
-4. Opisz graczom, że po zmianie konta w sklepie trzeba użyć „Przywróć zakup”.
+4. Opisz graczom, że Premium należy do konta w sklepie. Po zmianie konta może się wyłączyć. Gdy nie wróci samo, należy użyć „Przywróć zakup”. (Gra sprawdza zakup przy starcie i po każdym powrocie do niej. Na prawdziwym urządzeniu tego nie sprawdzono.)
 5. Opcjonalnie w CI: przypięcie akcji do SHA i sprawdzenie, czy `www/index.html` zgadza się ze źródłami (uwagi z przeglądu PR #3).
 
 Zrobione w PR #3 (22.12.2026): prawdziwy zakup Premium zamiast symulacji, usunięte reklamy, „Klub” i paczki monet, czcionki w aplikacji (gra nie łączy się z Google Fonts), nowe id aplikacji.
