@@ -26,7 +26,7 @@ Sudoku od 4×4 do 25×25, 5 poziomów trudności, "Podróż" przez światy, tryb
 3. Otwórz http://localhost:8080
 
 ## Aplikacja na telefon (Capacitor 9)
-Projekt mobilny jest gotowy: foldery `android/` i `ios/`, plik `capacitor.config.ts` (id aplikacji `pl.sudokuascent.app`).
+Projekt mobilny jest gotowy: foldery `android/` i `ios/`, plik `capacitor.config.json` (id aplikacji `pl.sudokuascent.app`).
 Wymagania: Node.js 24+, Android Studio (Android), Mac z Xcode (iOS).
 
 1. `npm install`
