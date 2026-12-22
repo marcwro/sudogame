@@ -1,4 +1,4 @@
-package pl.sudokrok.app;
+package pl.sudokuascent.app;
 
 import com.getcapacitor.BridgeActivity;
 

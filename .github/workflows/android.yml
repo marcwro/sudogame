@@ -1,0 +1,30 @@
+# Builds the Android app on every change.
+# Test APK (Admin button, simulated purchase): Actions > latest run > Artifacts.
+name: Android
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - name: Test build (APK)
+        run: npm run sync && cd android && bash ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sudoku-ascent-test-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Store build compiles (unsigned AAB)
+        run: npm run release && cd android && bash ./gradlew bundleRelease --no-daemon
