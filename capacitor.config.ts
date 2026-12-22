@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'pl.sudokrok.app',
+  appId: 'pl.sudokuascent.app',
   appName: 'Sudoku Ascent',
   webDir: 'www'
 };

@@ -1,8 +1,6 @@
 <title>Sudoku Ascent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f8b8d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chakra+Petch:wght@600;700&family=Cinzel:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /*STYLE*/
 </style>
@@ -74,7 +72,7 @@
   <p class="wpraise" id="wPraise" hidden></p>
   <p class="note" id="wInfo"></p>
   <p class="wprog" id="wProg"></p>
-  <div class="row"><button class="btn" id="wDouble" data-t="double"></button><button class="btn main" id="wNext"></button></div>
+  <div class="row"><button class="btn main" id="wNext"></button></div>
   <div class="row"><button class="btn" id="wMap" data-t="map"></button><button class="btn" id="wClose" data-t="close"></button></div>
 </div></div>
 
@@ -105,17 +103,11 @@
 <div class="modal" id="mShop" hidden><div class="sheet">
   <h2 data-t="shop"></h2>
   <p class="note" id="shopMsg"></p>
-  <div class="prod"><b data-t="premiumName"></b><p data-t="premiumDesc"></p><div class="price"><span class="pr" data-p="1"></span><button class="btn main" data-buy="premium" data-t="buy"></button></div></div>
-  <div class="prod"><b data-t="clubName"></b><p data-t="clubDesc"></p><div class="price"><span><span class="pr" data-p="2"></span> <span data-t="perMonth"></span></span><button class="btn" data-buy="club" data-t="subscribe"></button></div></div>
-  <div class="prod"><b data-t="coinsName"></b><p data-t="coinsDesc"></p><div class="price"><span class="pr" data-p="3"></span><button class="btn" data-buy="coins" data-t="buy"></button></div></div>
-  <div class="prod"><b data-t="freeCoins"></b><p data-t="freeCoinsDesc"></p><div class="price"><span data-t="free"></span><button class="btn" data-buy="ad" data-t="watch"></button></div></div>
-  <p class="note" data-t="demoNote"></p>
+  <div class="prod"><b data-t="premiumName"></b><p data-t="premiumDesc"></p><div class="price"><span id="premPrice"></span><button class="btn main" id="buyPremium" data-t="buy"></button></div></div>
+  <p class="note" data-t="shopNote"></p>
+  <p class="note" id="demoNote" data-t="demoNote" hidden></p>
+  <button class="btn" id="restoreBtn" data-t="restore"></button>
   <button class="btn" id="shopClose" data-t="close"></button>
-</div></div>
-
-<div class="modal" id="mAd" hidden><div class="sheet">
-  <div class="adbox" id="adBox" data-t="adBox"></div>
-  <p class="note" id="adTxt"></p>
 </div></div>
 
 <div class="mapv" id="mapV" hidden>

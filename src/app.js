@@ -67,6 +67,7 @@ function scene(wi, uid, align) {
 /*I18N*/
 /*STORY*/
 /*MAP*/
+/*SHOP*/
 let LANG = 'en';
 function t(k, v) {
   let s = (STR[LANG] && STR[LANG][k] !== undefined ? STR[LANG][k] : STR.en[k]);
@@ -80,16 +81,12 @@ function pickLang() {
   for (const l of (navigator.languages || [navigator.language || 'en'])) { const c = String(l).slice(0, 2).toLowerCase(); if (STR[c]) return c; }
   return 'en';
 }
-function price(i) {
-  const p = PRICES[LANG] || PRICES.def;
-  try { return new Intl.NumberFormat(LANG, { style: 'currency', currency: p[0] }).format(p[i]); } catch (e) { return p[i] + ' ' + p[0]; }
-}
 function applyLang() {
   LANG = pickLang();
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split(':'); el.setAttribute(a, t(k)); });
-  document.querySelectorAll('.pr').forEach(el => { el.textContent = price(+el.dataset.p); });
+  drawShop();
   $('#langSel').innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
   $('#langSel').value = LANG;
   $('#rulesBody').innerHTML = LEVELS.map((L, l) => `<tr><td>${LV(l)}</td><td>${REQ[l].boards}</td><td style="color:var(--gold)">${'★'.repeat(REQ[l].stars)}</td><td>${l < 4 ? LV(l + 1) : t('masterTitle')}</td></tr>`).join('');
@@ -428,8 +425,6 @@ function checkWin() {
   $('#wStars').innerHTML = '★'.repeat(stars) + `<i>${'★'.repeat(3 - stars)}</i>`;
   $('#wTitle').textContent = t(stars === 3 ? 'perfect' : 'bravo');
   $('#wInfo').textContent = t('winInfo', { w: `${RN(wi)} ${g.n}×${g.n}`, L: LV(g.level), t: fmt(g.time), m: g.mistakes, h: g.hints, c: reward });
-  $('#wDouble').hidden = S.premium;
-  $('#wDouble').disabled = false;
   $('#wProg').textContent = progTxt;
   $('#wScene').innerHTML = stageArt(wi, 'w');
   $('#wQuest').hidden = g.kind !== 'journey';
@@ -472,13 +467,7 @@ function nextLabel() {
   return n === g.n && l === g.level ? t('again', { L: LV(l) }) : t('nextTo', { s: `${n}×${n}`, L: LV(l) });
 }
 
-function showAd(done) {
-  if (S.premium) { done(); return; }
-  closeModals(); $('#mAd').hidden = false;
-  let sec = 3; $('#adTxt').textContent = t('adIn', { t: sec });
-  const iv = setInterval(() => { sec--; $('#adTxt').textContent = sec > 0 ? t('adIn', { t: sec }) : t('adDone'); if (sec <= 0) { clearInterval(iv); $('#mAd').hidden = true; done(); } }, 1000);
-}
-function openShop(msg) { closeModals(); $('#shopMsg').textContent = msg || t('shopDefault'); $('#shopMsg').hidden = false; $('#mShop').hidden = false; }
+function openShop(msg) { closeModals(); $('#shopMsg').textContent = msg || t('shopDefault'); $('#shopMsg').hidden = false; $('#mShop').hidden = false; drawShop(); if (!SHOP.product) loadProduct(); }
 function closeModals() { document.querySelectorAll('.modal').forEach(m => m.hidden = true); }
 function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
@@ -518,17 +507,11 @@ $('#fpGo').onclick = () => startGame(+$('#fpSize').value, +$('#fpLevel').value, 
 $('#shopBtn').onclick = () => openShop();
 $('#coinsBtn').onclick = () => openShop(t('coinsInfo'));
 $('#shopClose').onclick = closeModals;
-$('#mShop').addEventListener('click', e => {
-  const b = e.target.closest('[data-buy]'); if (!b) return;
-  const it = b.dataset.buy;
-  if (it === 'premium' || it === 'club') { S.premium = true; save(); closeModals(); render(); toast(t('premiumOn')); }
-  if (it === 'coins') { S.coins += 300; save(); closeModals(); render(); toast(t('coinsAdded', { n: 300 })); }
-  if (it === 'ad') showAd(() => { S.coins += 25; save(); render(); toast(t('adCoins')); });
-});
-$('#wDouble').onclick = () => { const g = S.game; showAd(() => { S.coins += g.reward; save(); render(); toast(t('doubled', { n: g.reward })); $('#mWin').hidden = false; $('#wDouble').disabled = true; }); };
+$('#buyPremium').onclick = buyPremium;
+$('#restoreBtn').onclick = restorePremium;
 $('#wNext').onclick = () => { const [n, l, k] = nextTarget(); startGame(n, l, k); };
 $('#wClose').onclick = closeModals;
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m && m.id !== 'mAd') m.hidden = true; }));
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.hidden = true; }));
 
 document.addEventListener('keydown', e => {
   if (!$('#mapV').hidden) { if (e.key === 'Escape') closeMap(); return; }
@@ -555,6 +538,7 @@ function start(data) {
   else startGame(4, 0, 'journey', undefined, true);
   if (!DEV) S.admin = false;
   $('#mAdmin').classList.toggle('on', !!S.admin); $('#admBadge').hidden = !S.admin;
+  startShop();
   if (!S.intro) { S.intro = true; save(); openMap(undefined, 'over'); }
 }
 window.claude?.hot?.snapshot?.(() => S);

@@ -12,9 +12,28 @@
 <title>Sudoku Ascent</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#0f8b8d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chakra+Petch:wght@600;700&family=Cinzel:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+/* Fonts ship with the game (www/fonts, SIL Open Font License), so it never calls a font server. */
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-devanagari-800-normal.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-thai-600-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(fonts/chakra-petch-thai-700-normal.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(fonts/chakra-petch-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fonts/nunito-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE occasion: a calm, friendly puzzle game for all ages
    IDEA a trail map of growing boards, each world with its own colour, from 4x4 to 25x25
    PICTURE the live board, framed in the current world's colour
@@ -167,7 +186,6 @@ h1{font:800 clamp(26px,4vw,36px)/1.05 "Baloo 2",system-ui,sans-serif;letter-spac
 .dl:not(.nar){padding-left:4px}
 @media (prefers-reduced-motion:reduce){.sctext,.dl{animation:none}}
 .note{font-size:13px;color:var(--muted);margin:0}
-.adbox{aspect-ratio:16/9;border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel) 0 14px,var(--peer) 14px 28px);display:grid;place-items:center;font-weight:800;text-align:center;padding:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;z-index:20;max-width:90vw}
 @media(pointer:coarse){.hintline{display:none}}
 button,.c{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -331,7 +349,7 @@ body.noscroll{overflow:hidden}
   <p class="wpraise" id="wPraise" hidden></p>
   <p class="note" id="wInfo"></p>
   <p class="wprog" id="wProg"></p>
-  <div class="row"><button class="btn" id="wDouble" data-t="double"></button><button class="btn main" id="wNext"></button></div>
+  <div class="row"><button class="btn main" id="wNext"></button></div>
   <div class="row"><button class="btn" id="wMap" data-t="map"></button><button class="btn" id="wClose" data-t="close"></button></div>
 </div></div>
 
@@ -362,17 +380,11 @@ body.noscroll{overflow:hidden}
 <div class="modal" id="mShop" hidden><div class="sheet">
   <h2 data-t="shop"></h2>
   <p class="note" id="shopMsg"></p>
-  <div class="prod"><b data-t="premiumName"></b><p data-t="premiumDesc"></p><div class="price"><span class="pr" data-p="1"></span><button class="btn main" data-buy="premium" data-t="buy"></button></div></div>
-  <div class="prod"><b data-t="clubName"></b><p data-t="clubDesc"></p><div class="price"><span><span class="pr" data-p="2"></span> <span data-t="perMonth"></span></span><button class="btn" data-buy="club" data-t="subscribe"></button></div></div>
-  <div class="prod"><b data-t="coinsName"></b><p data-t="coinsDesc"></p><div class="price"><span class="pr" data-p="3"></span><button class="btn" data-buy="coins" data-t="buy"></button></div></div>
-  <div class="prod"><b data-t="freeCoins"></b><p data-t="freeCoinsDesc"></p><div class="price"><span data-t="free"></span><button class="btn" data-buy="ad" data-t="watch"></button></div></div>
-  <p class="note" data-t="demoNote"></p>
+  <div class="prod"><b data-t="premiumName"></b><p data-t="premiumDesc"></p><div class="price"><span id="premPrice"></span><button class="btn main" id="buyPremium" data-t="buy"></button></div></div>
+  <p class="note" data-t="shopNote"></p>
+  <p class="note" id="demoNote" data-t="demoNote" hidden></p>
+  <button class="btn" id="restoreBtn" data-t="restore"></button>
   <button class="btn" id="shopClose" data-t="close"></button>
-</div></div>
-
-<div class="modal" id="mAd" hidden><div class="sheet">
-  <div class="adbox" id="adBox" data-t="adBox"></div>
-  <p class="note" id="adTxt"></p>
 </div></div>
 
 <div class="mapv" id="mapV" hidden>
@@ -660,19 +672,18 @@ en: {
   rules: 'Unlock rules', thLevel: 'Level', thBoards: 'Boards', thStars: 'Min. stars', thOpens: 'Opens',
   rulesNote: 'Stars: ★★★ no mistakes and no hints. ★★ at most 1 hint and a few mistakes (1 on 4×4, 2 on 9×9, 4 on 16×16, 6 on 25×25). ★ any other win. Boards 12×12 and bigger need 1 board less. A new world opens only after you become Master of the previous world (all 5 quests). Only Journey boards count.',
   freePlay: 'Free play', freeDesc: 'Any size and level, no locks.', size: 'Size', level: 'Level', newBoard: 'New board',
-  double: 'Double coins (ad)', next: 'Next', close: 'Close',
+  next: 'Next', close: 'Close',
   shopDefault: 'Support the game and unlock more.',
-  premiumName: 'Premium forever', premiumDesc: 'No ads, free hints, the 25×25 Space world, themes.',
-  clubName: 'Ascent Club', clubDesc: 'Everything in Premium plus a weekly tournament and new themes.', perMonth: '/ month',
-  coinsName: 'Bag of 300 coins', coinsDesc: 'For hints. You also earn coins by winning.',
-  freeCoins: 'Free coins', freeCoinsDesc: 'Watch a short ad and get 25 coins.',
-  buy: 'Buy', subscribe: 'Subscribe', watch: 'Watch',
-  demoNote: 'This is a prototype. Payments and ads are simulated. Nothing will be charged.',
-  adBox: 'A video ad will play here (simulated)', adIn: 'Reward in {t} s…', adDone: 'Done!',
-  premiumNeeded: 'The {w} 25×25 world is Premium. In the prototype the purchase is free.',
-  noCoins: 'Not enough coins for a hint. Watch an ad or buy coins.',
+  premiumName: 'Premium forever', premiumDesc: 'Free hints and the 25×25 Space world.',
+  buy: 'Buy',
+  demoNote: 'Test version: the purchase is simulated. Nothing will be charged.',
+  shopNote: 'One payment, forever. No subscription and no ads.', restore: 'Restore purchase',
+  restoreNone: 'No earlier purchase was found on this store account.', buyFail: 'The purchase was not completed. You can try again.',
+  buyPending: 'The payment is pending. Premium turns on when the store confirms it.', storeOff: 'The store is not available right now. Check your connection and try again.',
+  premiumNeeded: 'The {w} 25×25 world is part of Premium.',
+  noCoins: 'Not enough coins for a hint. You earn coins for every finished board. With Premium, hints are free.',
   coinsInfo: 'You spend coins on hints. You earn them for every finished board.',
-  premiumOn: 'Premium active (simulated). Ads are off.', coinsAdded: '+{n} coins (simulated).', adCoins: '+25 coins for the ad.', doubled: '+{n} coins. Doubled!',
+  premiumOn: 'Premium is on. Thank you!',
   kDaily: 'Daily challenge', kJourney: 'Journey', kFree: 'Free play',
   tip: '{L}. Finished: {p}. Condition: {r}.', master: 'Master', masterTitle: 'World Master',
   locked: 'Locked. Open level {L} in the {w} world.', toLevel: 'To {L}', toMaster: 'To World Master', goal: '{what}: {r} in {L}.',
@@ -700,19 +711,18 @@ pl: {
   rules: 'Zasady odblokowania', thLevel: 'Poziom', thBoards: 'Plansze', thStars: 'Min. gwiazdek', thOpens: 'Otwiera',
   rulesNote: 'Gwiazdki: ★★★ bez błędów i podpowiedzi. ★★ najwyżej 1 podpowiedź i kilka błędów (1 na 4×4, 2 na 9×9, 4 na 16×16, 6 na 25×25). ★ każda inna wygrana. Plansze 12×12 i większe wymagają o 1 planszę mniej. Nowy świat otwiera się dopiero, gdy zostaniesz Mistrzem poprzedniego świata (wszystkie 5 zadań). Liczą się tylko plansze z Podróży.',
   freePlay: 'Gra swobodna', freeDesc: 'Dowolny rozmiar i poziom, bez blokad.', size: 'Rozmiar', level: 'Poziom', newBoard: 'Nowa plansza',
-  double: 'Podwój monety (reklama)', next: 'Dalej', close: 'Zamknij',
+  next: 'Dalej', close: 'Zamknij',
   shopDefault: 'Wesprzyj grę i odblokuj więcej.',
-  premiumName: 'Premium na zawsze', premiumDesc: 'Bez reklam, darmowe podpowiedzi, świat Kosmos 25×25, motywy.',
-  clubName: 'Klub Ascent', clubDesc: 'Wszystko z Premium plus co tydzień turniej i nowe motywy.', perMonth: '/ mies.',
-  coinsName: 'Worek 300 monet', coinsDesc: 'Na podpowiedzi. Monety zdobywasz też za wygrane.',
-  freeCoins: 'Darmowe monety', freeCoinsDesc: 'Obejrzyj krótką reklamę i dostań 25 monet.',
-  buy: 'Kup', subscribe: 'Subskrybuj', watch: 'Obejrzyj',
-  demoNote: 'To prototyp. Płatności i reklamy są symulowane. Nic nie zostanie pobrane.',
-  adBox: 'Tu będzie reklama wideo (symulacja)', adIn: 'Nagroda za {t} s…', adDone: 'Gotowe!',
-  premiumNeeded: 'Świat {w} 25×25 jest w Premium. W prototypie zakup jest darmowy.',
-  noCoins: 'Za mało monet na podpowiedź. Obejrzyj reklamę albo kup monety.',
+  premiumName: 'Premium na zawsze', premiumDesc: 'Darmowe podpowiedzi i świat Kosmos 25×25.',
+  buy: 'Kup',
+  demoNote: 'Wersja testowa: zakup jest symulowany. Nic nie zostanie pobrane.',
+  shopNote: 'Jedna płatność, na zawsze. Bez subskrypcji i bez reklam.', restore: 'Przywróć zakup',
+  restoreNone: 'Na tym koncie w sklepie nie ma wcześniejszego zakupu.', buyFail: 'Zakup nie został ukończony. Możesz spróbować ponownie.',
+  buyPending: 'Płatność oczekuje. Premium włączy się, gdy sklep ją potwierdzi.', storeOff: 'Sklep jest teraz niedostępny. Sprawdź połączenie i spróbuj ponownie.',
+  premiumNeeded: 'Świat {w} 25×25 jest częścią Premium.',
+  noCoins: 'Za mało monet na podpowiedź. Monety zdobywasz za każdą ukończoną planszę. W Premium podpowiedzi są darmowe.',
   coinsInfo: 'Monety wydajesz na podpowiedzi. Zdobywasz je za każdą ukończoną planszę.',
-  premiumOn: 'Premium aktywne (symulacja). Reklamy wyłączone.', coinsAdded: 'Dodano monety: {n} (symulacja).', adCoins: '+25 monet za reklamę.', doubled: '+{n} monet. Podwojone!',
+  premiumOn: 'Premium jest włączone. Dziękujemy!',
   kDaily: 'Wyzwanie dnia', kJourney: 'Podróż', kFree: 'Gra swobodna',
   tip: '{L}. Ukończone: {p}. Warunek: {r}.', master: 'Mistrz', masterTitle: 'Mistrz świata',
   locked: 'Zablokowany. Otwórz poziom {L} w świecie {w}.', toLevel: 'Do poziomu {L}', toMaster: 'Do tytułu Mistrz świata', goal: '{what}: {r} w poziomie {L}.',
@@ -740,19 +750,18 @@ es: {
   rules: 'Reglas de desbloqueo', thLevel: 'Nivel', thBoards: 'Tableros', thStars: 'Mín. estrellas', thOpens: 'Abre',
   rulesNote: 'Estrellas: ★★★ sin errores ni pistas. ★★ como máximo 1 pista y pocos errores (1 en 4×4, 2 en 9×9, 4 en 16×16, 6 en 25×25). ★ cualquier otra victoria. Los tableros de 12×12 o más necesitan 1 tablero menos. Un mundo nuevo se abre solo cuando eres Maestro del mundo anterior (las 5 misiones). Solo cuentan los tableros del Viaje.',
   freePlay: 'Juego libre', freeDesc: 'Cualquier tamaño y nivel, sin bloqueos.', size: 'Tamaño', level: 'Nivel', newBoard: 'Nuevo tablero',
-  double: 'Doblar monedas (anuncio)', next: 'Siguiente', close: 'Cerrar',
+  next: 'Siguiente', close: 'Cerrar',
   shopDefault: 'Apoya el juego y desbloquea más.',
-  premiumName: 'Premium para siempre', premiumDesc: 'Sin anuncios, pistas gratis, el mundo Espacio 25×25, temas.',
-  clubName: 'Club Ascent', clubDesc: 'Todo lo de Premium más un torneo semanal y temas nuevos.', perMonth: '/ mes',
-  coinsName: 'Bolsa de 300 monedas', coinsDesc: 'Para pistas. También ganas monedas al ganar.',
-  freeCoins: 'Monedas gratis', freeCoinsDesc: 'Mira un anuncio corto y recibe 25 monedas.',
-  buy: 'Comprar', subscribe: 'Suscribirse', watch: 'Ver',
-  demoNote: 'Esto es un prototipo. Los pagos y anuncios son simulados. No se cobrará nada.',
-  adBox: 'Aquí se verá un anuncio en vídeo (simulado)', adIn: 'Recompensa en {t} s…', adDone: '¡Listo!',
-  premiumNeeded: 'El mundo {w} 25×25 es Premium. En el prototipo la compra es gratis.',
-  noCoins: 'No tienes monedas suficientes para una pista. Mira un anuncio o compra monedas.',
+  premiumName: 'Premium para siempre', premiumDesc: 'Pistas gratis y el mundo Espacio 25×25.',
+  buy: 'Comprar',
+  demoNote: 'Versión de prueba: la compra es simulada. No se cobrará nada.',
+  shopNote: 'Un solo pago, para siempre. Sin suscripción y sin anuncios.', restore: 'Restaurar compra',
+  restoreNone: 'No hay ninguna compra anterior en esta cuenta de la tienda.', buyFail: 'La compra no se completó. Puedes intentarlo de nuevo.',
+  buyPending: 'El pago está pendiente. Premium se activará cuando la tienda lo confirme.', storeOff: 'La tienda no está disponible ahora. Comprueba la conexión e inténtalo de nuevo.',
+  premiumNeeded: 'El mundo {w} 25×25 forma parte de Premium.',
+  noCoins: 'No tienes monedas suficientes para una pista. Ganas monedas con cada tablero terminado. Con Premium, las pistas son gratis.',
   coinsInfo: 'Gastas monedas en pistas. Las ganas con cada tablero terminado.',
-  premiumOn: 'Premium activo (simulado). Anuncios desactivados.', coinsAdded: '+{n} monedas (simulado).', adCoins: '+25 monedas por el anuncio.', doubled: '+{n} monedas. ¡Doblado!',
+  premiumOn: 'Premium está activo. ¡Gracias!',
   kDaily: 'Reto diario', kJourney: 'Viaje', kFree: 'Juego libre',
   tip: '{L}. Terminados: {p}. Condición: {r}.', master: 'Maestro', masterTitle: 'Maestro del mundo',
   locked: 'Bloqueado. Abre el nivel {L} en el mundo {w}.', toLevel: 'Hacia {L}', toMaster: 'Hacia Maestro del mundo', goal: '{what}: {r} en {L}.',
@@ -780,19 +789,18 @@ pt: {
   rules: 'Regras de desbloqueio', thLevel: 'Nível', thBoards: 'Tabuleiros', thStars: 'Mín. estrelas', thOpens: 'Abre',
   rulesNote: 'Estrelas: ★★★ sem erros e sem dicas. ★★ no máximo 1 dica e poucos erros (1 no 4×4, 2 no 9×9, 4 no 16×16, 6 no 25×25). ★ qualquer outra vitória. Tabuleiros 12×12 ou maiores exigem 1 tabuleiro a menos. Um novo mundo só abre quando você se torna Mestre do mundo anterior (as 5 missões). Só contam tabuleiros da Jornada.',
   freePlay: 'Jogo livre', freeDesc: 'Qualquer tamanho e nível, sem bloqueios.', size: 'Tamanho', level: 'Nível', newBoard: 'Novo tabuleiro',
-  double: 'Dobrar moedas (anúncio)', next: 'Próximo', close: 'Fechar',
+  next: 'Próximo', close: 'Fechar',
   shopDefault: 'Apoie o jogo e desbloqueie mais.',
-  premiumName: 'Premium para sempre', premiumDesc: 'Sem anúncios, dicas grátis, o mundo Espaço 25×25, temas.',
-  clubName: 'Clube Ascent', clubDesc: 'Tudo do Premium mais um torneio semanal e novos temas.', perMonth: '/ mês',
-  coinsName: 'Saco de 300 moedas', coinsDesc: 'Para dicas. Você também ganha moedas vencendo.',
-  freeCoins: 'Moedas grátis', freeCoinsDesc: 'Assista a um anúncio curto e ganhe 25 moedas.',
-  buy: 'Comprar', subscribe: 'Assinar', watch: 'Assistir',
-  demoNote: 'Isto é um protótipo. Pagamentos e anúncios são simulados. Nada será cobrado.',
-  adBox: 'Aqui aparecerá um anúncio em vídeo (simulado)', adIn: 'Recompensa em {t} s…', adDone: 'Pronto!',
-  premiumNeeded: 'O mundo {w} 25×25 é Premium. No protótipo a compra é grátis.',
-  noCoins: 'Moedas insuficientes para uma dica. Assista a um anúncio ou compre moedas.',
+  premiumName: 'Premium para sempre', premiumDesc: 'Dicas grátis e o mundo Espaço 25×25.',
+  buy: 'Comprar',
+  demoNote: 'Versão de teste: a compra é simulada. Nada será cobrado.',
+  shopNote: 'Um único pagamento, para sempre. Sem assinatura e sem anúncios.', restore: 'Restaurar compra',
+  restoreNone: 'Nenhuma compra anterior foi encontrada nesta conta da loja.', buyFail: 'A compra não foi concluída. Você pode tentar de novo.',
+  buyPending: 'O pagamento está pendente. O Premium será ativado quando a loja confirmar.', storeOff: 'A loja não está disponível agora. Verifique a conexão e tente de novo.',
+  premiumNeeded: 'O mundo {w} 25×25 faz parte do Premium.',
+  noCoins: 'Moedas insuficientes para uma dica. Você ganha moedas a cada tabuleiro concluído. Com o Premium, as dicas são grátis.',
   coinsInfo: 'Você gasta moedas em dicas. Ganha moedas a cada tabuleiro concluído.',
-  premiumOn: 'Premium ativo (simulado). Anúncios desligados.', coinsAdded: '+{n} moedas (simulado).', adCoins: '+25 moedas pelo anúncio.', doubled: '+{n} moedas. Dobrado!',
+  premiumOn: 'O Premium está ativo. Obrigado!',
   kDaily: 'Desafio diário', kJourney: 'Jornada', kFree: 'Jogo livre',
   tip: '{L}. Concluídos: {p}. Condição: {r}.', master: 'Mestre', masterTitle: 'Mestre do mundo',
   locked: 'Bloqueado. Abra o nível {L} no mundo {w}.', toLevel: 'Até {L}', toMaster: 'Até Mestre do mundo', goal: '{what}: {r} em {L}.',
@@ -820,19 +828,18 @@ fr: {
   rules: 'Règles de déblocage', thLevel: 'Niveau', thBoards: 'Grilles', thStars: 'Étoiles min.', thOpens: 'Ouvre',
   rulesNote: 'Étoiles : ★★★ sans erreur ni indice. ★★ au plus 1 indice et peu d’erreurs (1 en 4×4, 2 en 9×9, 4 en 16×16, 6 en 25×25). ★ toute autre victoire. Les grilles 12×12 et plus demandent 1 grille de moins. Un nouveau monde s’ouvre seulement quand tu deviens Maître du monde précédent (les 5 quêtes). Seules les grilles du Voyage comptent.',
   freePlay: 'Jeu libre', freeDesc: 'Toute taille et tout niveau, sans blocage.', size: 'Taille', level: 'Niveau', newBoard: 'Nouvelle grille',
-  double: 'Doubler les pièces (pub)', next: 'Suivant', close: 'Fermer',
+  next: 'Suivant', close: 'Fermer',
   shopDefault: 'Soutenez le jeu et débloquez plus.',
-  premiumName: 'Premium à vie', premiumDesc: 'Sans pub, indices gratuits, le monde Espace 25×25, thèmes.',
-  clubName: 'Club Ascent', clubDesc: 'Tout Premium plus un tournoi hebdomadaire et de nouveaux thèmes.', perMonth: '/ mois',
-  coinsName: 'Sac de 300 pièces', coinsDesc: 'Pour les indices. Vous gagnez aussi des pièces en gagnant.',
-  freeCoins: 'Pièces gratuites', freeCoinsDesc: 'Regardez une courte pub et recevez 25 pièces.',
-  buy: 'Acheter', subscribe: 'S’abonner', watch: 'Regarder',
-  demoNote: 'Ceci est un prototype. Paiements et publicités sont simulés. Rien ne sera facturé.',
-  adBox: 'Une publicité vidéo s’affichera ici (simulation)', adIn: 'Récompense dans {t} s…', adDone: 'Terminé !',
-  premiumNeeded: 'Le monde {w} 25×25 est Premium. Dans le prototype, l’achat est gratuit.',
-  noCoins: 'Pas assez de pièces pour un indice. Regardez une pub ou achetez des pièces.',
+  premiumName: 'Premium à vie', premiumDesc: 'Indices gratuits et le monde Espace 25×25.',
+  buy: 'Acheter',
+  demoNote: 'Version de test : l’achat est simulé. Rien ne sera facturé.',
+  shopNote: 'Un seul paiement, pour toujours. Sans abonnement et sans publicité.', restore: 'Restaurer l’achat',
+  restoreNone: 'Aucun achat précédent trouvé sur ce compte.', buyFail: 'L’achat n’a pas abouti. Vous pouvez réessayer.',
+  buyPending: 'Le paiement est en attente. Premium s’activera dès que la boutique l’aura confirmé.', storeOff: 'La boutique est indisponible. Vérifiez la connexion et réessayez.',
+  premiumNeeded: 'Le monde {w} 25×25 fait partie de Premium.',
+  noCoins: 'Pas assez de pièces pour un indice. Vous gagnez des pièces à chaque grille terminée. Avec Premium, les indices sont gratuits.',
   coinsInfo: 'Les pièces servent aux indices. Vous en gagnez à chaque grille terminée.',
-  premiumOn: 'Premium actif (simulation). Publicités désactivées.', coinsAdded: '+{n} pièces (simulation).', adCoins: '+25 pièces pour la pub.', doubled: '+{n} pièces. Doublé !',
+  premiumOn: 'Premium est actif. Merci !',
   kDaily: 'Défi du jour', kJourney: 'Voyage', kFree: 'Jeu libre',
   tip: '{L}. Terminées : {p}. Condition : {r}.', master: 'Maître', masterTitle: 'Maître du monde',
   locked: 'Verrouillé. Ouvrez le niveau {L} dans le monde {w}.', toLevel: 'Vers {L}', toMaster: 'Vers Maître du monde', goal: '{what} : {r} en {L}.',
@@ -860,19 +867,18 @@ de: {
   rules: 'Freischalt-Regeln', thLevel: 'Stufe', thBoards: 'Rätsel', thStars: 'Min. Sterne', thOpens: 'Öffnet',
   rulesNote: 'Sterne: ★★★ ohne Fehler und Tipps. ★★ höchstens 1 Tipp und wenige Fehler (1 bei 4×4, 2 bei 9×9, 4 bei 16×16, 6 bei 25×25). ★ jeder andere Sieg. Ab 12×12 braucht man 1 Rätsel weniger. Eine neue Welt öffnet sich erst, wenn du Meister der vorherigen Welt bist (alle 5 Quests). Nur Rätsel der Reise zählen.',
   freePlay: 'Freies Spiel', freeDesc: 'Jede Größe und Stufe, ohne Sperren.', size: 'Größe', level: 'Stufe', newBoard: 'Neues Rätsel',
-  double: 'Münzen verdoppeln (Werbung)', next: 'Weiter', close: 'Schließen',
+  next: 'Weiter', close: 'Schließen',
   shopDefault: 'Unterstütze das Spiel und schalte mehr frei.',
-  premiumName: 'Premium für immer', premiumDesc: 'Keine Werbung, Gratis-Tipps, die Welt Weltall 25×25, Themen.',
-  clubName: 'Ascent Club', clubDesc: 'Alles aus Premium plus wöchentliches Turnier und neue Themen.', perMonth: '/ Monat',
-  coinsName: 'Beutel mit 300 Münzen', coinsDesc: 'Für Tipps. Münzen gibt es auch für Siege.',
-  freeCoins: 'Gratis-Münzen', freeCoinsDesc: 'Sieh dir kurze Werbung an und erhalte 25 Münzen.',
-  buy: 'Kaufen', subscribe: 'Abonnieren', watch: 'Ansehen',
-  demoNote: 'Dies ist ein Prototyp. Zahlungen und Werbung sind simuliert. Es wird nichts berechnet.',
-  adBox: 'Hier läuft ein Werbevideo (Simulation)', adIn: 'Belohnung in {t} s…', adDone: 'Fertig!',
-  premiumNeeded: 'Die Welt {w} 25×25 ist Premium. Im Prototyp ist der Kauf gratis.',
-  noCoins: 'Zu wenige Münzen für einen Tipp. Sieh Werbung an oder kaufe Münzen.',
+  premiumName: 'Premium für immer', premiumDesc: 'Gratis-Tipps und die Welt Weltall 25×25.',
+  buy: 'Kaufen',
+  demoNote: 'Testversion: Der Kauf ist simuliert. Es wird nichts berechnet.',
+  shopNote: 'Einmal zahlen, für immer. Kein Abo und keine Werbung.', restore: 'Kauf wiederherstellen',
+  restoreNone: 'Auf diesem Store-Konto wurde kein früherer Kauf gefunden.', buyFail: 'Der Kauf wurde nicht abgeschlossen. Du kannst es erneut versuchen.',
+  buyPending: 'Die Zahlung steht aus. Premium wird aktiv, sobald der Store sie bestätigt.', storeOff: 'Der Store ist gerade nicht erreichbar. Prüfe die Verbindung und versuche es erneut.',
+  premiumNeeded: 'Die Welt {w} 25×25 gehört zu Premium.',
+  noCoins: 'Zu wenige Münzen für einen Tipp. Du bekommst Münzen für jedes gelöste Rätsel. Mit Premium sind Tipps gratis.',
   coinsInfo: 'Münzen gibst du für Tipps aus. Du bekommst sie für jedes gelöste Rätsel.',
-  premiumOn: 'Premium aktiv (Simulation). Werbung aus.', coinsAdded: '+{n} Münzen (Simulation).', adCoins: '+25 Münzen für die Werbung.', doubled: '+{n} Münzen. Verdoppelt!',
+  premiumOn: 'Premium ist aktiv. Danke!',
   kDaily: 'Tagesrätsel', kJourney: 'Reise', kFree: 'Freies Spiel',
   tip: '{L}. Gelöst: {p}. Bedingung: {r}.', master: 'Meister', masterTitle: 'Weltmeister',
   locked: 'Gesperrt. Öffne die Stufe {L} in der Welt {w}.', toLevel: 'Bis {L}', toMaster: 'Bis Weltmeister', goal: '{what}: {r} in {L}.',
@@ -900,19 +906,18 @@ it: {
   rules: 'Regole di sblocco', thLevel: 'Livello', thBoards: 'Griglie', thStars: 'Stelle min.', thOpens: 'Apre',
   rulesNote: 'Stelle: ★★★ senza errori né aiuti. ★★ al massimo 1 aiuto e pochi errori (1 su 4×4, 2 su 9×9, 4 su 16×16, 6 su 25×25). ★ ogni altra vittoria. Dal 12×12 in su serve 1 griglia in meno. Un nuovo mondo si apre solo quando diventi Maestro del mondo precedente (tutte le 5 missioni). Contano solo le griglie del Viaggio.',
   freePlay: 'Gioco libero', freeDesc: 'Qualsiasi misura e livello, senza blocchi.', size: 'Misura', level: 'Livello', newBoard: 'Nuova griglia',
-  double: 'Raddoppia monete (pubblicità)', next: 'Avanti', close: 'Chiudi',
+  next: 'Avanti', close: 'Chiudi',
   shopDefault: 'Sostieni il gioco e sblocca di più.',
-  premiumName: 'Premium per sempre', premiumDesc: 'Senza pubblicità, aiuti gratis, il mondo Spazio 25×25, temi.',
-  clubName: 'Club Ascent', clubDesc: 'Tutto il Premium più un torneo settimanale e nuovi temi.', perMonth: '/ mese',
-  coinsName: 'Sacco da 300 monete', coinsDesc: 'Per gli aiuti. Guadagni monete anche vincendo.',
-  freeCoins: 'Monete gratis', freeCoinsDesc: 'Guarda una breve pubblicità e ricevi 25 monete.',
-  buy: 'Compra', subscribe: 'Abbonati', watch: 'Guarda',
-  demoNote: 'Questo è un prototipo. Pagamenti e pubblicità sono simulati. Non verrà addebitato nulla.',
-  adBox: 'Qui verrà mostrato un video pubblicitario (simulato)', adIn: 'Premio tra {t} s…', adDone: 'Fatto!',
-  premiumNeeded: 'Il mondo {w} 25×25 è Premium. Nel prototipo l’acquisto è gratis.',
-  noCoins: 'Monete insufficienti per un aiuto. Guarda una pubblicità o compra monete.',
+  premiumName: 'Premium per sempre', premiumDesc: 'Aiuti gratis e il mondo Spazio 25×25.',
+  buy: 'Compra',
+  demoNote: 'Versione di prova: l’acquisto è simulato. Non verrà addebitato nulla.',
+  shopNote: 'Un solo pagamento, per sempre. Senza abbonamento e senza pubblicità.', restore: 'Ripristina acquisto',
+  restoreNone: 'Nessun acquisto precedente trovato su questo account.', buyFail: 'L’acquisto non è stato completato. Puoi riprovare.',
+  buyPending: 'Il pagamento è in attesa. Premium si attiverà quando lo store lo confermerà.', storeOff: 'Lo store non è disponibile ora. Controlla la connessione e riprova.',
+  premiumNeeded: 'Il mondo {w} 25×25 fa parte di Premium.',
+  noCoins: 'Monete insufficienti per un aiuto. Guadagni monete a ogni griglia completata. Con Premium gli aiuti sono gratis.',
   coinsInfo: 'Spendi monete per gli aiuti. Le guadagni a ogni griglia completata.',
-  premiumOn: 'Premium attivo (simulato). Pubblicità disattivate.', coinsAdded: '+{n} monete (simulato).', adCoins: '+25 monete per la pubblicità.', doubled: '+{n} monete. Raddoppiate!',
+  premiumOn: 'Premium è attivo. Grazie!',
   kDaily: 'Sfida del giorno', kJourney: 'Viaggio', kFree: 'Gioco libero',
   tip: '{L}. Completate: {p}. Condizione: {r}.', master: 'Maestro', masterTitle: 'Maestro del mondo',
   locked: 'Bloccato. Apri il livello {L} nel mondo {w}.', toLevel: 'Verso {L}', toMaster: 'Verso Maestro del mondo', goal: '{what}: {r} in {L}.',
@@ -940,19 +945,18 @@ tr: {
   rules: 'Kilit açma kuralları', thLevel: 'Seviye', thBoards: 'Tahta', thStars: 'Min. yıldız', thOpens: 'Açar',
   rulesNote: 'Yıldız: ★★★ hatasız ve ipucusuz. ★★ en fazla 1 ipucu ve birkaç hata (4×4’te 1, 9×9’da 2, 16×16’da 4, 25×25’te 6). ★ diğer tüm galibiyetler. 12×12 ve üstü 1 tahta daha az ister. Yeni dünya, ancak önceki dünyanın Ustası olduğunda açılır (5 görevin tümü). Sadece Yolculuk tahtaları sayılır.',
   freePlay: 'Serbest oyun', freeDesc: 'Her boyut ve seviye, kilit yok.', size: 'Boyut', level: 'Seviye', newBoard: 'Yeni tahta',
-  double: 'Altınları ikiye katla (reklam)', next: 'İleri', close: 'Kapat',
+  next: 'İleri', close: 'Kapat',
   shopDefault: 'Oyunu destekle, daha fazlasını aç.',
-  premiumName: 'Ömür boyu Premium', premiumDesc: 'Reklamsız, ücretsiz ipuçları, Uzay 25×25 dünyası, temalar.',
-  clubName: 'Ascent Kulübü', clubDesc: 'Premium’un tamamı artı haftalık turnuva ve yeni temalar.', perMonth: '/ ay',
-  coinsName: '300 altınlık kese', coinsDesc: 'İpuçları için. Kazandıkça da altın alırsın.',
-  freeCoins: 'Ücretsiz altın', freeCoinsDesc: 'Kısa bir reklam izle, 25 altın kazan.',
-  buy: 'Satın al', subscribe: 'Abone ol', watch: 'İzle',
-  demoNote: 'Bu bir prototiptir. Ödemeler ve reklamlar simülasyondur. Ücret alınmaz.',
-  adBox: 'Burada video reklam oynatılacak (simülasyon)', adIn: 'Ödül {t} sn sonra…', adDone: 'Tamam!',
-  premiumNeeded: '{w} 25×25 dünyası Premium’dur. Prototipte satın alma ücretsizdir.',
-  noCoins: 'İpucu için yeterli altın yok. Reklam izle veya altın satın al.',
+  premiumName: 'Ömür boyu Premium', premiumDesc: 'Ücretsiz ipuçları ve Uzay 25×25 dünyası.',
+  buy: 'Satın al',
+  demoNote: 'Test sürümü: satın alma simülasyondur. Ücret alınmaz.',
+  shopNote: 'Tek ödeme, sonsuza dek. Abonelik yok, reklam yok.', restore: 'Satın almayı geri yükle',
+  restoreNone: 'Bu mağaza hesabında önceki bir satın alma bulunamadı.', buyFail: 'Satın alma tamamlanmadı. Tekrar deneyebilirsin.',
+  buyPending: 'Ödeme bekliyor. Mağaza onaylayınca Premium açılır.', storeOff: 'Mağaza şu anda kullanılamıyor. Bağlantını kontrol edip tekrar dene.',
+  premiumNeeded: '{w} 25×25 dünyası Premium’a dahildir.',
+  noCoins: 'İpucu için yeterli altın yok. Bitirdiğin her tahtada altın kazanırsın. Premium’da ipuçları ücretsizdir.',
   coinsInfo: 'Altınları ipuçlarına harcarsın. Bitirdiğin her tahtada kazanırsın.',
-  premiumOn: 'Premium etkin (simülasyon). Reklamlar kapalı.', coinsAdded: '+{n} altın (simülasyon).', adCoins: 'Reklam için +25 altın.', doubled: '+{n} altın. İkiye katlandı!',
+  premiumOn: 'Premium etkin. Teşekkürler!',
   kDaily: 'Günün meydan okuması', kJourney: 'Yolculuk', kFree: 'Serbest oyun',
   tip: '{L}. Bitirilen: {p}. Koşul: {r}.', master: 'Usta', masterTitle: 'Dünya Ustası',
   locked: 'Kilitli. {w} dünyasında {L} seviyesini aç.', toLevel: '{L} için', toMaster: 'Dünya Ustası için', goal: '{what}: {L} seviyesinde {r}.',
@@ -980,19 +984,18 @@ ru: {
   rules: 'Правила открытия', thLevel: 'Уровень', thBoards: 'Поля', thStars: 'Мин. звёзд', thOpens: 'Открывает',
   rulesNote: 'Звёзды: ★★★ без ошибок и подсказок. ★★ не больше 1 подсказки и немного ошибок (1 на 4×4, 2 на 9×9, 4 на 16×16, 6 на 25×25). ★ любая другая победа. Для полей от 12×12 нужно на 1 поле меньше. Новый мир открывается, только когда ты становишься Мастером предыдущего мира (все 5 заданий). Считаются только поля Путешествия.',
   freePlay: 'Свободная игра', freeDesc: 'Любой размер и уровень, без блокировок.', size: 'Размер', level: 'Уровень', newBoard: 'Новое поле',
-  double: 'Удвоить монеты (реклама)', next: 'Дальше', close: 'Закрыть',
+  next: 'Дальше', close: 'Закрыть',
   shopDefault: 'Поддержите игру и откройте больше.',
-  premiumName: 'Премиум навсегда', premiumDesc: 'Без рекламы, бесплатные подсказки, мир Космос 25×25, темы.',
-  clubName: 'Клуб Ascent', clubDesc: 'Всё из Премиум плюс еженедельный турнир и новые темы.', perMonth: '/ мес.',
-  coinsName: 'Мешок 300 монет', coinsDesc: 'Для подсказок. Монеты также даются за победы.',
-  freeCoins: 'Бесплатные монеты', freeCoinsDesc: 'Посмотрите короткую рекламу и получите 25 монет.',
-  buy: 'Купить', subscribe: 'Подписаться', watch: 'Смотреть',
-  demoNote: 'Это прототип. Платежи и реклама имитируются. Деньги не списываются.',
-  adBox: 'Здесь будет видеореклама (имитация)', adIn: 'Награда через {t} с…', adDone: 'Готово!',
-  premiumNeeded: 'Мир {w} 25×25 — в Премиум. В прототипе покупка бесплатна.',
-  noCoins: 'Не хватает монет на подсказку. Посмотрите рекламу или купите монеты.',
+  premiumName: 'Премиум навсегда', premiumDesc: 'Бесплатные подсказки и мир Космос 25×25.',
+  buy: 'Купить',
+  demoNote: 'Тестовая версия: покупка имитируется. Деньги не списываются.',
+  shopNote: 'Один платёж навсегда. Без подписки и без рекламы.', restore: 'Восстановить покупку',
+  restoreNone: 'В этом аккаунте магазина нет прежней покупки.', buyFail: 'Покупка не завершена. Можно попробовать ещё раз.',
+  buyPending: 'Платёж ожидает подтверждения. Премиум включится, когда магазин его подтвердит.', storeOff: 'Магазин сейчас недоступен. Проверьте соединение и попробуйте ещё раз.',
+  premiumNeeded: 'Мир {w} 25×25 входит в Премиум.',
+  noCoins: 'Не хватает монет на подсказку. Монеты даются за каждое решённое поле. В Премиум подсказки бесплатны.',
   coinsInfo: 'Монеты тратятся на подсказки. Вы получаете их за каждое решённое поле.',
-  premiumOn: 'Премиум включён (имитация). Реклама отключена.', coinsAdded: '+{n} монет (имитация).', adCoins: '+25 монет за рекламу.', doubled: '+{n} монет. Удвоено!',
+  premiumOn: 'Премиум включён. Спасибо!',
   kDaily: 'Задача дня', kJourney: 'Путешествие', kFree: 'Свободная игра',
   tip: '{L}. Решено: {p}. Условие: {r}.', master: 'Мастер', masterTitle: 'Мастер мира',
   locked: 'Закрыто. Откройте уровень {L} в мире {w}.', toLevel: 'До уровня {L}', toMaster: 'До звания Мастер мира', goal: '{what}: {r} на уровне {L}.',
@@ -1020,19 +1023,18 @@ uk: {
   rules: 'Правила відкриття', thLevel: 'Рівень', thBoards: 'Поля', thStars: 'Мін. зірок', thOpens: 'Відкриває',
   rulesNote: 'Зірки: ★★★ без помилок і підказок. ★★ не більше 1 підказки й кілька помилок (1 на 4×4, 2 на 9×9, 4 на 16×16, 6 на 25×25). ★ будь-яка інша перемога. Для полів від 12×12 потрібно на 1 поле менше. Новий світ відкривається, лише коли ти стаєш Майстром попереднього світу (усі 5 завдань). Рахуються лише поля Подорожі.',
   freePlay: 'Вільна гра', freeDesc: 'Будь-який розмір і рівень, без блокувань.', size: 'Розмір', level: 'Рівень', newBoard: 'Нове поле',
-  double: 'Подвоїти монети (реклама)', next: 'Далі', close: 'Закрити',
+  next: 'Далі', close: 'Закрити',
   shopDefault: 'Підтримайте гру й відкрийте більше.',
-  premiumName: 'Преміум назавжди', premiumDesc: 'Без реклами, безкоштовні підказки, світ Космос 25×25, теми.',
-  clubName: 'Клуб Ascent', clubDesc: 'Усе з Преміум плюс щотижневий турнір і нові теми.', perMonth: '/ міс.',
-  coinsName: 'Мішечок 300 монет', coinsDesc: 'Для підказок. Монети також даються за перемоги.',
-  freeCoins: 'Безкоштовні монети', freeCoinsDesc: 'Перегляньте коротку рекламу й отримайте 25 монет.',
-  buy: 'Купити', subscribe: 'Підписатися', watch: 'Дивитися',
-  demoNote: 'Це прототип. Платежі й реклама імітуються. Кошти не списуються.',
-  adBox: 'Тут буде відеореклама (імітація)', adIn: 'Нагорода через {t} с…', adDone: 'Готово!',
-  premiumNeeded: 'Світ {w} 25×25 — у Преміум. У прототипі покупка безкоштовна.',
-  noCoins: 'Замало монет на підказку. Перегляньте рекламу або купіть монети.',
+  premiumName: 'Преміум назавжди', premiumDesc: 'Безкоштовні підказки та світ Космос 25×25.',
+  buy: 'Купити',
+  demoNote: 'Тестова версія: покупка імітується. Кошти не списуються.',
+  shopNote: 'Один платіж назавжди. Без підписки й без реклами.', restore: 'Відновити покупку',
+  restoreNone: 'У цьому акаунті магазину немає попередньої покупки.', buyFail: 'Покупку не завершено. Можна спробувати ще раз.',
+  buyPending: 'Платіж очікує підтвердження. Преміум увімкнеться, коли магазин його підтвердить.', storeOff: 'Магазин зараз недоступний. Перевірте з’єднання та спробуйте ще раз.',
+  premiumNeeded: 'Світ {w} 25×25 входить до Преміум.',
+  noCoins: 'Замало монет на підказку. Монети даються за кожне розв’язане поле. У Преміум підказки безкоштовні.',
   coinsInfo: 'Монети витрачаються на підказки. Ви отримуєте їх за кожне розв’язане поле.',
-  premiumOn: 'Преміум увімкнено (імітація). Рекламу вимкнено.', coinsAdded: '+{n} монет (імітація).', adCoins: '+25 монет за рекламу.', doubled: '+{n} монет. Подвоєно!',
+  premiumOn: 'Преміум увімкнено. Дякуємо!',
   kDaily: 'Завдання дня', kJourney: 'Подорож', kFree: 'Вільна гра',
   tip: '{L}. Розв’язано: {p}. Умова: {r}.', master: 'Майстер', masterTitle: 'Майстер світу',
   locked: 'Закрито. Відкрийте рівень {L} у світі {w}.', toLevel: 'До рівня {L}', toMaster: 'До звання Майстер світу', goal: '{what}: {r} на рівні {L}.',
@@ -1060,19 +1062,18 @@ id: {
   rules: 'Aturan membuka', thLevel: 'Level', thBoards: 'Papan', thStars: 'Min. bintang', thOpens: 'Membuka',
   rulesNote: 'Bintang: ★★★ tanpa salah dan tanpa petunjuk. ★★ paling banyak 1 petunjuk dan sedikit salah (1 di 4×4, 2 di 9×9, 4 di 16×16, 6 di 25×25). ★ kemenangan lainnya. Papan 12×12 ke atas butuh 1 papan lebih sedikit. Dunia baru terbuka hanya setelah kamu menjadi Master dunia sebelumnya (semua 5 misi). Hanya papan Perjalanan yang dihitung.',
   freePlay: 'Main bebas', freeDesc: 'Ukuran dan level apa pun, tanpa kunci.', size: 'Ukuran', level: 'Level', newBoard: 'Papan baru',
-  double: 'Gandakan koin (iklan)', next: 'Lanjut', close: 'Tutup',
+  next: 'Lanjut', close: 'Tutup',
   shopDefault: 'Dukung game ini dan buka lebih banyak.',
-  premiumName: 'Premium selamanya', premiumDesc: 'Tanpa iklan, petunjuk gratis, dunia Luar Angkasa 25×25, tema.',
-  clubName: 'Klub Ascent', clubDesc: 'Semua Premium plus turnamen mingguan dan tema baru.', perMonth: '/ bulan',
-  coinsName: 'Kantong 300 koin', coinsDesc: 'Untuk petunjuk. Koin juga didapat dari kemenangan.',
-  freeCoins: 'Koin gratis', freeCoinsDesc: 'Tonton iklan singkat dan dapatkan 25 koin.',
-  buy: 'Beli', subscribe: 'Langganan', watch: 'Tonton',
-  demoNote: 'Ini prototipe. Pembayaran dan iklan disimulasikan. Tidak ada biaya.',
-  adBox: 'Iklan video akan tampil di sini (simulasi)', adIn: 'Hadiah dalam {t} dtk…', adDone: 'Selesai!',
-  premiumNeeded: 'Dunia {w} 25×25 adalah Premium. Di prototipe pembelian gratis.',
-  noCoins: 'Koin tidak cukup untuk petunjuk. Tonton iklan atau beli koin.',
+  premiumName: 'Premium selamanya', premiumDesc: 'Petunjuk gratis dan dunia Luar Angkasa 25×25.',
+  buy: 'Beli',
+  demoNote: 'Versi uji: pembelian disimulasikan. Tidak ada biaya.',
+  shopNote: 'Sekali bayar, selamanya. Tanpa langganan dan tanpa iklan.', restore: 'Pulihkan pembelian',
+  restoreNone: 'Tidak ada pembelian sebelumnya di akun toko ini.', buyFail: 'Pembelian tidak selesai. Kamu bisa mencoba lagi.',
+  buyPending: 'Pembayaran tertunda. Premium aktif setelah toko mengonfirmasi.', storeOff: 'Toko sedang tidak tersedia. Periksa koneksi lalu coba lagi.',
+  premiumNeeded: 'Dunia {w} 25×25 adalah bagian dari Premium.',
+  noCoins: 'Koin tidak cukup untuk petunjuk. Kamu mendapat koin dari setiap papan yang selesai. Dengan Premium, petunjuk gratis.',
   coinsInfo: 'Koin dipakai untuk petunjuk. Kamu mendapatkannya dari setiap papan yang selesai.',
-  premiumOn: 'Premium aktif (simulasi). Iklan mati.', coinsAdded: '+{n} koin (simulasi).', adCoins: '+25 koin untuk iklan.', doubled: '+{n} koin. Digandakan!',
+  premiumOn: 'Premium aktif. Terima kasih!',
   kDaily: 'Tantangan harian', kJourney: 'Perjalanan', kFree: 'Main bebas',
   tip: '{L}. Selesai: {p}. Syarat: {r}.', master: 'Master', masterTitle: 'Master Dunia',
   locked: 'Terkunci. Buka level {L} di dunia {w}.', toLevel: 'Menuju {L}', toMaster: 'Menuju Master Dunia', goal: '{what}: {r} di {L}.',
@@ -1100,19 +1101,18 @@ hi: {
   rules: 'खोलने के नियम', thLevel: 'स्तर', thBoards: 'बोर्ड', thStars: 'न्यूनतम सितारे', thOpens: 'खोलता है',
   rulesNote: 'सितारे: ★★★ बिना गलती और बिना संकेत। ★★ अधिकतम 1 संकेत और कुछ गलतियाँ (4×4 पर 1, 9×9 पर 2, 16×16 पर 4, 25×25 पर 6)। ★ कोई भी अन्य जीत। 12×12 और बड़े बोर्ड में 1 बोर्ड कम चाहिए। नई दुनिया तभी खुलती है जब आप पिछली दुनिया के मास्टर बन जाते हैं (सभी 5 मिशन)। केवल यात्रा के बोर्ड गिने जाते हैं।',
   freePlay: 'मुक्त खेल', freeDesc: 'कोई भी आकार और स्तर, कोई ताला नहीं।', size: 'आकार', level: 'स्तर', newBoard: 'नया बोर्ड',
-  double: 'सिक्के दोगुने करें (विज्ञापन)', next: 'आगे', close: 'बंद करें',
+  next: 'आगे', close: 'बंद करें',
   shopDefault: 'खेल का समर्थन करें और और खोलें।',
-  premiumName: 'हमेशा के लिए प्रीमियम', premiumDesc: 'बिना विज्ञापन, मुफ़्त संकेत, अंतरिक्ष 25×25 दुनिया, थीम।',
-  clubName: 'Ascent क्लब', clubDesc: 'प्रीमियम का सब कुछ, साथ में साप्ताहिक टूर्नामेंट और नई थीम।', perMonth: '/ माह',
-  coinsName: '300 सिक्कों की थैली', coinsDesc: 'संकेतों के लिए। जीतने पर भी सिक्के मिलते हैं।',
-  freeCoins: 'मुफ़्त सिक्के', freeCoinsDesc: 'छोटा विज्ञापन देखें और 25 सिक्के पाएँ।',
-  buy: 'खरीदें', subscribe: 'सदस्यता लें', watch: 'देखें',
-  demoNote: 'यह प्रोटोटाइप है। भुगतान और विज्ञापन नकली हैं। कोई शुल्क नहीं लगेगा।',
-  adBox: 'यहाँ वीडियो विज्ञापन चलेगा (नकली)', adIn: '{t} सेकंड में इनाम…', adDone: 'हो गया!',
-  premiumNeeded: '{w} 25×25 दुनिया प्रीमियम में है। प्रोटोटाइप में खरीद मुफ़्त है।',
-  noCoins: 'संकेत के लिए सिक्के कम हैं। विज्ञापन देखें या सिक्के खरीदें।',
+  premiumName: 'हमेशा के लिए प्रीमियम', premiumDesc: 'मुफ़्त संकेत और अंतरिक्ष 25×25 दुनिया।',
+  buy: 'खरीदें',
+  demoNote: 'परीक्षण संस्करण: खरीद नकली है। कोई शुल्क नहीं लगेगा।',
+  shopNote: 'एक बार भुगतान, हमेशा के लिए। न सदस्यता, न विज्ञापन।', restore: 'खरीद बहाल करें',
+  restoreNone: 'इस स्टोर खाते पर कोई पुरानी खरीद नहीं मिली।', buyFail: 'खरीद पूरी नहीं हुई। आप फिर से कोशिश कर सकते हैं।',
+  buyPending: 'भुगतान लंबित है। स्टोर की पुष्टि के बाद प्रीमियम चालू होगा।', storeOff: 'स्टोर अभी उपलब्ध नहीं है। कनेक्शन जाँचें और फिर कोशिश करें।',
+  premiumNeeded: '{w} 25×25 दुनिया प्रीमियम का हिस्सा है।',
+  noCoins: 'संकेत के लिए सिक्के कम हैं। हर पूरे बोर्ड पर सिक्के मिलते हैं। प्रीमियम में संकेत मुफ़्त हैं।',
   coinsInfo: 'सिक्के संकेतों पर खर्च होते हैं। हर पूरा बोर्ड सिक्के देता है।',
-  premiumOn: 'प्रीमियम चालू (नकली)। विज्ञापन बंद।', coinsAdded: '+{n} सिक्के (नकली)।', adCoins: 'विज्ञापन के लिए +25 सिक्के।', doubled: '+{n} सिक्के। दोगुने!',
+  premiumOn: 'प्रीमियम चालू है। धन्यवाद!',
   kDaily: 'आज की चुनौती', kJourney: 'यात्रा', kFree: 'मुक्त खेल',
   tip: '{L}। पूरे: {p}। शर्त: {r}।', master: 'मास्टर', masterTitle: 'दुनिया का मास्टर',
   locked: 'बंद। {w} दुनिया में {L} स्तर खोलें।', toLevel: '{L} तक', toMaster: 'दुनिया का मास्टर तक', goal: '{what}: {L} में {r}।',
@@ -1140,19 +1140,18 @@ ja: {
   rules: '解放ルール', thLevel: 'レベル', thBoards: '盤', thStars: '最低星数', thOpens: '解放',
   rulesNote: '星：★★★ ミスなし・ヒントなし。★★ ヒント1回まで、ミス少し（4×4は1、9×9は2、16×16は4、25×25は6）。★ その他の勝利。12×12以上は必要な盤が1つ少なくなります。新しい世界は、前の世界のマスター（5つのクエストすべて）になったときにだけ開きます。旅の盤だけが数えられます。',
   freePlay: 'フリープレイ', freeDesc: 'サイズもレベルも自由、ロックなし。', size: 'サイズ', level: 'レベル', newBoard: '新しい盤',
-  double: 'コイン2倍（広告）', next: '次へ', close: '閉じる',
+  next: '次へ', close: '閉じる',
   shopDefault: 'ゲームを応援して、もっと解放しよう。',
-  premiumName: '永久プレミアム', premiumDesc: '広告なし、ヒント無料、宇宙 25×25 の世界、テーマ。',
-  clubName: 'Ascent クラブ', clubDesc: 'プレミアムの全機能に加え、毎週の大会と新テーマ。', perMonth: '/ 月',
-  coinsName: '300コインの袋', coinsDesc: 'ヒント用。勝つとコインももらえます。',
-  freeCoins: '無料コイン', freeCoinsDesc: '短い広告を見て25コインをもらう。',
-  buy: '購入', subscribe: '登録', watch: '見る',
-  demoNote: 'これは試作版です。支払いと広告は模擬です。請求はありません。',
-  adBox: 'ここに動画広告が流れます（模擬）', adIn: 'あと {t} 秒で報酬…', adDone: '完了！',
-  premiumNeeded: '{w} 25×25 の世界はプレミアムです。試作版では購入は無料です。',
-  noCoins: 'ヒントに必要なコインが足りません。広告を見るかコインを購入してください。',
+  premiumName: '永久プレミアム', premiumDesc: 'ヒント無料と宇宙 25×25 の世界。',
+  buy: '購入',
+  demoNote: 'テスト版です。購入は模擬で、請求はありません。',
+  shopNote: '一度の支払いでずっと使えます。定期購入も広告もありません。', restore: '購入を復元',
+  restoreNone: 'このストアアカウントに以前の購入は見つかりませんでした。', buyFail: '購入は完了しませんでした。もう一度お試しください。',
+  buyPending: '支払いは保留中です。ストアが確認するとプレミアムが有効になります。', storeOff: 'ストアを利用できません。接続を確認して、もう一度お試しください。',
+  premiumNeeded: '{w} 25×25 の世界はプレミアムに含まれます。',
+  noCoins: 'ヒントに必要なコインが足りません。盤をクリアするたびにコインがもらえます。プレミアムならヒントは無料です。',
   coinsInfo: 'コインはヒントに使います。盤をクリアするたびにもらえます。',
-  premiumOn: 'プレミアム有効（模擬）。広告はオフです。', coinsAdded: '+{n} コイン（模擬）。', adCoins: '広告で +25 コイン。', doubled: '+{n} コイン。2倍！',
+  premiumOn: 'プレミアムが有効です。ありがとうございます！',
   kDaily: '今日のチャレンジ', kJourney: '旅', kFree: 'フリープレイ',
   tip: '{L}。クリア：{p}。条件：{r}。', master: 'マスター', masterTitle: 'ワールドマスター',
   locked: 'ロック中。{w}の世界で{L}を解放してください。', toLevel: '{L}まで', toMaster: 'ワールドマスターまで', goal: '{what}：{L}で{r}。',
@@ -1180,19 +1179,18 @@ ko: {
   rules: '잠금 해제 규칙', thLevel: '레벨', thBoards: '보드', thStars: '최소 별', thOpens: '해제',
   rulesNote: '별: ★★★ 실수와 힌트 없음. ★★ 힌트 최대 1회, 실수 조금(4×4는 1, 9×9는 2, 16×16은 4, 25×25는 6). ★ 그 밖의 승리. 12×12 이상은 보드가 1개 덜 필요합니다. 새 세계는 이전 세계의 마스터가 되어야만 열립니다(퀘스트 5개 모두). 여정 보드만 계산됩니다.',
   freePlay: '자유 플레이', freeDesc: '모든 크기와 레벨, 잠금 없음.', size: '크기', level: '레벨', newBoard: '새 보드',
-  double: '코인 두 배(광고)', next: '다음', close: '닫기',
+  next: '다음', close: '닫기',
   shopDefault: '게임을 응원하고 더 많이 해제하세요.',
-  premiumName: '평생 프리미엄', premiumDesc: '광고 없음, 무료 힌트, 우주 25×25 세계, 테마.',
-  clubName: 'Ascent 클럽', clubDesc: '프리미엄 전체에 주간 토너먼트와 새 테마 추가.', perMonth: '/ 월',
-  coinsName: '코인 300개 주머니', coinsDesc: '힌트용. 이기면 코인도 받습니다.',
-  freeCoins: '무료 코인', freeCoinsDesc: '짧은 광고를 보고 코인 25개를 받으세요.',
-  buy: '구매', subscribe: '구독', watch: '보기',
-  demoNote: '프로토타입입니다. 결제와 광고는 가상입니다. 요금이 청구되지 않습니다.',
-  adBox: '여기에 동영상 광고가 나옵니다(가상)', adIn: '{t}초 후 보상…', adDone: '완료!',
-  premiumNeeded: '{w} 25×25 세계는 프리미엄입니다. 프로토타입에서는 구매가 무료입니다.',
-  noCoins: '힌트에 필요한 코인이 부족합니다. 광고를 보거나 코인을 구매하세요.',
+  premiumName: '평생 프리미엄', premiumDesc: '무료 힌트와 우주 25×25 세계.',
+  buy: '구매',
+  demoNote: '테스트 버전: 구매는 가상이며 요금이 청구되지 않습니다.',
+  shopNote: '한 번 결제로 평생 이용. 구독도 광고도 없습니다.', restore: '구매 복원',
+  restoreNone: '이 스토어 계정에서 이전 구매를 찾을 수 없습니다.', buyFail: '구매가 완료되지 않았습니다. 다시 시도할 수 있습니다.',
+  buyPending: '결제 대기 중입니다. 스토어가 확인하면 프리미엄이 켜집니다.', storeOff: '지금은 스토어를 이용할 수 없습니다. 연결을 확인하고 다시 시도하세요.',
+  premiumNeeded: '{w} 25×25 세계는 프리미엄에 포함됩니다.',
+  noCoins: '힌트에 필요한 코인이 부족합니다. 보드를 완료할 때마다 코인을 받습니다. 프리미엄에서는 힌트가 무료입니다.',
   coinsInfo: '코인은 힌트에 씁니다. 보드를 완료할 때마다 받습니다.',
-  premiumOn: '프리미엄 활성(가상). 광고 꺼짐.', coinsAdded: '코인 +{n} (가상).', adCoins: '광고 보상 코인 +25.', doubled: '코인 +{n}. 두 배!',
+  premiumOn: '프리미엄이 켜졌습니다. 감사합니다!',
   kDaily: '오늘의 도전', kJourney: '여정', kFree: '자유 플레이',
   tip: '{L}. 완료: {p}. 조건: {r}.', master: '마스터', masterTitle: '월드 마스터',
   locked: '잠김. {w} 세계에서 {L} 레벨을 여세요.', toLevel: '{L}까지', toMaster: '월드 마스터까지', goal: '{what}: {L}에서 {r}.',
@@ -1220,19 +1218,18 @@ zh: {
   rules: '解锁规则', thLevel: '难度', thBoards: '棋盘', thStars: '最少星星', thOpens: '解锁',
   rulesNote: '星星：★★★ 无错误、无提示。★★ 最多 1 次提示和少量错误（4×4 为 1，9×9 为 2，16×16 为 4，25×25 为 6）。★ 其他任何胜利。12×12 及以上少需 1 个棋盘。只有成为上一个世界的大师（完成全部 5 个任务）后，新世界才会开启。只计算旅程中的棋盘。',
   freePlay: '自由模式', freeDesc: '任意大小和难度，无锁定。', size: '大小', level: '难度', newBoard: '新棋盘',
-  double: '金币翻倍（广告）', next: '下一个', close: '关闭',
+  next: '下一个', close: '关闭',
   shopDefault: '支持游戏，解锁更多内容。',
-  premiumName: '永久高级版', premiumDesc: '无广告、免费提示、太空 25×25 世界、主题。',
-  clubName: 'Ascent 俱乐部', clubDesc: '高级版全部内容，加每周比赛和新主题。', perMonth: '/ 月',
-  coinsName: '300 金币袋', coinsDesc: '用于提示。获胜也能得到金币。',
-  freeCoins: '免费金币', freeCoinsDesc: '观看短广告，获得 25 金币。',
-  buy: '购买', subscribe: '订阅', watch: '观看',
-  demoNote: '这是原型。支付和广告均为模拟，不会收费。',
-  adBox: '这里将播放视频广告（模拟）', adIn: '{t} 秒后获得奖励…', adDone: '完成！',
-  premiumNeeded: '{w} 25×25 世界属于高级版。原型中购买免费。',
-  noCoins: '金币不足，无法使用提示。请观看广告或购买金币。',
+  premiumName: '永久高级版', premiumDesc: '免费提示和太空 25×25 世界。',
+  buy: '购买',
+  demoNote: '测试版：购买为模拟，不会收费。',
+  shopNote: '一次付费，永久使用。无订阅，无广告。', restore: '恢复购买',
+  restoreNone: '此商店账户没有找到以前的购买记录。', buyFail: '购买未完成。你可以重试。',
+  buyPending: '付款待确认。商店确认后高级版将启用。', storeOff: '商店暂时不可用。请检查网络后重试。',
+  premiumNeeded: '{w} 25×25 世界属于高级版。',
+  noCoins: '金币不足，无法使用提示。每完成一个棋盘都能获得金币。高级版提示免费。',
   coinsInfo: '金币用于提示。每完成一个棋盘都能获得金币。',
-  premiumOn: '高级版已启用（模拟）。广告已关闭。', coinsAdded: '+{n} 金币（模拟）。', adCoins: '观看广告 +25 金币。', doubled: '+{n} 金币。已翻倍！',
+  premiumOn: '高级版已启用。谢谢！',
   kDaily: '每日挑战', kJourney: '旅程', kFree: '自由模式',
   tip: '{L}。已完成：{p}。条件：{r}。', master: '大师', masterTitle: '世界大师',
   locked: '未解锁。请在{w}世界打开{L}难度。', toLevel: '前往{L}', toMaster: '前往世界大师', goal: '{what}：在{L}中 {r}。',
@@ -1248,7 +1245,8 @@ zh: {
 }
 };
 // Shop prices per language (in the real app the store shows its own local prices).
-const PRICES = { pl: ['PLN', 19.99, 7.99, 4.99], de: ['EUR', 4.99, 1.99, 0.99], fr: ['EUR', 4.99, 1.99, 0.99], es: ['EUR', 4.99, 1.99, 0.99], it: ['EUR', 4.99, 1.99, 0.99], pt: ['EUR', 4.99, 1.99, 0.99], ja: ['JPY', 800, 300, 160], def: ['USD', 4.99, 1.99, 0.99] };
+// Preview prices of Premium for the test build. The store build always shows the price sent by the store.
+const PRICES = { pl: ['PLN', 19.99], de: ['EUR', 4.99], fr: ['EUR', 4.99], es: ['EUR', 4.99], it: ['EUR', 4.99], pt: ['EUR', 4.99], ja: ['JPY', 800], def: ['USD', 4.99] };
 
 // Journey stories for the three map styles. English and Polish. Other languages fall back to English.
 // m: the lesson (moral) revealed when the player becomes Master of the land.
@@ -3571,6 +3569,100 @@ for (const st in SAGA) for (const lang in STORY[st]) if (!SAGA[st][lang]) {
   g.lands.forEach((L, i) => { if (s.r[i]) { s.r[i].m = L.m; s.r[i].intro = L.intro; if (L.q) s.r[i].q = L.q; } });
 }
 
+// Premium: one non-consumable purchase, handled by Google Play or the App Store.
+// The game has no server. The store on the device is the only source of truth,
+// and S.premium is a local copy so that Premium also works offline.
+// The product with this id must exist in Play Console and App Store Connect.
+const PREMIUM_ID = 'premium';
+const SHOP = { product: null, buying: false, run: 0 };
+// Set by the @capgo/native-purchases plugin. In a web browser there is no plugin.
+function store() { const c = window.Capacitor; return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins ? c.Plugins.NativePurchases || null : null; }
+// The test build simulates the purchase when the store has no product to sell.
+function simulated() { return DEV && !SHOP.product; }
+function setPremium(on) { if (S.premium === on) return; S.premium = on; save(); if (S.game) render(); drawShop(); }
+
+function previewPrice() {
+  const p = PRICES[LANG] || PRICES.def;
+  return new Intl.NumberFormat(LANG, { style: 'currency', currency: p[0] }).format(p[1]);
+}
+function drawShop() {
+  $('#premPrice').textContent = S.premium ? '✓' : SHOP.product ? SHOP.product.priceString : simulated() ? previewPrice() : '';
+  $('#buyPremium').hidden = S.premium;
+  $('#buyPremium').disabled = SHOP.buying || !(SHOP.product || simulated());
+  $('#restoreBtn').hidden = S.premium || !store();
+  $('#demoNote').hidden = !simulated();
+}
+function shopMsg(k) { $('#shopMsg').textContent = t(k); }
+
+async function loadProduct() {
+  const st = store();
+  // Added after the current text, which can explain why the shop opened (for example, no coins).
+  const off = () => { if (!DEV) $('#shopMsg').textContent += ' ' + t('storeOff'); };
+  if (!st) { off(); return; }
+  try {
+    const r = await st.getProducts({ productIdentifiers: [PREMIUM_ID], productType: 'inapp' });
+    SHOP.product = (r.products || []).find(p => p.identifier === PREMIUM_ID) || null;
+  } catch (e) { SHOP.product = null; }
+  if (!SHOP.product) off();
+  drawShop();
+}
+
+// Android: purchaseState "1" = paid, anything else = pending. iOS lists only active purchases.
+function isPaid(p) { return p.productIdentifier === PREMIUM_ID && !p.revocationDate && (p.purchaseState === undefined || String(p.purchaseState) === '1'); }
+
+// Asks the store what this account owns. Turns Premium on after a purchase on another phone or a
+// delayed payment, and off after a refund. When the store does not answer, nothing changes.
+async function syncPremium() {
+  const st = store(); if (!st || SHOP.buying) return S.premium;
+  const run = ++SHOP.run;
+  const r = await st.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });
+  if (run !== SHOP.run) return S.premium; // a purchase started in the meantime: this answer is old
+  const own = (r.purchases || []).find(isPaid);
+  // Google Play refunds a purchase that is not acknowledged within 3 days.
+  if (own && own.isAcknowledged === false && own.purchaseToken) st.acknowledgePurchase({ purchaseToken: own.purchaseToken }).catch(() => {});
+  if (own || !DEV) setPremium(!!own);
+  return !!own;
+}
+
+async function buyPremium() {
+  if (SHOP.buying || S.premium) return;
+  if (simulated()) { setPremium(true); closeModals(); toast(t('premiumOn')); return; }
+  const st = store(); if (!st || !SHOP.product) return;
+  SHOP.buying = true; SHOP.run++; drawShop();
+  let paid = false, asked = false;
+  try {
+    const p = await st.purchaseProduct({ productIdentifier: PREMIUM_ID, productType: 'inapp', quantity: 1 });
+    paid = isPaid(p); asked = !paid;
+  } catch (e) {
+    // The plugin reports a pending payment and an already owned product as errors, too.
+    try {
+      const r = await st.getPurchases({ productType: 'inapp', onlyCurrentEntitlements: true });
+      const mine = (r.purchases || []).filter(p => p.productIdentifier === PREMIUM_ID);
+      paid = mine.some(isPaid); asked = !paid && mine.some(p => !p.revocationDate);
+    } catch (e2) {}
+    if (!paid && /pending/i.test(String(e && e.message))) asked = true;
+  }
+  SHOP.buying = false;
+  if (paid) { setPremium(true); closeModals(); toast(t('premiumOn')); } else shopMsg(asked ? 'buyPending' : 'buyFail');
+  drawShop();
+}
+
+async function restorePremium() {
+  const st = store(); if (!st || SHOP.buying) return;
+  try {
+    await st.restorePurchases();
+    if (await syncPremium()) { closeModals(); toast(t('premiumOn')); } else shopMsg('restoreNone');
+  } catch (e) { shopMsg('storeOff'); }
+}
+
+function startShop() {
+  drawShop();
+  if (!store()) return;
+  const check = () => syncPremium().catch(() => {});
+  loadProduct(); check();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+}
+
 let LANG = 'en';
 function t(k, v) {
   let s = (STR[LANG] && STR[LANG][k] !== undefined ? STR[LANG][k] : STR.en[k]);
@@ -3584,16 +3676,12 @@ function pickLang() {
   for (const l of (navigator.languages || [navigator.language || 'en'])) { const c = String(l).slice(0, 2).toLowerCase(); if (STR[c]) return c; }
   return 'en';
 }
-function price(i) {
-  const p = PRICES[LANG] || PRICES.def;
-  try { return new Intl.NumberFormat(LANG, { style: 'currency', currency: p[0] }).format(p[i]); } catch (e) { return p[i] + ' ' + p[0]; }
-}
 function applyLang() {
   LANG = pickLang();
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-ta]').forEach(el => { const [a, k] = el.dataset.ta.split(':'); el.setAttribute(a, t(k)); });
-  document.querySelectorAll('.pr').forEach(el => { el.textContent = price(+el.dataset.p); });
+  drawShop();
   $('#langSel').innerHTML = LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
   $('#langSel').value = LANG;
   $('#rulesBody').innerHTML = LEVELS.map((L, l) => `<tr><td>${LV(l)}</td><td>${REQ[l].boards}</td><td style="color:var(--gold)">${'★'.repeat(REQ[l].stars)}</td><td>${l < 4 ? LV(l + 1) : t('masterTitle')}</td></tr>`).join('');
@@ -3932,8 +4020,6 @@ function checkWin() {
   $('#wStars').innerHTML = '★'.repeat(stars) + `<i>${'★'.repeat(3 - stars)}</i>`;
   $('#wTitle').textContent = t(stars === 3 ? 'perfect' : 'bravo');
   $('#wInfo').textContent = t('winInfo', { w: `${RN(wi)} ${g.n}×${g.n}`, L: LV(g.level), t: fmt(g.time), m: g.mistakes, h: g.hints, c: reward });
-  $('#wDouble').hidden = S.premium;
-  $('#wDouble').disabled = false;
   $('#wProg').textContent = progTxt;
   $('#wScene').innerHTML = stageArt(wi, 'w');
   $('#wQuest').hidden = g.kind !== 'journey';
@@ -3976,13 +4062,7 @@ function nextLabel() {
   return n === g.n && l === g.level ? t('again', { L: LV(l) }) : t('nextTo', { s: `${n}×${n}`, L: LV(l) });
 }
 
-function showAd(done) {
-  if (S.premium) { done(); return; }
-  closeModals(); $('#mAd').hidden = false;
-  let sec = 3; $('#adTxt').textContent = t('adIn', { t: sec });
-  const iv = setInterval(() => { sec--; $('#adTxt').textContent = sec > 0 ? t('adIn', { t: sec }) : t('adDone'); if (sec <= 0) { clearInterval(iv); $('#mAd').hidden = true; done(); } }, 1000);
-}
-function openShop(msg) { closeModals(); $('#shopMsg').textContent = msg || t('shopDefault'); $('#shopMsg').hidden = false; $('#mShop').hidden = false; }
+function openShop(msg) { closeModals(); $('#shopMsg').textContent = msg || t('shopDefault'); $('#shopMsg').hidden = false; $('#mShop').hidden = false; drawShop(); if (!SHOP.product) loadProduct(); }
 function closeModals() { document.querySelectorAll('.modal').forEach(m => m.hidden = true); }
 function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
@@ -4022,17 +4102,11 @@ $('#fpGo').onclick = () => startGame(+$('#fpSize').value, +$('#fpLevel').value, 
 $('#shopBtn').onclick = () => openShop();
 $('#coinsBtn').onclick = () => openShop(t('coinsInfo'));
 $('#shopClose').onclick = closeModals;
-$('#mShop').addEventListener('click', e => {
-  const b = e.target.closest('[data-buy]'); if (!b) return;
-  const it = b.dataset.buy;
-  if (it === 'premium' || it === 'club') { S.premium = true; save(); closeModals(); render(); toast(t('premiumOn')); }
-  if (it === 'coins') { S.coins += 300; save(); closeModals(); render(); toast(t('coinsAdded', { n: 300 })); }
-  if (it === 'ad') showAd(() => { S.coins += 25; save(); render(); toast(t('adCoins')); });
-});
-$('#wDouble').onclick = () => { const g = S.game; showAd(() => { S.coins += g.reward; save(); render(); toast(t('doubled', { n: g.reward })); $('#mWin').hidden = false; $('#wDouble').disabled = true; }); };
+$('#buyPremium').onclick = buyPremium;
+$('#restoreBtn').onclick = restorePremium;
 $('#wNext').onclick = () => { const [n, l, k] = nextTarget(); startGame(n, l, k); };
 $('#wClose').onclick = closeModals;
-document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m && m.id !== 'mAd') m.hidden = true; }));
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.hidden = true; }));
 
 document.addEventListener('keydown', e => {
   if (!$('#mapV').hidden) { if (e.key === 'Escape') closeMap(); return; }
@@ -4059,6 +4133,7 @@ function start(data) {
   else startGame(4, 0, 'journey', undefined, true);
   if (!DEV) S.admin = false;
   $('#mAdmin').classList.toggle('on', !!S.admin); $('#admBadge').hidden = !S.admin;
+  startShop();
   if (!S.intro) { S.intro = true; save(); openMap(undefined, 'over'); }
 }
 window.claude?.hot?.snapshot?.(() => S);
