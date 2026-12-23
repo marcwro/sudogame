@@ -1,7 +1,7 @@
 # Sudoku Ascent: kontekst projektu
 
 Ten plik pozwala kontynuować pracę w nowej rozmowie, bez historii poprzednich. Przeczytaj go przed pierwszą zmianą.
-Stan sprawdzony w kodzie: 2026-12-22, commit `cc79231`. Jeśli ten plik i kod się różnią, prawdę mówi kod na gałęzi `main`.
+Stan sprawdzony w kodzie: 2026-12-22, commit `3af6297` (po PR #3). Jeśli ten plik i kod się różnią, prawdę mówi kod na gałęzi `main`.
 
 ## 1. Czym jest gra
 
@@ -10,8 +10,8 @@ Stan sprawdzony w kodzie: 2026-12-22, commit `cc79231`. Jeśli ten plik i kod si
 - Gracz wybiera jeden z trzech stylów. Styl zmienia mapę, fabułę i (oprócz Bajki) wygląd planszy.
 - Inne tryby: Wyzwanie dnia (9×9, Średni, ta sama plansza dla wszystkich danego dnia) i gra swobodna.
 - Interfejs ma 15 języków. Fabuła jest po polsku i angielsku. Pozostałe języki pokazują fabułę po angielsku.
-- Cel: wydanie w Google Play i App Store, z zakupami w grze. To także nauka tworzenia prostych gier i płatności, ale pracujemy jak nad produktem dla klientów.
-- Dawna nazwa: „Sudokrok”. Została celowo w kluczu zapisu `sudokrok-v1` (zmiana skasuje postępy graczy). Jest też w id aplikacji `pl.sudokrok.app` i w nazwie pakietu npm.
+- Cel: wydanie w Google Play i App Store, z jednym zakupem Premium (bez reklam). To także nauka tworzenia prostych gier i płatności, ale pracujemy jak nad produktem dla klientów.
+- Dawna nazwa: „Sudokrok”. Została celowo w kluczu zapisu `sudokrok-v1` (zmiana skasuje postępy graczy). Jest też w nazwie pakietu npm i w nazwie pamięci podręcznej `www/sw.js`. Id aplikacji to od PR #3 `pl.sudokuascent.app`.
 
 ## 2. Stan na dziś
 
@@ -20,10 +20,10 @@ Stan sprawdzony w kodzie: 2026-12-22, commit `cc79231`. Jeśli ten plik i kod si
 | Rozgrywka, mapy, fabuła 3 stylów | Działa |
 | Tłumaczenia interfejsu | Kompletne, ale maszynowe. Nie sprawdził ich native speaker |
 | Zapis postępu | Tylko na urządzeniu (`localStorage`). Brak kont i serwera |
-| Reklamy i zakupy | **Symulowane**: `showAd()` i obsługa `data-buy` w `src/app.js` |
-| Projekty Android i iOS (Capacitor 9) | Utworzone. Nie były jeszcze zbudowane ani uruchomione na telefonie |
+| Reklamy i zakupy | Brak reklam. Jeden zakup Premium przez sklep (`src/shop.js`, wtyczka `@capgo/native-purchases`). Wersja testowa symuluje zakup, gdy sklep nie podaje produktu. Prawdziwy zakup nie był jeszcze sprawdzony |
+| Projekty Android i iOS (Capacitor 9) | Android 8+ (minSdk 26), iOS 16+. CI buduje testowy APK i niepodpisany AAB. Kompilacja na iOS i test na telefonie: jeszcze nie |
 | Wersja aplikacji | Android 1.0 (versionCode 1), iOS 1.0 (build 1) |
-| Testy automatyczne i CI | Brak |
+| Testy automatyczne i CI | Brak testów. GitHub Actions (`.github/workflows/android.yml`) buduje aplikację Android |
 
 ## 3. Stałe zasady właściciela
 
@@ -116,15 +116,16 @@ Scena to lista par `[postać, tekst]`. `n` oznacza narratora. Postacie są w `SA
 | --- | --- |
 | `src/app.html`, `src/style.css`, `src/app.js` | Znaczniki, style, logika interfejsu |
 | `src/engine.js` | Generator i solvery, bez DOM |
-| `src/i18n.js` | Teksty w 15 językach i przykładowe ceny (`PRICES`) |
+| `src/i18n.js` | Teksty w 15 językach i ceny podglądowe wersji testowej (`PRICES`) |
 | `src/saga-kids.js`, `src/saga-fantasy.js`, `src/saga-cyber.js` | Aktualna fabuła |
 | `src/saga.js` | Łączy fabułę z grą. Bez tekstów |
+| `src/shop.js` | Zakup Premium: cena ze sklepu, zakup, przywracanie, zwrot, płatność oczekująca |
 | `src/story.js` | Nazwy krain i starsze teksty. `saga.js` zastępuje ich część |
 | `src/map.js` | Mapy: trasy (`LAYOUT`), węzły, podpisy |
 | `src/detail.js`, `src/art-*.js` | Starsza grafika wektorowa, zapas bez obrazu |
 | `tools/paintmap.py`, `tools/geom.js` | Malowanie teł `www/maps/*.webp` pod trasy z `map.js` |
-| `www/` | Zbudowana gra (PWA). `index.html` powstaje z `src/`. **Nie edytuj go ręcznie** |
-| `android/`, `ios/`, `capacitor.config.ts` | Aplikacje mobilne |
+| `www/` | Zbudowana gra (PWA). `index.html` powstaje z `src/`. **Nie edytuj go ręcznie**. Czcionki z licencjami OFL są w `www/fonts/` |
+| `android/`, `ios/`, `capacitor.config.json` | Aplikacje mobilne |
 
 `src/app.html` to tylko szablon. Osobno nie działa. Całość składa `build.py`.
 
@@ -145,7 +146,7 @@ Po każdej zmianie sprawdź ręcznie lub w Playwright:
 - wszystkie trzy style, po polsku i w innym języku,
 - po zmianie silnika: jedno rozwiązanie dla wszystkich 35 kombinacji rozmiaru i poziomu.
 
-Wynik z 2026-12-22: `www/index.html` zgadza się ze źródłami. 35 z 35 plansz miało jedno rozwiązanie. Plansze były kwadratowe, bez przewijania i bez błędów na obu ekranach. Wersja sklepowa ukrywała przycisk Admin. Tego dnia nie sprawdzono wszystkich stylów ani aplikacji mobilnych.
+Wynik z 2026-12-22, na commicie `cc79231` (przed PR #3): `www/index.html` zgadza się ze źródłami. 35 z 35 plansz miało jedno rozwiązanie. Plansze były kwadratowe, bez przewijania i bez błędów na obu ekranach. Wersja sklepowa ukrywała przycisk Admin. Tego dnia nie sprawdzono wszystkich stylów ani aplikacji mobilnych.
 
 ### Nowa kraina
 Dodaj ją w: `WORLDS`, `MAX_NODES`, `THEMES`, `ERR2`, `scene()`, `LAYOUT`, każdym stylu i języku `saga-*.js`, `story.js`, nazwach `w` w `i18n.js`, przepisach w `paintmap.py` oraz `RASTER`. Potem wygeneruj tła.
@@ -154,7 +155,8 @@ Dodaj ją w: `WORLDS`, `MAX_NODES`, `THEMES`, `ERR2`, `scene()`, `LAYOUT`, każd
 
 - **Technologia:** jedna gra webowa i Capacitor. Ten sam kod działa w sieci, na Androidzie i iOS.
 - **Rozmiary:** plansza 6×4 odpadła, bo sudoku musi być kwadratem.
-- **Model zarobku z prototypu:** darmowa gra, reklamy za nagrodę i jednorazowe Premium. Prototyp pokazuje też abonament „Klub” i paczkę monet.
+- **Model zarobku (PR #3):** darmowa gra bez reklam i jednorazowe Premium (darmowe podpowiedzi i świat 25×25). Abonament „Klub”, paczki monet i reklamy usunięte. Bez własnego serwera: sklep na urządzeniu jest jedynym źródłem prawdy o zakupie.
+- **Id aplikacji:** `pl.sudokuascent.app` (PR #3). Po publikacji nie można go zmienić.
 - **Grafika map:** własny program zamiast Inkarnate, bo właściciel nie chciał płatnego planu z licencją komercyjną.
 - **Kod:** podział na `app.html`, `style.css` i `app.js`. Gra nadal buduje się do jednego pliku.
 
@@ -162,15 +164,15 @@ Dodaj ją w: `WORLDS`, `MAX_NODES`, `THEMES`, `ERR2`, `scene()`, `LAYOUT`, każd
 
 **Decyzje właściciela**
 1. Nagroda za ukończenie gry. Propozycje: imienny dyplom, złota mapa jako tapeta, sekretna kraina lub tryb Mistrza. Rekomendacja: dyplom.
-2. Ostateczny model zarobku: które zakupy zostają i czy gra ma reklamy.
 
 **Przed wydaniem**
-1. Zastąp symulowane zakupy i reklamy prawdziwymi albo je usuń. Usuń też `demoNote` („To prototyp…”) i ceny wpisane w `PRICES`.
-2. Usuń ze sklepu obietnice bez pokrycia. „Klub” obiecuje cotygodniowy turniej i nowe motywy, a Premium obiecuje motywy. Tych funkcji nie ma w kodzie.
-3. Dołącz czcionki do aplikacji. Teraz `app.html` pobiera je z Google Fonts. To jedyne połączenie z zewnętrznym serwerem znalezione przy starcie gry.
-4. Zdecyduj, czy id `pl.sudokrok.app` zostaje. Po publikacji nie można go zmienić.
-5. Zbuduj aplikacje i przetestuj je na prawdziwym telefonie.
-6. Sprawdź tłumaczenia z native speakerem.
+1. Utwórz produkt `premium` (jednorazowy, niezużywalny) w Play Console i App Store Connect. Sprawdź prawdziwy zakup: licencja testowa w Google Play, Sandbox w App Store.
+2. Zbuduj aplikację na iOS (Mac z Xcode) i przetestuj obie aplikacje na prawdziwym telefonie.
+3. Sprawdź tłumaczenia z native speakerem (także nowe teksty sklepu).
+4. Opisz graczom, że Premium należy do konta w sklepie. Po zmianie konta może się wyłączyć. Gdy nie wróci samo, należy użyć „Przywróć zakup”. (Gra sprawdza zakup przy starcie i po każdym powrocie do niej. Na prawdziwym urządzeniu tego nie sprawdzono.)
+5. Opcjonalnie w CI: przypięcie akcji do SHA i sprawdzenie, czy `www/index.html` zgadza się ze źródłami (uwagi z przeglądu PR #3).
+
+Zrobione w PR #3 (22.12.2026): prawdziwy zakup Premium zamiast symulacji, usunięte reklamy, „Klub” i paczki monet, czcionki w aplikacji (gra nie łączy się z Google Fonts), nowe id aplikacji.
 
 **Później:** fabuła w pozostałych 13 językach, dopracowanie pól w Ogródku i powtarzalnych bloków w Cyberpunku.
 
